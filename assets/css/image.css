@@ -1,4 +1,5 @@
 .album-page { --sheet-width: 1040px; }
+.album-page .article-wrapper { box-shadow: none; }
 .album-page .article-card {
   padding-inline: 2rem;
   border: none;
@@ -6,6 +7,9 @@
   background: none;
 }
 .album-page .article-title { text-align: center; }
+.album-page .watercolor-hero-bg::after {
+  background: linear-gradient(var(--bg-primary), transparent);
+}
 
 .gallery {
   display: grid;

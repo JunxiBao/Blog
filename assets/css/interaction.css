@@ -1,0 +1,27 @@
+/* Keep horizontal scrollbars available on wide code blocks and tables. */
+html, body, dialog, .nav-menu, .search-suggestions, #skillModalBody,
+.floating-toc-content, .modal-body {
+  scrollbar-width: none;
+}
+::-webkit-scrollbar { width: 0; }
+
+@media (any-hover: hover) and (any-pointer: fine) {
+  html {
+    --journal-arrow: url("../images/cursors/plane.svg") 3 3,
+                     url("../images/cursors/plane.png") 3 3, default;
+    --journal-hand: url("../images/cursors/hand.svg") 10 3,
+                    url("../images/cursors/hand.png") 10 3, pointer;
+    cursor: var(--journal-arrow);
+  }
+  a[href], button:enabled:not(.image-zoom, .photo-card), summary,
+  [role="button"]:not([aria-disabled="true"]), .panel-header {
+    cursor: var(--journal-hand);
+  }
+  pre, code, input[type="search"], textarea, [contenteditable="true"] { cursor: text; }
+}
+@media (forced-colors: active) {
+  html {
+    --journal-arrow: auto;
+    --journal-hand: pointer;
+  }
+}

@@ -38,114 +38,56 @@
     // Shared nav
     "nav.about": { en: "About", zh: "关于我" },
     "nav.articles": { en: "Articles", zh: "文章" },
-    "nav.apps": { en: "Apps", zh: "应用中心" },
-    "nav.email": { en: "Email", zh: "邮件联系" },
-    "home.picks": { en: "From the journal", zh: "几篇随笔" },
-    "home.pick.apps": { en: "Making apps", zh: "开发" },
-    "home.pick.exams": { en: "Exams", zh: "考试" },
-    "home.pick.daily": { en: "Daily life", zh: "日常" },
-
-    // Shared modals / buttons
+    "nav.apps": { en: "Apps", zh: "应用" },
+    "nav.email": { en: "Email", zh: "邮箱" },
     "modal.close": { en: "Close", zh: "关闭" },
     "btn.backToTop": { en: "Back to top", zh: "返回顶部" },
 
-    // ── home.html ─────────────────────────────────────────────────────────────
-    "home.hero.title": { en: "Welcome to My Website", zh: "欢迎来到我的网站" },
-    "home.hero.subtitle": {
-      en: "In this page, I will record my study life, welcome to watch",
-      zh: "在这里，我会记录我的学习生活，欢迎观看",
-    },
-
-    "home.profile.h2": { en: "Hello, I'm Junxi Bao", zh: "你好，我是鲍俊希" },
-    "home.profile.p1": { en: "I keep this journal for the little things I’d like to remember, from everyday moments to ideas that turn into projects.", zh: "我把想留住的日常写在这里，也记下那些从一个念头慢慢变成现实的小项目。" },
-    "home.profile.p2": { en: "Sometimes it’s a photo. Other times it’s a few notes on building an app or getting the lights in my room to turn on at just the right time.", zh: "有时是一张照片，有时是几页笔记，写写一个应用是怎么做出来的，或是怎样让房间里的灯在合适的时候亮起来。" },
-    "home.profile.p3": {
-      en: "Join me as I explore the intersection of creativity and technology, sharing insights, challenges, and discoveries along the way.",
-      zh: "欢迎与我一起探索创意与技术的交汇处，共同分享见解、挑战与发现。",
-    },
-
-
-    "home.skills.h2": { en: "Craft & Explorations", zh: "探索与创作领域" },
-
-    "skill.app-dev.name": { en: "Application development", zh: "应用开发" },
-    "skill.app-dev.desc": {
-      en: "SQL database, Capacitor Framework, API keys, Network Request",
-      zh: "SQL数据库，Capacitor框架，API密钥，网络请求",
-    },
-    "skill.smart-home.name": { en: "Smart Home", zh: "智能家居" },
-    "skill.smart-home.desc": {
-      en: "Home Assistant, IoT, Automation",
-      zh: "Home Assistant，物联网，自动化",
-    },
-    "skill.web-dev.name": { en: "Web Development", zh: "网页开发" },
-    "skill.web-dev.desc": {
-      en: "HTML, CSS, JavaScript",
-      zh: "HTML，CSS，JavaScript",
-    },
+    "home.profile.h2": { en: "Hi, I’m Junxi Bao", zh: "你好，我是鲍俊希" },
+    "home.profile.p1": { en: "I’d built a few websites for my classmates before it occurred to me that I didn’t have one of my own. So I made this one.", zh: "帮几个同学做完网站，我突然想到，我怎么连个自己的网站都没有？于是就有了这个博客。" },
+    "home.profile.p2": { en: "I wrote about my AP exams here. I also wrote about the time I went for a walk with my mom and came home with a calendar app to make.", zh: "考完 AP 我来这儿写了一篇。和我妈出去散了个步，回来给她做了个日历，这事我也写了一篇。" },
+    "home.cta.articles": { en: "All articles", zh: "所有文章" },
+    "home.cta.email": { en: "Email me", zh: "给我写信" },
+    "home.skills.h2": { en: "Things I’ve tried", zh: "平时在折腾什么" },
+    "skill.app-dev.name": { en: "Writing apps", zh: "写 App" },
+    "skill.app-dev.desc": { en: "A summer spent getting Purpura Elf into the App Store", zh: "和同学做了一个暑假的紫癜精灵" },
+    "skill.smart-home.name": { en: "My room", zh: "智能家居" },
+    "skill.smart-home.desc": { en: "I just wanted the curtains to open on their own", zh: "为了开个窗帘，买了一堆东西" },
+    "skill.web-dev.name": { en: "This blog", zh: "这个网站" },
+    "skill.web-dev.desc": { en: "From my Raspberry Pi to Cloudflare", zh: "从家里的树莓派搬到 Cloudflare" },
     "skill.raspberry-pi.name": { en: "Raspberry Pi", zh: "树莓派" },
-    "skill.raspberry-pi.desc": {
-      en: "Embedded Systems, Linux, Face Recognition",
-      zh: "嵌入式系统，Linux，人脸识别",
-    },
-    "skill.web3.name": { en: "Web 3", zh: "Web 3" },
-    "skill.web3.desc": {
-      en: "Blockchain, Smart Contracts, DApps",
-      zh: "区块链，智能合约，去中心化应用",
-    },
-
-    "home.apps.h2": { en: "Handcrafted Apps", zh: "独立开发作品" },
-    "home.apps.subtitle": {
-      en: "Discover the software and tools I've built",
-      zh: "探索我开发的应用软件和实用工具",
-    },
-    "home.apps.btn": { en: "<i data-lucide='smartphone'></i> Open App List", zh: "<i data-lucide='smartphone'></i> 打开应用列表" },
-    "home.apps.modal.title": { en: "Application list", zh: "应用列表" },
+    "skill.raspberry-pi.desc": { en: "An eye test that reads hand gestures", zh: "用手比划方向就能测视力" },
+    "skill.web3.name": { en: "Web3", zh: "Web3" },
+    "skill.web3.desc": { en: "A ChatGPT subscription and a 500 yuan loss", zh: "给 ChatGPT 续费，怎么还亏了 500 元" },
+    "home.apps.h2": { en: "My apps", zh: "我做的应用" },
+    "home.apps.subtitle": { en: "The first two are for phones. I wrote the other two for my Mac.", zh: "最早写的是紫癜精灵。后面两个是我自己在 Mac 上用的小工具。" },
     "home.apps.purpura.title": { en: "Purpura Elf", zh: "紫癜精灵" },
-    "home.apps.purpura.desc": { en: "A classmate who lives with purpura and I built this app to keep a record of symptoms and track changes over time.", zh: "我和一位患有紫癜的同学一起做了这款应用，用它记录症状，追踪病情变化。" },
+    "home.apps.purpura.desc": { en: "A classmate who has purpura asked me to make an app with them. It keeps symptoms and photos together by date.", zh: "暑假的时候，班上一位患有紫癜的同学来找我一起写 App。每天的症状和照片都可以按日期记在里面。" },
     "home.apps.seasons.title": { en: "The Four Seasons", zh: "人间四季" },
-    "home.apps.seasons.desc": { en: "On a walk, my mother told me she wanted a simple calendar with lunar dates and no ads. I made one for her.", zh: "散步时，妈妈说想要一个简单、能看农历，又没有广告的日历。于是我动手做了一个。" },
+    "home.apps.seasons.desc": { en: "My mom wanted to see lunar dates and holiday schedules without sitting through an ad. This is the calendar I made her.", zh: "我妈说看个日历还得先看广告。我就给她写了一个，能查农历，也能看哪天放假、哪天调休。" },
     "home.apps.easyagent.title": { en: "Easy Agent", zh: "Easy Agent" },
-    "home.apps.easyagent.desc": { en: "I built a shortcut for the AI tools I use. Option + Space opens a chat with a local or remote agent over ACP.", zh: "我给常用的 AI 工具做了一个快捷入口。按下 Option + 空格，就能通过 ACP 和本地或远程助手对话。" },
-    "home.apps.wechatautoreply.title": { en: "WeChatAutoReply", zh: "微信AI自动回复 (WeChatAutoReply)" },
-    "home.apps.wechatautoreply.desc": { en: "A native macOS tool that uses the accessibility API to read incoming WeChat messages and reply automatically.", zh: "一个用 macOS 原生无障碍接口读取微信新消息、自动回复的工具。" },
-
-    "home.cta.h2": {
-      en: "Ready to Explore My Projects?",
-      zh: "准备探索我的项目了吗？",
-    },
-    "home.cta.p": {
-      en: "Discover the fascinating world of technology through my articles and projects",
-      zh: "通过我的文章和项目，探索精彩的科技世界",
-    },
-    "home.cta.articles": { en: "<i data-lucide='book-open'></i> Read Articles", zh: "<i data-lucide='book-open'></i> 阅读文章" },
-    "home.cta.github": { en: "<i data-lucide='github'></i> View GitHub", zh: "<i data-lucide='github'></i> 查看 GitHub" },
-    "home.cta.email": { en: "<i data-lucide='mail'></i> Get in Touch", zh: "<i data-lucide='mail'></i> 联系我" },
-
-    // Uptime (shared)
-    "uptime.label": { en: "Quietly recording for", zh: "小站已静静记录" },
+    "home.apps.easyagent.desc": { en: "I kept losing the terminal window where I’d left Hermes running. Now I press Option + Space to bring it up.", zh: "每次用 Hermes 都要找刚才开着的终端。现在按一下 Option + 空格，聊天窗口就出来了。" },
+    "home.apps.wechatautoreply.title": { en: "WeChatAutoReply", zh: "微信自动回复" },
+    "home.apps.wechatautoreply.desc": { en: "VoiceOver can read WeChat messages aloud. I used the same accessibility API to get the text and let AI reply on my Mac.", zh: "苹果的旁白都能把微信消息念出来，那我应该也能拿到这几行字。后来还真用这个接口做了个 AI 自动回复。" },
+    "home.apps.story": { en: "How I made it", zh: "开发过程" },
+    "uptime.label": { en: "Online for", zh: "网站已运行" },
     "uptime.days": { en: "days", zh: "天" },
-    "uptime.hours": { en: "hours", zh: "小时" },
-    "uptime.mins": { en: "mins", zh: "分钟" },
-    "uptime.secs": { en: "secs", zh: "秒" },
+    "uptime.hours": { en: "hrs", zh: "小时" },
+    "uptime.mins": { en: "min", zh: "分" },
+    "uptime.secs": { en: "sec", zh: "秒" },
+    "index.title": { en: "Junxi’s Notebook", zh: "鲍俊希的笔记本" },
+    "index.about": { en: "Well, the site’s up. I suppose I should write something.", zh: "网站搭好了，总得往里面写点东西吧。" },
 
-    // ── passage.html ──────────────────────────────────────────────────────────
-    "passage.hero.title": { en: "Articles", zh: "文章随笔" },
-    "passage.hero.subtitle": {
-      en: "Exploring technology, sharing insights, building the future",
-      zh: "探索技术，分享见解，构建未来",
-    },
-
-    "passage.stats.h2": { en: "Article Statistics", zh: "文章数据概览" },
-    "passage.stats.total": { en: "articles", zh: "篇随笔" },
-    "passage.stats.updated": { en: "Last updated", zh: "最近更新于" },
-
-    "passage.filter.h3": { en: "Filter by Category", zh: "按分类筛选" },
+    "passage.hero.title": { en: "Articles", zh: "文章" },
+    "passage.stats.total": { en: "articles", zh: "篇文章" },
+    "passage.stats.updated": { en: "Updated", zh: "更新于" },
+    "passage.filter.h3": { en: "Filter by category", zh: "按分类筛选" },
     "passage.filter.all": { en: "All", zh: "全部" },
     "passage.filter.projects": { en: "Projects", zh: "项目" },
-    "passage.filter.daily": { en: "Daily", zh: "日常" },
-    "passage.filter.app-development": { en: "App development", zh: "应用开发" },
-    "passage.search.placeholder": { en: "Search titles, topics and summaries", zh: "搜索标题、分类或摘要" },
-    "passage.article.read": { en: "Read Article →", zh: "阅读文章 →" },
+    "passage.filter.daily": { en: "Daily life", zh: "日常" },
+    "passage.filter.app-development": { en: "Apps", zh: "写 App" },
+    "passage.search.placeholder": { en: "Search articles", zh: "搜索文章" },
+    "passage.external": { en: "Elsewhere", zh: "站外" },
 
     "article.college-apps.title": {
       en: "My college application season",
@@ -243,8 +185,8 @@
       zh: "基于树莓派开发自动视力测量系统",
     },
     "article.raspi.desc": {
-      en: "This is a notion from a project I did. My project was to build an automatic vision test system based on gesture recognition and face recognition on a Raspberry Pi.",
-      zh: "这是我做的一个项目的Notion文档。该项目旨在基于树莓派，通过手势识别和人脸识别构建一套自动视力测量系统。",
+      en: "I used a Raspberry Pi to recognize faces and hand gestures for an eye test. My project notes are on Notion.",
+      zh: "我用树莓派做了个测视力的项目，要用到人脸识别和手势识别。当时的记录放在了 Notion 上。",
     },
     "article.app2.title": {
       en: "Making Purpura Elf, part 2. Getting into the App Store",
@@ -327,42 +269,31 @@
       zh: "物理 C 模考一次 5 分都没拿过。结果真到考试，平时能剩 20 多分钟检查的统计差点没写完。",
     },
 
-    "index.title": { en: "Junxi Bao", zh: "鲍俊希的笔记本" },
-    "index.greeting": { en: "Hello, glad you’re here", zh: "你好，见字如面" },
-    "index.about": { en: "A journal of everyday moments, things I make and small discoveries along the way.", zh: "在这里，记下日常的片段、动手做过的东西，还有一路上的小发现。" },
-    "index.btn.enter": { en: "Enter Journal", zh: "翻开手账" },
-    "index.btn.articles": { en: "Essays", zh: "文章随笔" },
-    "index.btn.apps": { en: "Apps", zh: "应用作品" },
     "nav.menu": { en: "Menu", zh: "菜单" },
     "theme.dark": { en: "Dark mode", zh: "切换到深色模式" },
     "theme.light": { en: "Light mode", zh: "切换到浅色模式" },
-    "reading.back": { en: "Back", zh: "返回文章列表" },
+    "reading.back": { en: "Articles", zh: "文章列表" },
     "reading.article": { en: "Back to article", zh: "返回原文" },
     "reading.contents": { en: "Contents", zh: "目录" },
-    "reading.sequence": { en: "Browse articles", zh: "翻阅文章" },
+    "reading.sequence": { en: "Browse articles", zh: "更多文章" },
     "reading.prev": { en: "Previous", zh: "上一篇" },
     "reading.next": { en: "Next", zh: "下一篇" },
     "reading.enlarge": { en: "Enlarge image", zh: "放大图片" },
     "reading.original": { en: "Open original", zh: "查看原图" },
     "reading.close": { en: "Close", zh: "关闭" },
-    "home.apps.story": { en: "Read the story", zh: "开发手记" },
     "passage.view.grid": { en: "Grid view", zh: "网格视图" },
     "passage.view.list": { en: "List view", zh: "列表视图" },
     "passage.empty": { en: "No matching articles", zh: "没有找到匹配的文章" },
     "passage.reset": { en: "Clear filters", zh: "清除筛选" },
 
-    // ── Article category tags ─────────────────────────────────────────────────
-    "tag.daily": { en: "daily", zh: "日常" },
-    "tag.app-development": { en: "app-development", zh: "APP开发" },
-    "tag.projects": { en: "projects", zh: "项目" },
   };
 
   // ─── Helpers ─────────────────────────────────────────────────────────────────
-  function get(key) {
+  function get(key, lang = currentLang) {
     var t = T[key];
     if (!t) return null;
-    return t[currentLang] !== undefined
-      ? t[currentLang]
+    return t[lang] !== undefined
+      ? t[lang]
       : t["en"] !== undefined
         ? t["en"]
         : null;

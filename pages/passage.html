@@ -37,178 +37,157 @@
         <i data-lucide="search" aria-hidden="true"></i>
         <input id="articleSearchInput" class="search-input" type="search" autocomplete="off"
           aria-controls="searchSuggestions" data-i18n-aria-label="passage.search.placeholder"
-          aria-label="Search titles, topics and summaries" data-i18n-placeholder="passage.search.placeholder"
-          placeholder="Search titles, topics and summaries">
+          aria-label="Search articles" data-i18n-placeholder="passage.search.placeholder"
+          placeholder="Search articles">
         <div id="searchSuggestions" class="search-suggestions" hidden></div>
       </div>
       <div class="filter-buttons" role="group" data-i18n-aria-label="passage.filter.h3" aria-label="Filter by category">
         <button class="filter-btn active" data-category="all" aria-pressed="true" data-i18n="passage.filter.all">All</button>
-        <button class="filter-btn" data-category="daily" aria-pressed="false" data-i18n="passage.filter.daily">Daily</button>
+        <button class="filter-btn" data-category="daily" aria-pressed="false" data-i18n="passage.filter.daily">Daily life</button>
         <button class="filter-btn" data-category="projects" aria-pressed="false" data-i18n="passage.filter.projects">Projects</button>
-        <button class="filter-btn" data-category="app-development" aria-pressed="false" data-i18n="passage.filter.app-development">App development</button>
+        <button class="filter-btn" data-category="app-development" aria-pressed="false" data-i18n="passage.filter.app-development">Apps</button>
       </div>
       <div class="view-toggle">
-        <button id="gridViewBtn" class="view-btn active" data-view="grid" aria-pressed="true"
+        <button id="gridViewBtn" class="view-btn" data-view="grid" aria-pressed="false"
           data-i18n-aria-label="passage.view.grid" aria-label="Grid view"><i data-lucide="layout-grid" aria-hidden="true"></i></button>
-        <button id="listViewBtn" class="view-btn" data-view="list" aria-pressed="false"
+        <button id="listViewBtn" class="view-btn active" data-view="list" aria-pressed="true"
           data-i18n-aria-label="passage.view.list" aria-label="List view"><i data-lucide="list" aria-hidden="true"></i></button>
       </div>
     </div>
 
-    <div class="article-grid">
+    <p class="search-count" role="status"></p>
+    <div class="article-grid list-view">
       <article class="article-card" data-category="daily">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="graduation-cap"></i></span>
         <time class="article-date" datetime="2026-12-27">Dec 27, 2026</time>
         <h2 class="article-title"><a href="./articles/College_Applications.html" data-i18n="article.college-apps.title">My college application season</a></h2>
         <p class="article-description" data-i18n="article.college-apps.desc">Over twenty drafts of the Common App essay, a BU supplement rewritten five days before the deadline, and weeks of asking AI for my odds.</p>
       </article>
 
       <article class="article-card" data-category="app-development,projects">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="bot"></i></span>
         <time class="article-date" datetime="2026-08-04">Aug 04, 2026</time>
         <h2 class="article-title"><a href="./articles/AI_Agent_Apps.html" data-i18n="article.ai_agent_apps.title">Two little Mac apps I made for myself</a></h2>
         <p class="article-description" data-i18n="article.ai_agent_apps.desc">I wanted a keyboard shortcut for OpenClaw and Hermes. Then I got curious about how VoiceOver reads WeChat messages. That’s how I ended up with Easy Agent and WeChatAutoReply.</p>
       </article>
 
       <article class="article-card" data-category="daily">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="graduation-cap"></i></span>
         <time class="article-date" datetime="2026-05-22">May 22, 2026</time>
         <h2 class="article-title"><a href="./articles/AP_Exams.html" data-i18n="article.ap-exams.title">My AP exams this year</a></h2>
         <p class="article-description" data-i18n="article.ap-exams.desc">I never got a 5 on a Physics C mock. Guess which exam I barely had time to finish in May?</p>
       </article>
 
       <article class="article-card" data-category="daily">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="shield"></i></span>
         <time class="article-date" datetime="2026-04-25">Apr 25, 2026</time>
         <h2 class="article-title"><a href="./articles/VPN_Node_and_Dark_Web.html" data-i18n="article.vpn-darkweb.title">What I did with my new VPS</a></h2>
         <p class="article-description" data-i18n="article.vpn-darkweb.desc">Two days after I rented a VPS, the connection stopped working. I also finally put my own site on Tor.</p>
       </article>
 
       <article class="article-card" data-category="daily">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="book-open"></i></span>
         <time class="article-date" datetime="2026-04-16">Apr 16, 2026</time>
         <h2 class="article-title"><a href="./articles/Obsidian_Best_Note_Taking_Tool.html" data-i18n="article.obsidian.title">Why I switched to Obsidian</a></h2>
         <p class="article-description" data-i18n="article.obsidian.desc">I thought I’d miss my Apple Pencil in math class. Then I tried typing fractions with LaTeX Suite in Obsidian.</p>
       </article>
 
       <article class="article-card" data-category="daily">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="trophy"></i></span>
         <time class="article-date" datetime="2026-03-10">Mar 10, 2026</time>
         <h2 class="article-title"><a href="./articles/CTB_National_Championship.html" data-i18n="article.ctb.title">A few days in Shanghai for the CTB finals</a></h2>
         <p class="article-description" data-i18n="article.ctb.desc">I made the poster as a web page, cut my presentation as I spoke and waited through almost the entire awards ceremony to hear our name.</p>
       </article>
 
       <article class="article-card" data-category="daily">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="credit-card"></i></span>
         <time class="article-date" datetime="2026-02-27">Feb 27, 2026</time>
         <h2 class="article-title"><a href="./articles/Tangem_Cold_Wallet_Unboxing.html" data-i18n="article.tangem.title">I paid over 200 yuan for a plastic card? Unboxing Tangem</a></h2>
         <p class="article-description" data-i18n="article.tangem.desc">My first purchase with BTC was a wallet. The package took ten days to arrive and the cards took minutes to set up.</p>
       </article>
 
       <article class="article-card" data-category="daily">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="coins"></i></span>
         <time class="article-date" datetime="2026-02-13">Feb 13, 2026</time>
         <h2 class="article-title"><a href="./articles/From_500_RMB_Liquidation_to_Web3.html" data-i18n="article.web3.title">I only meant to pay for ChatGPT. Then I lost 500 yuan.</a></h2>
         <p class="article-description" data-i18n="article.web3.desc">I went looking for a way to pay for ChatGPT, found a virtual card and made a very short-lived ETH trade.</p>
       </article>
 
       <article class="article-card" data-category="app-development,projects">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="smartphone"></i></span>
         <time class="article-date" datetime="2026-02-06">Feb 06, 2026</time>
         <h2 class="article-title"><a href="./articles/App_Making_4.html" data-i18n="article.app4.title">Making Purpura Elf, part 4. Waiting for my copyright certificate</a></h2>
         <p class="article-description" data-i18n="article.app4.desc">My assistant forgot what I’d just told it, and the copyright office wanted two more characters in the name of my app. <a href="./articles/App_Making.html">Part one</a></p>
       </article>
 
       <article class="article-card" data-category="daily">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="book-open"></i></span>
         <time class="article-date" datetime="2025-12-20">Dec 20, 2025</time>
         <h2 class="article-title"><a href="./articles/TOEFL_Learning.html" data-i18n="article.toefl.title">I got a 3 on my first TOEFL reading test</a></h2>
         <p class="article-description" data-i18n="article.toefl.desc">I spent a semester preparing. My friend guessed his way through a practice reading test in under a minute and scored three times as much as I did.</p>
       </article>
 
       <article class="article-card" data-category="app-development,projects">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="smartphone"></i></span>
         <time class="article-date" datetime="2025-12-15">Dec 15, 2025</time>
         <h2 class="article-title"><a href="./articles/App_Making_3.html" data-i18n="article.app3.title">Making Purpura Elf, part 3. What I fixed after release</a></h2>
         <p class="article-description" data-i18n="article.app3.desc">Photos, reminders, the app disappearing from search and a check-in animation I couldn’t get to play. My notes from September through December. <a href="./articles/App_Making.html">Part one</a></p>
       </article>
 
       <article class="article-card" data-category="daily">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="trophy"></i></span>
         <time class="article-date" datetime="2025-12-14">Dec 14, 2025</time>
         <h2 class="article-title"><a href="./articles/2025_Youth_Challenge_competition.html" data-i18n="article.youth.title">Taking Purpura Elf to the 2025 Youth Challenge</a></h2>
         <p class="article-description" data-i18n="article.youth.desc">I knew what we’d spend the prize money on before I’d even finished my first set of slides. The part I hadn’t figured out was how to explain the app.</p>
       </article>
 
       <article class="article-card" data-category="daily">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="mail"></i></span>
         <time class="article-date" datetime="2025-11-27">Nov 27, 2025</time>
         <h2 class="article-title"><a href="./articles/email_management.html" data-i18n="article.email.title">Why my email filters stopped working when I replied</a></h2>
         <p class="article-description" data-i18n="article.email.desc">My Cloudflare forwarding rules worked perfectly until I replied to the first message.</p>
       </article>
 
       <article class="article-card" data-category="app-development,projects">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="calendar"></i></span>
         <time class="article-date" datetime="2025-08-27">Aug 27, 2025</time>
         <h2 class="article-title"><a href="./articles/calendar.html" data-i18n="article.calendar.title">How I ended up making a calendar for my mom</a></h2>
         <p class="article-description" data-i18n="article.calendar.desc">My mom wanted to check holidays without sitting through ads. I had a developer account and had never written Swift.</p>
       </article>
 
       <article class="article-card" data-category="app-development,projects">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="smartphone"></i></span>
         <time class="article-date" datetime="2025-08-18">Aug 18, 2025</time>
         <h2 class="article-title"><a href="./articles/App_Making_2.html" data-i18n="article.app2.title">Making Purpura Elf, part 2. Getting into the App Store</a></h2>
         <p class="article-description" data-i18n="article.app2.desc">The server stopped responding just before bed. Later I got up at 1 a.m. to find another App Store rejection. <a href="./articles/App_Making.html">Part one</a></p>
       </article>
 
       <article class="article-card" data-category="app-development,projects">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="smartphone"></i></span>
         <time class="article-date" datetime="2025-08-01">Aug 01, 2025</time>
         <h2 class="article-title"><a href="./articles/App_Making.html" data-i18n="article.app1.title">Making Purpura Elf, part 1. A summer project</a></h2>
         <p class="article-description" data-i18n="article.app1.desc">I spent more time getting a username to show up on the home page than I expected. My first summer working on Purpura Elf.</p>
       </article>
 
       <article class="article-card" data-category="daily">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="cloud"></i></span>
         <time class="article-date" datetime="2025-06-03">Jun 03, 2025</time>
         <h2 class="article-title"><a href="./articles/Cloudflare.html" data-i18n="article.cloudflare.title">How my blog ended up on Cloudflare</a></h2>
         <p class="article-description" data-i18n="article.cloudflare.desc">I came across Cloudflare while setting up Home Assistant and ended up moving my blog there.</p>
       </article>
 
       <article class="article-card" data-category="daily">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="home"></i></span>
         <time class="article-date" datetime="2025-05-04">May 04, 2025</time>
         <h2 class="article-title"><a href="./articles/intelligent_home.html" data-i18n="article.smarthome.title">How I automated my room</a></h2>
         <p class="article-description" data-i18n="article.smarthome.desc">A smart plug, three sensors and a way to open my curtains without replacing the rail.</p>
       </article>
 
       <article class="article-card" data-category="daily">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="laptop"></i></span>
         <time class="article-date" datetime="2025-04-25">Apr 25, 2025</time>
         <h2 class="article-title"><a href="./articles/The_Complex_Path_of_Findin_a_Suitable_Editor.html" data-i18n="article.editor.title">Why I still use two code editors</a></h2>
         <p class="article-description" data-i18n="article.editor.desc">I thought I was done looking for an editor. Then I connected to my Raspberry Pi.</p>
       </article>
 
       <article class="article-card" data-category="daily">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="globe"></i></span>
         <time class="article-date" datetime="2025-04-23">Apr 23, 2025</time>
         <h2 class="article-title"><a href="./articles/My_Web_My_rules.html" data-i18n="article.mywebsite.title">My Website, My Rules</a></h2>
         <p class="article-description" data-i18n="article.mywebsite.desc">After making websites for a few classmates, I realized I didn’t have one of my own. This was my first post.</p>
       </article>
 
       <article class="article-card" data-category="daily">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="globe"></i></span>
         <time class="article-date" datetime="2025-04-15">Apr 15, 2025</time>
         <h2 class="article-title"><a href="./articles/home_networking_router.html" data-i18n="article.router.title">Setting up mesh Wi-Fi at home</a></h2>
         <p class="article-description" data-i18n="article.router.desc">I thought I’d finished setting up the mesh network. Then my parents asked why everything was so slow.</p>
       </article>
 
       <article class="article-card" data-category="projects">
-        <span class="article-icon" aria-hidden="true"><i data-lucide="bot"></i></span>
         <span class="article-date">Notion <i data-lucide="arrow-up-right" aria-hidden="true"></i></span>
         <h2 class="article-title"><a href="https://pewter-stoplight-6c5.notion.site/Passion-Project-Learn-Raspberry-Pi-10d104ec071e80fb8b72f963a5ab63f3" data-i18n="article.raspi.title">Developing an automatic vision measurement system
               using Raspberry Pi</a></h2>
-        <p class="article-description" data-i18n="article.raspi.desc">This is a notion from a project I did. My project was to build an automatic vision test system based on gesture recognition and face recognition on a Raspberry Pi.</p>
+        <p class="article-description" data-i18n="article.raspi.desc">I used a Raspberry Pi to recognize faces and hand gestures for an eye test. My project notes are on Notion.</p>
       </article>
     </div>
 
@@ -235,7 +214,49 @@
       const searchBox = search.closest('.search-container');
       const suggestions = document.getElementById('searchSuggestions');
       const empty = document.querySelector('.empty-state');
-      let category = 'all';
+      const resultCount = document.querySelector('.search-count');
+      const groups = new Map();
+      const searchIndex = new Map();
+      const saved = history.state?.archive;
+      let category = filters.some(btn => btn.dataset.category === saved?.category) ? saved.category : 'all';
+      search.value = saved?.query || '';
+
+      function normalize(text) {
+        return text.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+      }
+
+      for (const card of cards) {
+        const date = card.querySelector('time');
+        const year = date?.dateTime.slice(0, 4) || 'external';
+        if (!groups.has(year)) {
+          const group = document.createElement('section');
+          group.className = 'archive-year';
+          const heading = document.createElement('h2');
+          heading.id = 'year-' + year;
+          heading.textContent = date ? year : 'Elsewhere';
+          if (!date) heading.dataset.i18n = 'passage.external';
+          group.setAttribute('aria-labelledby', heading.id);
+          const entries = document.createElement('div');
+          entries.className = 'year-entries';
+          group.append(heading, entries);
+          grid.append(group);
+          groups.set(year, group);
+        }
+        groups.get(year).lastElementChild.append(card);
+
+        // Index both languages once so changing the reading language preserves results.
+        const fields = [date?.dateTime || 'Notion'];
+        const keys = [...card.querySelectorAll('[data-i18n]')].map(el => el.dataset.i18n);
+        card.dataset.category.split(',').forEach(key => keys.push('passage.filter.' + key));
+        const plain = document.createElement('template');
+        for (const key of keys) {
+          for (const lang of ['en', 'zh']) {
+            plain.innerHTML = LangManager.translate(key, lang);
+            fields.push(plain.content.textContent);
+          }
+        }
+        searchIndex.set(card, fields.map(normalize));
+      }
 
       // Exclude the undated external project from the article count.
       const dates = [...grid.querySelectorAll('time.article-date')];
@@ -244,27 +265,36 @@
       latest.dateTime = dates.map(date => date.dateTime).sort().pop();
 
       function localize() {
-        const formatter = new Intl.DateTimeFormat(document.documentElement.lang, {
+        const short = new Intl.DateTimeFormat(document.documentElement.lang, {
+          month: 'short', day: 'numeric', timeZone: 'UTC'
+        });
+        for (const date of dates) {
+          date.textContent = short.format(new Date(date.dateTime));
+        }
+        latest.textContent = new Date(latest.dateTime).toLocaleDateString(document.documentElement.lang, {
           year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'
         });
-        for (const date of [...dates, latest]) {
-          date.textContent = formatter.format(new Date(date.dateTime));
-        }
         views.forEach(button => button.title = button.getAttribute('aria-label'));
         filterArticles();
       }
 
       function filterArticles() {
-        const query = search.value.trim().toLowerCase();
+        const query = search.value.trim();
+        const terms = query.split(/\s+/).map(normalize);
         const matches = cards.filter(card => {
-          const categories = card.dataset.category.split(',');
-          const labels = filters.filter(btn => categories.includes(btn.dataset.category));
-          const text = [card.textContent, ...labels.map(btn => btn.textContent)].join(' ');
-          const inCategory = category === 'all' || categories.includes(category);
-          card.hidden = !inCategory || !text.toLowerCase().includes(query);
+          const inCategory = category === 'all' || card.dataset.category.split(',').includes(category);
+          const fields = searchIndex.get(card);
+          card.hidden = !inCategory || !terms.every(term => fields.some(field => field.includes(term)));
           return !card.hidden;
         });
+        for (const group of groups.values()) {
+          group.hidden = !group.querySelector('.article-card:not([hidden])');
+        }
         empty.hidden = matches.length > 0;
+        const count = matches.length;
+        resultCount.textContent = !query && category === 'all' ? '' : LangManager.get() === 'zh'
+          ? '找到 ' + count + ' 条记录'
+          : count + (count === 1 ? ' result' : ' results');
         suggestions.replaceChildren();
         suggestions.hidden = !query || !matches.length || document.activeElement !== search;
         if (suggestions.hidden) return;
@@ -277,10 +307,23 @@
         });
       }
 
-      search.addEventListener('input', filterArticles);
+      function saveFilters() {
+        try {
+          const archive = { category, query: search.value };
+          history.replaceState({ ...history.state, archive }, '');
+        } catch { /* Some local file contexts don't support replaceState. */ }
+      }
+      search.addEventListener('input', () => {
+        filterArticles();
+        saveFilters();
+      });
       search.addEventListener('focus', filterArticles);
+      // Safari can blur the input without focusing the tapped link.
+      document.addEventListener('pointerdown', event => {
+        if (!searchBox.contains(event.target)) suggestions.hidden = true;
+      });
       searchBox.addEventListener('focusout', event => {
-        if (!searchBox.contains(event.relatedTarget)) suggestions.hidden = true;
+        if (event.relatedTarget && !searchBox.contains(event.relatedTarget)) suggestions.hidden = true;
       });
       searchBox.addEventListener('keydown', event => {
         if (event.isComposing || suggestions.hidden) return;
@@ -304,36 +347,6 @@
         button.classList.toggle('active', selected);
       }
 
-      // Animate just the visible results. Search typing and language changes stay immediate.
-      function rearrange(change) {
-        if (!Element.prototype.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          change();
-          return;
-        }
-        const positions = new Map();
-        for (const card of cards) {
-          if (!card.hidden) positions.set(card, card.getBoundingClientRect());
-        }
-        cards.forEach(card => card.getAnimations?.().find(anim => anim.id === 'archive-move')?.cancel());
-        change();
-        const visible = cards.filter(card => !card.hidden)
-          .map(card => [card, card.getBoundingClientRect()])
-          .filter(([, box]) => box.bottom > 0 && box.top < innerHeight);
-        visible.forEach(([card, box], i) => {
-          const before = positions.get(card);
-          const x = before ? before.left - box.left : 0;
-          const y = before ? before.top - box.top : 14;
-          const near = before && Math.abs(y) < innerHeight;
-          card.animate([
-            { translate: near ? x + 'px ' + y + 'px' : '0 14px', opacity: near ? .8 : 0 },
-            { translate: '0 0', opacity: 1 }
-          ], {
-            id: 'archive-move', duration: 290, delay: Math.min(i, 4) * 20,
-            easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards'
-          });
-        });
-      }
-
       function setCategory(value) {
         category = value;
         filters.forEach(btn => selectButton(btn, btn.dataset.category === value));
@@ -341,11 +354,13 @@
       }
 
       filters.forEach(btn => btn.addEventListener('click', () => {
-        rearrange(() => setCategory(category === btn.dataset.category ? 'all' : btn.dataset.category));
+        setCategory(category === btn.dataset.category ? 'all' : btn.dataset.category);
+        saveFilters();
       }));
       empty.querySelector('button').addEventListener('click', () => {
         search.value = '';
         setCategory('all');
+        saveFilters();
         search.focus();
       });
 
@@ -355,16 +370,17 @@
       }
 
       try {
-        if (localStorage.getItem('passageViewPreference') === 'list') setView('list');
+        if (localStorage.getItem('passageViewPreference') === 'grid') setView('grid');
       } catch { /* Storage may be unavailable in private browsing. */ }
 
       views.forEach(button => button.addEventListener('click', () => {
         const view = button.dataset.view;
         if (button.classList.contains('active')) return;
-        rearrange(() => setView(view));
+        setView(view);
         try { localStorage.setItem('passageViewPreference', view); } catch { /* Session only. */ }
       }));
 
+      setCategory(category);
       window.addEventListener('langchange', localize);
       window.addEventListener('pageshow', filterArticles);
       localize();

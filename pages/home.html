@@ -27,73 +27,61 @@
     <section class="profile-section">
       <figure class="profile-photo polaroid">
         <span class="washi-tape" aria-hidden="true"></span>
-        <picture><source type="image/webp" srcset="../assets/images/optimized/my-480.webp 480w"><img alt="Junxi Bao" width="682" height="1024" src="../assets/images/my.jpeg" decoding="async" fetchpriority="high"></picture>
+        <picture><source type="image/webp" srcset="../assets/images/optimized/my-480.webp 480w" sizes="(max-width: 720px) 144px, 208px"><img alt="Junxi Bao" width="682" height="1024" src="../assets/images/my.jpeg" decoding="async" fetchpriority="high"></picture>
         <figcaption>Junxi Bao</figcaption>
       </figure>
       <div class="profile-info">
-        <h1 data-i18n="home.profile.h2">Hello, I'm Junxi Bao</h1>
-        <p data-i18n="home.profile.p1">I keep this journal for the little things I’d like to remember, from everyday moments to ideas that turn into projects.</p>
-        <p data-i18n="home.profile.p2">Sometimes it’s a photo. Other times it’s a few notes on building an app or getting the lights in my room to turn on at just the right time.</p>
+        <h1 data-i18n="home.profile.h2">Hi, I’m Junxi Bao</h1>
+        <p data-i18n="home.profile.p1">I’d built a few websites for my classmates before it occurred to me that I didn’t have one of my own. So I made this one.</p>
+        <p data-i18n="home.profile.p2">I wrote about my AP exams here. I also wrote about the time I went for a walk with my mom and came home with a calendar app to make.</p>
         <div class="profile-links">
-          <a href="passage.html" data-i18n="home.cta.articles"><i data-lucide="book-open"></i> Read Articles</a>
-          <a href="mailto:mail@junxibao.com" data-i18n="home.cta.email"><i data-lucide="mail"></i> Get in Touch</a>
+          <a href="passage.html"><span data-i18n="home.cta.articles">All articles</span><i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          <a href="mailto:mail@junxibao.com" data-i18n="home.cta.email">Email me</a>
         </div>
       </div>
     </section>
 
-    <section class="skills-section">
-      <h2 class="section-heading">
-        <i data-lucide="compass" aria-hidden="true"></i>
-        <span data-i18n="home.skills.h2">Craft &amp; Explorations</span>
+    <section class="skills-section" aria-labelledby="topics">
+      <h2 class="section-heading" id="topics">
+        <span data-i18n="home.skills.h2">Things I’ve tried</span>
       </h2>
+      <a class="apps-link" href="apps.html"><span data-i18n="home.apps.h2">My apps</span><i data-lucide="arrow-right" aria-hidden="true"></i></a>
       <div class="skills-grid">
         <button type="button" class="skill-card" data-skill="app-dev" aria-haspopup="dialog" aria-controls="skillModal">
-          <picture><source type="image/webp" srcset="../assets/images/optimized/APPs/Easyagent-480.webp 480w"><img class="skill-bg" alt="" src="../assets/images/APPs/Easyagent.png" width="840" height="842" decoding="async" loading="lazy"></picture>
-          <span class="skill-icon" aria-hidden="true"><i data-lucide="smartphone"></i></span>
-          <span class="skill-name" data-i18n="skill.app-dev.name">Application development</span>
-          <span class="skill-description" data-i18n="skill.app-dev.desc">SQL database, Capacitor Framework, API keys,
-            Network Request</span>
+          <span class="skill-name" data-i18n="skill.app-dev.name">Writing apps</span>
+          <span class="skill-description" data-i18n="skill.app-dev.desc">A summer spent getting Purpura Elf into the App Store</span>
+          <i data-lucide="chevron-right" aria-hidden="true"></i>
         </button>
 
         <button type="button" class="skill-card" data-skill="smart-home" aria-haspopup="dialog" aria-controls="skillModal">
-          <picture><source type="image/webp" srcset="../assets/images/optimized/intelligent_home/Chandelier-480.webp 480w"><img class="skill-bg" alt="" src="../assets/images/intelligent_home/Chandelier.jpg" width="629" height="756" decoding="async" loading="lazy"></picture>
-          <span class="skill-icon" aria-hidden="true"><i data-lucide="home"></i></span>
-          <span class="skill-name" data-i18n="skill.smart-home.name">Smart Home</span>
-          <span class="skill-description" data-i18n="skill.smart-home.desc">Home Assistant, IoT, Automation</span>
+          <span class="skill-name" data-i18n="skill.smart-home.name">My room</span>
+          <span class="skill-description" data-i18n="skill.smart-home.desc">I just wanted the curtains to open on their own</span>
+          <i data-lucide="chevron-right" aria-hidden="true"></i>
         </button>
 
         <button type="button" class="skill-card" data-skill="web-dev" aria-haspopup="dialog" aria-controls="skillModal">
-          <picture><source type="image/webp" srcset="../assets/images/optimized/Obsidian/Obsidian_Primary_Theme-480.webp 480w"><img class="skill-bg" alt="" src="../assets/images/Obsidian/Obsidian_Primary_Theme.png" width="3024" height="1898" decoding="async" loading="lazy"></picture>
-          <span class="skill-icon" aria-hidden="true"><i data-lucide="globe"></i></span>
-          <span class="skill-name" data-i18n="skill.web-dev.name">Web Development</span>
-          <span class="skill-description" data-i18n="skill.web-dev.desc">HTML, CSS, JavaScript</span>
+          <span class="skill-name" data-i18n="skill.web-dev.name">This blog</span>
+          <span class="skill-description" data-i18n="skill.web-dev.desc">From my Raspberry Pi to Cloudflare</span>
+          <i data-lucide="chevron-right" aria-hidden="true"></i>
         </button>
 
         <button type="button" class="skill-card" data-skill="raspberry-pi" aria-haspopup="dialog" aria-controls="skillModal">
-          <picture><source type="image/webp" srcset="../assets/images/optimized/intelligent_home/Raspberry_Pi-480.webp 480w"><img class="skill-bg" alt="" src="../assets/images/intelligent_home/Raspberry_Pi.jpg" width="487" height="619" decoding="async" loading="lazy"></picture>
-          <span class="skill-icon" aria-hidden="true"><i data-lucide="cpu"></i></span>
           <span class="skill-name" data-i18n="skill.raspberry-pi.name">Raspberry Pi</span>
-          <span class="skill-description" data-i18n="skill.raspberry-pi.desc">Embedded Systems, Linux, Face Recognition
-          </span>
+          <span class="skill-description" data-i18n="skill.raspberry-pi.desc">An eye test that reads hand gestures</span>
+          <i data-lucide="chevron-right" aria-hidden="true"></i>
         </button>
 
         <button type="button" class="skill-card" data-skill="web3" aria-haspopup="dialog" aria-controls="skillModal">
-          <picture><source type="image/webp" srcset="../assets/images/optimized/Tangem/card-480.webp 480w"><img class="skill-bg" alt="" src="../assets/images/Tangem/card.png" width="1248" height="980" decoding="async" loading="lazy"></picture>
-          <span class="skill-icon" aria-hidden="true"><i data-lucide="coins"></i></span>
-          <span class="skill-name" data-i18n="skill.web3.name">Web 3</span>
-          <span class="skill-description" data-i18n="skill.web3.desc">Blockchain, Smart Contracts, DApps</span>
+          <span class="skill-name" data-i18n="skill.web3.name">Web3</span>
+          <span class="skill-description" data-i18n="skill.web3.desc">A ChatGPT subscription and a 500 yuan loss</span>
+          <i data-lucide="chevron-right" aria-hidden="true"></i>
         </button>
 
-        <a class="apps-link" href="apps.html">
-          <span class="skill-name" data-i18n="home.apps.h2">Handcrafted Apps</span>
-          <span class="skill-description" data-i18n="home.apps.subtitle">Discover the software and tools I've built</span>
-          <span class="apps-cta" data-i18n="home.apps.btn"><i data-lucide="smartphone"></i> Open App List</span>
-        </a>
       </div>
     </section>
 
     <footer class="uptime-section">
-      <p class="uptime-label" data-i18n="uptime.label">Quietly recording for</p>
+      <p class="uptime-label" data-i18n="uptime.label">Online for</p>
       <div class="uptime-counter">
         <div class="uptime-unit">
           <span class="uptime-value" id="uptime-days">000</span>
@@ -101,15 +89,15 @@
         </div>
         <div class="uptime-unit">
           <span class="uptime-value" id="uptime-hours">00</span>
-          <span class="uptime-name" data-i18n="uptime.hours">hours</span>
+          <span class="uptime-name" data-i18n="uptime.hours">hrs</span>
         </div>
         <div class="uptime-unit">
           <span class="uptime-value" id="uptime-mins">00</span>
-          <span class="uptime-name" data-i18n="uptime.mins">mins</span>
+          <span class="uptime-name" data-i18n="uptime.mins">min</span>
         </div>
         <div class="uptime-unit">
           <span class="uptime-value" id="uptime-secs">00</span>
-          <span class="uptime-name" data-i18n="uptime.secs">secs</span>
+          <span class="uptime-name" data-i18n="uptime.secs">sec</span>
         </div>
       </div>
     </footer>
@@ -141,43 +129,39 @@
       const contentMap = {
         'app-dev': {
           en: {
-            title: 'Application development',
             html: [
               '<div class="section">',
-              '<p class="intro">A classmate invited me to collaborate on a project: an app specifically designed to help purpura (HSP) patients. To achieve cross-platform support, I chose an H5 + Capacitor approach for the frontend, Flask for backend routing, and MySQL for the database.</p>',
-              '<p class="intro">Additionally, out of interest in Apple\'s native development, I independently built a calendar app in Swift to get familiar with the iOS development workflow.</p>',
+              '<p class="intro">I spent a summer making Purpura Elf with a classmate. We used H5 and Capacitor for the app, Flask and MySQL on the server. By the time it was on the App Store, I had a developer account and another app to write. My mom wanted a calendar.</p>',
               '</div>',
               '<div class="section">',
               '<div class="section-title">Related articles</div>',
               '<div class="related-list">',
-              '<a class="related-link" href="./articles/AI_Agent_Apps.html"><i data-lucide="smartphone"></i> Two little Mac apps I made for myself</a>',
-              '<a class="related-link" href="./articles/CTB_National_Championship.html"><i data-lucide="trophy"></i> A few days in Shanghai for the CTB finals</a>',
-              '<a class="related-link" href="./articles/App_Making.html"><i data-lucide="smartphone"></i> Making Purpura Elf, part 1. A summer project</a>',
-              '<a class="related-link" href="./articles/App_Making_2.html"><i data-lucide="smartphone"></i> Making Purpura Elf, part 2. Getting into the App Store</a>',
-              '<a class="related-link" href="./articles/App_Making_3.html"><i data-lucide="smartphone"></i> Making Purpura Elf, part 3. What I fixed after release</a>',
-              '<a class="related-link" href="./articles/App_Making_4.html"><i data-lucide="smartphone"></i> Making Purpura Elf, part 4. Waiting for my copyright certificate</a>',
-              '<a class="related-link" href="./articles/calendar.html"><i data-lucide="calendar"></i> How I ended up making a calendar for my mom</a>',
+              '<a class="related-link" href="./articles/AI_Agent_Apps.html">Two little Mac apps I made for myself</a>',
+              '<a class="related-link" href="./articles/CTB_National_Championship.html">A few days in Shanghai for the CTB finals</a>',
+              '<a class="related-link" href="./articles/App_Making.html">Making Purpura Elf, part 1. A summer project</a>',
+              '<a class="related-link" href="./articles/App_Making_2.html">Making Purpura Elf, part 2. Getting into the App Store</a>',
+              '<a class="related-link" href="./articles/App_Making_3.html">Making Purpura Elf, part 3. What I fixed after release</a>',
+              '<a class="related-link" href="./articles/App_Making_4.html">Making Purpura Elf, part 4. Waiting for my copyright certificate</a>',
+              '<a class="related-link" href="./articles/calendar.html">How I ended up making a calendar for my mom</a>',
               '</div>',
               '</div>'
             ].join('')
           },
           zh: {
-            title: '应用开发',
             html: [
               '<div class="section">',
-              '<p class="intro">一位同学邀请我合作开发一款专为紫癜（HSP）患者设计的应用。为实现跨平台支持，前端采用 H5 + Capacitor 方案，后端使用 Flask 处理路由，数据库选用 MySQL。</p>',
-              '<p class="intro">此外，出于对 Apple 原生开发的兴趣，我独立用 Swift 开发了一款日历应用，以熟悉 iOS 开发流程。</p>',
+              '<p class="intro">暑假和同学一起写了紫癜精灵。前端用的 H5 和 Capacitor，后端是 Flask 和 MySQL。后来我妈说她想要个日历，我一想，反正苹果开发者账号都有了，就又去学了下 Swift。</p>',
               '</div>',
               '<div class="section">',
               '<div class="section-title">相关文章</div>',
               '<div class="related-list">',
-              '<a class="related-link" href="./articles/AI_Agent_Apps.html"><i data-lucide="smartphone"></i> 最近给自己写了两个小工具，Easy Agent 和 WeChatAutoReply</a>',
-              '<a class="related-link" href="./articles/CTB_National_Championship.html"><i data-lucide="trophy"></i> 去上海参加 CTB 全国赛的那几天</a>',
-              '<a class="related-link" href="./articles/App_Making.html"><i data-lucide="smartphone"></i> 我做 App 的过程（一）暑假开工了</a>',
-              '<a class="related-link" href="./articles/App_Making_2.html"><i data-lucide="smartphone"></i> 我做 App 的过程（二）总算上架了</a>',
-              '<a class="related-link" href="./articles/App_Making_3.html"><i data-lucide="smartphone"></i> 我做 App 的过程（三）上架以后还得接着改</a>',
-              '<a class="related-link" href="./articles/App_Making_4.html"><i data-lucide="smartphone"></i> 我做 App 的过程（四）等了三个半月的软著</a>',
-              '<a class="related-link" href="./articles/calendar.html"><i data-lucide="calendar"></i> 陪妈妈散了个步，回来做了个日历</a>',
+              '<a class="related-link" href="./articles/AI_Agent_Apps.html">最近给自己写了两个小工具，Easy Agent 和 WeChatAutoReply</a>',
+              '<a class="related-link" href="./articles/CTB_National_Championship.html">去上海参加 CTB 全国赛的那几天</a>',
+              '<a class="related-link" href="./articles/App_Making.html">我做 App 的过程（一）暑假开工了</a>',
+              '<a class="related-link" href="./articles/App_Making_2.html">我做 App 的过程（二）总算上架了</a>',
+              '<a class="related-link" href="./articles/App_Making_3.html">我做 App 的过程（三）上架以后还得接着改</a>',
+              '<a class="related-link" href="./articles/App_Making_4.html">我做 App 的过程（四）等了三个半月的软著</a>',
+              '<a class="related-link" href="./articles/calendar.html">陪妈妈散了个步，回来做了个日历</a>',
               '</div>',
               '</div>'
             ].join('')
@@ -185,33 +169,31 @@
         },
         'smart-home': {
           en: {
-            title: 'Smart Home',
             html: [
               '<div class="section">',
-              '<p class="intro">Since switching my home router to Xiaomi\'s soft router, I\'ve been eager to bring more Xiaomi smart‑home devices into my space. That\'s how I began my journey toward a truly intelligent home.</p>',
+              '<p class="intro">I got smart bulbs so I could dim the lights from my phone. Then I got tired of reaching for my phone, so I put two sensors in my bedroom and one in the bathroom.</p>',
               '</div>',
               '<div class="section">',
               '<div class="section-title">Related articles</div>',
               '<div class="related-list">',
-              '<a class="related-link" href="./articles/intelligent_home.html"><i data-lucide="home"></i> How I automated my room</a>',
-              '<a class="related-link" href="./album/intelligent_home_image.html"><i data-lucide="image"></i> Smart Home Gallery</a>',
-              '<a class="related-link" href="./articles/home_networking_router.html"><i data-lucide="globe"></i> Setting up mesh Wi-Fi at home</a>',
+              '<a class="related-link" href="./articles/intelligent_home.html">How I automated my room</a>',
+              '<a class="related-link" href="./album/intelligent_home_image.html">Smart Home Gallery</a>',
+              '<a class="related-link" href="./articles/home_networking_router.html">Setting up mesh Wi-Fi at home</a>',
               '</div>',
               '</div>'
             ].join('')
           },
           zh: {
-            title: '智能家居',
             html: [
               '<div class="section">',
-              '<p class="intro">自从把家里的路由器换成小米软路由后，我就一直想把更多小米智能家居设备引入我的空间，就此开启了迈向真正智能家居的旅程。</p>',
+              '<p class="intro">刚换完灯泡的时候，躺在床上拿手机调亮度还挺好玩的。后来连手机也懒得拿了，就在卧室装了两个人体传感器，洗手间装了一个。</p>',
               '</div>',
               '<div class="section">',
               '<div class="section-title">相关文章</div>',
               '<div class="related-list">',
-              '<a class="related-link" href="./articles/intelligent_home.html"><i data-lucide="home"></i> 我房间里的智能之路</a>',
-              '<a class="related-link" href="./album/intelligent_home_image.html"><i data-lucide="image"></i> 智能家居相册</a>',
-              '<a class="related-link" href="./articles/home_networking_router.html"><i data-lucide="globe"></i> 我在家里折腾 Mesh 的那几天</a>',
+              '<a class="related-link" href="./articles/intelligent_home.html">我房间里的智能之路</a>',
+              '<a class="related-link" href="./album/intelligent_home_image.html">智能家居相册</a>',
+              '<a class="related-link" href="./articles/home_networking_router.html">我在家里折腾 Mesh 的那几天</a>',
               '</div>',
               '</div>'
             ].join('')
@@ -219,31 +201,29 @@
         },
         'web-dev': {
           en: {
-            title: 'Web Development',
             html: [
               '<div class="section">',
-              '<p class="intro">I\'ve long wanted to have my own website. At first, I simply ran it on a Raspberry Pi with no domain, so nobody else could access it. Over time, by learning the right technologies, I finally made my site accessible to people around the world.</p>',
+              '<p class="intro">The first version ran on a Raspberry Pi at home. I had no domain and nobody else could see it. Later, while setting up Home Assistant, I came across Cloudflare and moved my blog there.</p>',
               '</div>',
               '<div class="section">',
               '<div class="section-title">Related articles</div>',
               '<div class="related-list">',
-              '<a class="related-link" href="./articles/My_Web_My_rules.html"><i data-lucide="globe"></i> My Website, My Rules</a>',
-              '<a class="related-link" href="./articles/Cloudflare.html"><i data-lucide="cloud"></i> How my blog ended up on Cloudflare</a>',
+              '<a class="related-link" href="./articles/My_Web_My_rules.html">My Website, My Rules</a>',
+              '<a class="related-link" href="./articles/Cloudflare.html">How my blog ended up on Cloudflare</a>',
               '</div>',
               '</div>'
             ].join('')
           },
           zh: {
-            title: '网页开发',
             html: [
               '<div class="section">',
-              '<p class="intro">我一直想拥有自己的网站。最初只是在树莓派上运行，没有域名，外界无法访问。随着时间推移，学习了正确的技术后，终于让网站能够被全球访问。</p>',
+              '<p class="intro">最早我把网站放在家里的树莓派上，连域名都没有，只有我自己能看。后来为了在外面也能用 Home Assistant，接触到了 Cloudflare，顺便把博客搬了过去。</p>',
               '</div>',
               '<div class="section">',
               '<div class="section-title">相关文章</div>',
               '<div class="related-list">',
-              '<a class="related-link" href="./articles/My_Web_My_rules.html"><i data-lucide="globe"></i> 我的网站，我的规则</a>',
-              '<a class="related-link" href="./articles/Cloudflare.html"><i data-lucide="cloud"></i> 互联网大善人 Cloudflare</a>',
+              '<a class="related-link" href="./articles/My_Web_My_rules.html">我的网站，我的规则</a>',
+              '<a class="related-link" href="./articles/Cloudflare.html">互联网大善人 Cloudflare</a>',
               '</div>',
               '</div>'
             ].join('')
@@ -251,29 +231,27 @@
         },
         'raspberry-pi': {
           en: {
-            title: 'Raspberry Pi',
             html: [
               '<div class="section">',
-              '<p class="intro">I learned my way around Linux on a Raspberry Pi and used it to build projects like a face recognition system.</p>',
+              '<p class="intro">I learned Linux on my Raspberry Pi. For one project I used a camera to recognize faces and hand gestures during an eye test.</p>',
               '</div>',
               '<div class="section">',
               '<div class="section-title">Related articles</div>',
               '<div class="related-list">',
-              '<a class="related-link" href="https://pewter-stoplight-6c5.notion.site/Passion-Project-Learn-Raspberry-Pi-10d104ec071e80fb8b72f963a5ab63f3" target="_blank" rel="noopener"><i data-lucide="bot"></i> Developing an automatic vision measurement system using Raspberry Pi</a>',
+              '<a class="related-link" href="https://pewter-stoplight-6c5.notion.site/Passion-Project-Learn-Raspberry-Pi-10d104ec071e80fb8b72f963a5ab63f3" target="_blank" rel="noopener">Developing an automatic vision measurement system using Raspberry Pi</a>',
               '</div>',
               '</div>'
             ].join('')
           },
           zh: {
-            title: '树莓派',
             html: [
               '<div class="section">',
-              '<p class="intro">我用树莓派学习 Linux，也试着在上面做了一个人脸识别系统。</p>',
+              '<p class="intro">我最开始是在树莓派上学的 Linux。后来拿它做了个测视力的项目，用摄像头识别人脸和手势。</p>',
               '</div>',
               '<div class="section">',
               '<div class="section-title">相关文章</div>',
               '<div class="related-list">',
-              '<a class="related-link" href="https://pewter-stoplight-6c5.notion.site/Passion-Project-Learn-Raspberry-Pi-10d104ec071e80fb8b72f963a5ab63f3" target="_blank" rel="noopener"><i data-lucide="bot"></i> 基于树莓派开发自动视力测量系统</a>',
+              '<a class="related-link" href="https://pewter-stoplight-6c5.notion.site/Passion-Project-Learn-Raspberry-Pi-10d104ec071e80fb8b72f963a5ab63f3" target="_blank" rel="noopener">基于树莓派开发自动视力测量系统</a>',
               '</div>',
               '</div>'
             ].join('')
@@ -281,31 +259,29 @@
         },
         'web3': {
           en: {
-            title: 'Web 3',
             html: [
               '<div class="section">',
-              '<p class="intro">My entry into Web3 was purely accidental—just trying to pay for ChatGPT evolved into a fascination with decentralized technology. Now, I explore blockchain, crypto assets, and the future of the internet.</p>',
+              '<p class="intro">I was looking for a way to pay for ChatGPT. Somewhere along the way I lost 500 yuan on my first ETH trade. The first thing I bought with Bitcoin was a wallet.</p>',
               '</div>',
               '<div class="section">',
               '<div class="section-title">Related articles</div>',
               '<div class="related-list">',
-              '<a class="related-link" href="./articles/From_500_RMB_Liquidation_to_Web3.html"><i data-lucide="coins"></i> I only meant to pay for ChatGPT. Then I lost 500 yuan.</a>',
-              '<a class="related-link" href="./articles/Tangem_Cold_Wallet_Unboxing.html"><i data-lucide="credit-card"></i> I paid over 200 yuan for a plastic card? Unboxing Tangem</a>',
+              '<a class="related-link" href="./articles/From_500_RMB_Liquidation_to_Web3.html">I only meant to pay for ChatGPT. Then I lost 500 yuan.</a>',
+              '<a class="related-link" href="./articles/Tangem_Cold_Wallet_Unboxing.html">I paid over 200 yuan for a plastic card? Unboxing Tangem</a>',
               '</div>',
               '</div>'
             ].join('')
           },
           zh: {
-            title: 'Web 3',
             html: [
               '<div class="section">',
-              '<p class="intro">我进入Web3完全是个意外——仅仅是为了给ChatGPT充值，却演变成了对去中心化技术的着迷。现在，我探索区块链、加密资产和互联网的未来。</p>',
+              '<p class="intro">我一开始只是想给 ChatGPT 续个费，后来拿了 500 元去买 ETH，第一次开合约就爆仓了。至于第一次用 BTC 买东西，买了个钱包。</p>',
               '</div>',
               '<div class="section">',
               '<div class="section-title">相关文章</div>',
               '<div class="related-list">',
-              '<a class="related-link" href="./articles/From_500_RMB_Liquidation_to_Web3.html"><i data-lucide="coins"></i> 本来只想给 ChatGPT 续费，结果亏了 500 元</a>',
-              '<a class="related-link" href="./articles/Tangem_Cold_Wallet_Unboxing.html"><i data-lucide="credit-card"></i> 花了两百多元买了张塑料卡？开箱 Tangem</a>',
+              '<a class="related-link" href="./articles/From_500_RMB_Liquidation_to_Web3.html">本来只想给 ChatGPT 续费，结果亏了 500 元</a>',
+              '<a class="related-link" href="./articles/Tangem_Cold_Wallet_Unboxing.html">花了两百多元买了张塑料卡？开箱 Tangem</a>',
               '</div>',
               '</div>'
             ].join('')
@@ -316,7 +292,7 @@
       function showSkill(key) {
         const lang = LangManager.get();
         const content = contentMap[key][lang];
-        titleEl.textContent = content.title;
+        titleEl.textContent = LangManager.translate('skill.' + key + '.name');
         bodyEl.innerHTML = content.html;
         bodyEl.scrollTop = 0;
         window.lucide?.createIcons({ root: bodyEl });

@@ -18,7 +18,7 @@ function _themeUpdateURL(theme) {
   try {
     var url = new URL(window.location.href);
     url.searchParams.set('theme', theme);
-    history.replaceState(null, '', url.toString());
+    history.replaceState(history.state, '', url.toString());
   } catch (e) {}
 }
 

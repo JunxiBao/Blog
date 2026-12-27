@@ -1,192 +1,79 @@
-.apps-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  padding-bottom: 84px;
-}
-
+.apps-grid { padding-bottom: 5rem; }
 .app-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 2rem;
-  background: var(--bg-secondary);
-  -webkit-backdrop-filter: blur(14px) saturate(130%);
-  backdrop-filter: blur(14px) saturate(130%);
-  box-shadow: var(--shadow-paper);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-card);
-  transition:
-    transform .34s var(--ease-out-expo),
-    box-shadow .34s var(--ease-out-expo),
-    border-color .28s ease;
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) minmax(12rem, 14rem);
+  grid-template-areas: "icon title links" "icon description links" ". story links";
+  align-items: start;
+  column-gap: 2rem;
+  row-gap: .5rem;
+  border-top: 1px solid var(--border-strong);
+  padding: 2.5rem 0 1.8rem;
 }
-.app-card::before {
-  content: '';
-  position: absolute;
-  inset: 6px;
-  border: 1px solid color-mix(in srgb, var(--border-color) 70%, transparent);
-  border-radius: 9px;
-  pointer-events: none;
-  transition: border-color .28s ease;
-}
-.app-card:is(:hover, :focus-within) {
-  transform: translateY(-4px);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-paper-hover);
-}
-.app-card:is(:hover, :focus-within)::before {
-  border-color: color-mix(in srgb, var(--accent-primary) 24%, transparent);
-}
-.app-card:is(:hover, :focus-within) .app-icon {
-  transform: translateY(-4px) rotate(-4deg) scale(1.03);
-  box-shadow: 0 10px 22px rgba(36, 48, 60, .18), 0 0 0 1px var(--border-strong);
-}
-.app-card:nth-child(even):is(:hover, :focus-within) .app-icon {
-  transform: translateY(-4px) rotate(4deg) scale(1.03);
-}
-
-.app-card header {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  margin-bottom: 1.25rem;
-}
-
+.app-card header { display: contents; }
 .app-card h2 {
-  font: 600 1.62rem/1.28 var(--font-serif);
+  grid-area: title;
+  font-size: 1.75rem;
   overflow-wrap: anywhere;
 }
-
 .app-icon {
-  transition: transform .38s var(--ease-spring), box-shadow .34s var(--ease-out-expo);
-  flex: none;
-  width: 68px;
+  grid-area: icon;
+  width: 100%;
   aspect-ratio: 1;
   border-radius: 23%;
   overflow: hidden;
-  background: var(--bg-primary);
-  box-shadow: 0 4px 12px rgba(36, 48, 60, .12), 0 0 0 1px var(--border-color);
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--border-color), var(--shadow-paper);
 }
-
-.app-icon img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
+.app-icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .app-icon .dark-image,
 [data-theme="dark"] .app-icon .light-image { display: none; }
 [data-theme="dark"] .app-icon .dark-image { display: block; }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .app-icon .light-image { display: none; }
-  :root:not([data-theme]) .app-icon .dark-image { display: block; }
-}
-
 .app-card p {
-  position: relative;
-  flex: 1;
+  grid-area: description;
   color: var(--text-secondary);
-  line-height: 1.82;
+  line-height: 1.8;
   text-wrap: pretty;
 }
-
-.app-story,
-.app-links a {
-  position: relative;
+.app-story, .app-links a {
   display: inline-flex;
   align-items: center;
-  gap: .45rem;
+  gap: .5rem;
+  min-height: 44px;
+  font-size: .9rem;
+  font-weight: 550;
   text-decoration: none;
-  font-weight: 600;
 }
-
-.app-story {
-  align-self: flex-start;
-  color: var(--ink-accent);
-  margin: 1rem 0 1.35rem;
-  font-size: .92rem;
-}
-
-.app-story svg {
-  transition: transform .3s var(--ease-spring);
-  width: 1rem;
-  height: 1rem;
-}
-.app-story:is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
-
-.app-story:hover {
-  text-decoration: underline var(--accent-warm);
-  text-underline-offset: .3em;
-}
-
+.app-story { grid-area: story; justify-self: start; }
+.app-story svg { transition: transform .22s ease; }
+.app-story:is(:hover, :focus-visible) svg { transform: translateX(4px); }
 .app-links {
-  position: relative;
+  grid-area: links;
   display: flex;
+  justify-content: flex-end;
+  align-items: center;
   flex-wrap: wrap;
-  gap: .55rem;
-  padding-top: 1.2rem;
-  border-top: 1px dashed var(--border-color);
+  gap: 0 1.25rem;
 }
-
-.app-links a {
-  min-height: 40px;
-  padding: .45rem 1rem;
-  font-size: .85rem;
-  background: color-mix(in srgb, var(--bg-primary) 86%, transparent);
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-  color: var(--text-primary);
-  transition:
-    background-color .22s ease,
-    border-color .22s ease,
-    box-shadow .24s var(--ease-out-expo),
-    transform .24s var(--ease-out-expo);
-}
-
-.app-links img {
-  width: 1rem;
-  height: 1rem;
-  opacity: .84;
-}
-
+.app-links a { color: var(--text-primary); }
+.app-links img { width: 1rem; height: 1rem; }
 [data-theme="dark"] .app-links img { filter: invert(1); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .app-links img { filter: invert(1); }
+.app-card a:hover { text-decoration: underline; text-decoration-color: var(--accent-warm); }
+@media (max-width: 880px) {
+  .app-card {
+    grid-template-columns: 76px minmax(0, 1fr);
+    grid-template-areas: "icon title" "icon description" ". story" ". links";
+    gap: .45rem 1.5rem;
+  }
+  .app-links { justify-content: flex-start; }
 }
-
-.app-links a:hover {
-  transform: translateY(-2px);
-  background-color: var(--bg-tertiary);
-  border-color: var(--accent-warm);
-  box-shadow: 0 6px 14px -6px rgba(36, 48, 60, 0.16);
-}
-.app-links a:active { transform: translateY(0) scale(.96); }
-
-@media (max-width: 1024px) {
-  .app-card { padding: 1.6rem; }
-  .app-links a { padding-inline: .8rem; }
-}
-
-@media (max-width: 850px) {
-  .apps-grid { grid-template-columns: minmax(0, 1fr); }
-  .app-links a { min-height: 44px; }
-}
-
-@media (max-width: 520px) {
-  .app-card { padding: 1.35rem; }
-  .app-card header { gap: .9rem; }
-  .app-icon { width: 54px; }
-  .app-card h2 { font-size: 1.32rem; }
-}
-
-/* Silky first-paint cascade for app showcase cards */
-@media (prefers-reduced-motion: no-preference) {
-  .apps-grid .app-card:not(.reveal-up):nth-child(1) { animation: enter-up .72s .16s cubic-bezier(.16, 1, .3, 1) backwards; }
-  .apps-grid .app-card:not(.reveal-up):nth-child(2) { animation: enter-up .72s .24s cubic-bezier(.16, 1, .3, 1) backwards; }
-  .apps-grid .app-card:not(.reveal-up):nth-child(3) { animation: enter-up .72s .32s cubic-bezier(.16, 1, .3, 1) backwards; }
-  .apps-grid .app-card:not(.reveal-up):nth-child(4) { animation: enter-up .72s .4s cubic-bezier(.16, 1, .3, 1) backwards; }
+@media (max-width: 600px) {
+  .app-card {
+    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-areas: "icon title" "description description" "story story" "links links";
+    gap: .25rem 1rem;
+    padding: 1.5rem 0 1rem;
+  }
+  .app-card h2 { align-self: center; font-size: 1.4rem; }
+  .app-card p { margin-top: .7rem; font-size: .96rem; }
+  .app-links { gap: 0 1rem; }
 }

@@ -36,7 +36,7 @@
   let toastEl = null;
   let toastTimer = null;
 
-  function showToast(message) {
+  function showToast(message, success = true) {
     if (!toastEl) {
       toastEl = document.createElement('div');
       toastEl.className = 'reading-toast';
@@ -46,6 +46,7 @@
       document.body.append(toastEl);
       window.lucide?.createIcons();
     }
+    toastEl.querySelector('.lucide')?.toggleAttribute('hidden', !success);
     toastEl.querySelector('span').textContent = message;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
@@ -69,12 +70,11 @@
 
   function initScrollTracker() {
     let pending = false;
-    let cachedToolbarHeight = toolbar ? toolbar.offsetHeight + 12 : 0;
-    let lastScrolled = null;
+    let cachedToolbarHeight = toolbar?.offsetHeight || 0;
     let lastShowTitle = null;
 
     function measure() {
-      cachedToolbarHeight = toolbar ? toolbar.offsetHeight + 12 : 0;
+      cachedToolbarHeight = toolbar?.offsetHeight || 0;
     }
 
     function update() {
@@ -82,11 +82,6 @@
       const scrollY = window.scrollY || window.pageYOffset;
 
       if (toolbar) {
-        const isScrolled = scrollY > 16;
-        if (isScrolled !== lastScrolled) {
-          lastScrolled = isScrolled;
-          toolbar.classList.toggle('is-scrolled', isScrolled);
-        }
         const showTitle = scrollY > 170;
         if (showTitle !== lastShowTitle) {
           lastShowTitle = showTitle;
@@ -116,7 +111,7 @@
     update();
   }
 
-  function initPageTurns() {
+  function initArticleNavigation() {
     const index = articles.findIndex(([file]) => location.pathname.endsWith('/' + file));
     if (index < 0) return;
 
@@ -140,12 +135,8 @@
     article.after(turns);
 
     if (toolbar) {
-      const number = String(index + 1).padStart(2, '0');
-      toolbar.insertAdjacentHTML('beforeend', `
-        <div class="toolbar-center">
-          <span class="folio" aria-hidden="true">${number} / ${articles.length}</span>
-          <button type="button" class="toolbar-title-btn" title="Back to top"></button>
-        </div>
+      toolbar.querySelector('.back-button').insertAdjacentHTML('afterend', `
+        <button type="button" class="toolbar-title-btn" title="Back to top"></button>
         <span class="reading-progress" aria-hidden="true"></span>`);
 
       toolbarTitleBtn = toolbar.querySelector('.toolbar-title-btn');
@@ -194,17 +185,19 @@
       dateEl.insertAdjacentHTML(
         'beforeend',
         `<span class="reading-meta-sep" aria-hidden="true">·</span>
-         <span class="reading-time-badge"><i data-lucide="clock" aria-hidden="true"></i>${label}</span>`
+         <span>${label}</span>`
       );
     }
   }
 
-  function initInlineCodeHints() {
-    article.querySelectorAll('.article-content :not(pre) > code').forEach(code => {
-      if (code.textContent.trim().length <= 18) {
-        code.classList.add('code-short');
-      }
-    });
+  async function copyText(text, isZh) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      showToast(isZh ? '未能复制，请手动复制' : 'Couldn’t copy. Please copy manually.', false);
+      return false;
+    }
   }
 
   function initHeadingAnchors() {
@@ -219,7 +212,7 @@
       btn.innerHTML = '<i data-lucide="link-2" aria-hidden="true"></i>';
 
       let resetTimer = null;
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         const hash = '#' + heading.id;
         if (location.protocol !== 'file:') {
           history.replaceState(history.state, '', hash);
@@ -229,9 +222,7 @@
         heading.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
         flashHeading(heading);
 
-        if (navigator.clipboard?.writeText) {
-          navigator.clipboard.writeText(location.href).catch(() => {});
-        }
+        if (!await copyText(location.href, isZh)) return;
         showToast(isZh ? '已复制小节链接' : 'Section link copied');
         btn.classList.add('copied');
         btn.innerHTML = '<i data-lucide="check" aria-hidden="true"></i>';
@@ -255,6 +246,7 @@
       const wrap = document.createElement('div');
       wrap.className = 'code-block-wrap';
       pre.before(wrap);
+      pre.tabIndex = 0;
       wrap.append(pre);
 
       const isZh = Boolean(pre.closest('.lang-zh'));
@@ -268,11 +260,9 @@
       btn.innerHTML = `<i data-lucide="copy" aria-hidden="true"></i><span>${copyLabel}</span>`;
 
       let resetTimer = null;
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         const code = pre.querySelector('code')?.textContent ?? pre.textContent;
-        if (navigator.clipboard?.writeText) {
-          navigator.clipboard.writeText(code).catch(() => {});
-        }
+        if (!await copyText(code, isZh)) return;
         showToast(isZh ? '代码已复制' : 'Code copied');
         btn.classList.add('copied');
         btn.innerHTML = `<i data-lucide="check" aria-hidden="true"></i><span>${copiedLabel}</span>`;
@@ -285,7 +275,7 @@
         }, 1600);
       });
 
-      wrap.append(btn);
+      wrap.prepend(btn);
     });
   }
 
@@ -324,69 +314,6 @@
     });
   }
 
-  function initScrollReveal() {
-    if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
-
-    const observer = new IntersectionObserver(
-      entries => {
-        let batchIdx = 0;
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target;
-          const delay = Math.min(batchIdx * 36, 144);
-          batchIdx++;
-          if (delay > 0) {
-            el.style.transitionDelay = delay + 'ms';
-            el.addEventListener('transitionend', () => {
-              el.style.transitionDelay = '';
-            }, { once: true });
-          }
-          el.classList.add('is-revealed');
-          observer.unobserve(el);
-        });
-      },
-      { rootMargin: '0px 0px -24px 0px', threshold: 0.01 }
-    );
-
-    function observeActiveBlocks() {
-      const lang = window.LangManager?.get() || 'en';
-      const scope = article.querySelector('.lang-' + lang) || article;
-      // Target individual blocks inside both flat articles and <section>-wrapped chapters
-      const contentBlocks = Array.from(
-        scope.querySelectorAll(
-          '.article-content :is(h2, h3, h4, p, ul, ol, blockquote, .code-block-wrap, .image-zoom, table, .image-gallery), .gallery .photo-card'
-        )
-      ).filter(el => !el.hidden && !el.closest('.toc, blockquote, li, .image-gallery > *'));
-
-      const targets = [...contentBlocks, ...document.querySelectorAll('.article-turns a')];
-      const viewHeight = window.innerHeight;
-
-      targets.forEach(el => {
-        if (el.classList.contains('is-revealed')) return;
-        const rect = el.getBoundingClientRect();
-        if (rect.top < viewHeight * 0.96) {
-          el.classList.remove('reveal-item');
-          el.classList.add('is-revealed');
-        } else {
-          el.classList.add('reveal-item');
-          observer.observe(el);
-        }
-      });
-    }
-
-    observeActiveBlocks();
-    window.addEventListener('langchange', () => {
-      const lang = window.LangManager?.get() || 'en';
-      const activeBlock = article.querySelector('.lang-' + lang);
-      if (activeBlock) {
-        activeBlock.classList.remove('lang-switching');
-        void activeBlock.offsetWidth;
-        activeBlock.classList.add('lang-switching');
-      }
-      requestAnimationFrame(observeActiveBlocks);
-    });
-  }
-
   function updateTitle() {
     const title = getActiveTitleText();
     document.title = title;
@@ -398,7 +325,7 @@
 
   function initContents() {
     const sources = article.querySelectorAll('.toc');
-    if (!sources.length) return;
+    if (!sources.length || !toolbar) return;
 
     // The original lists remain usable inline if the floating navigation can't run.
     sources.forEach(source => {
@@ -416,12 +343,11 @@
       <div id="reading-contents" class="floating-toc-content" inert>
         <h2></h2>
       </div>`;
-    document.body.append(wrapper);
+    toolbar.append(wrapper);
     const handle = wrapper.querySelector('button');
     const panel = wrapper.querySelector('.floating-toc-content');
     const title = panel.querySelector('h2');
     let headings = [];
-    let pinned = false;
 
     function highlight() {
       if (panel.inert) return;
@@ -434,8 +360,7 @@
       });
     }
 
-    function toggle(open, pin = false) {
-      pinned = pin;
+    function toggle(open) {
       wrapper.classList.toggle('visible', open);
       handle.setAttribute('aria-expanded', String(open));
       panel.inert = !open;
@@ -469,13 +394,7 @@
       }
     }
 
-    handle.addEventListener('click', () => toggle(!pinned, !pinned));
-    wrapper.addEventListener('pointerenter', event => {
-      if (!pinned && event.pointerType === 'mouse') toggle(true);
-    });
-    wrapper.addEventListener('pointerleave', () => {
-      if (!pinned && !panel.contains(document.activeElement)) toggle(false);
-    });
+    handle.addEventListener('click', () => toggle(panel.inert));
     panel.addEventListener('click', event => {
       const link = event.target.closest('a[href^="#"]');
       if (!link) return;
@@ -501,7 +420,7 @@
   }
 
   function initImageViewer() {
-    const photos = article.querySelectorAll('.photo-card, .article-content picture:not(.photo-card picture)');
+    const photos = article.querySelectorAll('.photo-card, .article-content picture:not(a picture, button picture)');
     if (!photos.length || !window.HTMLDialogElement) return;
     document.body.insertAdjacentHTML('beforeend', `
       <dialog class="lightbox" id="lightbox" aria-labelledby="photo-caption">
@@ -545,16 +464,14 @@
     dialog.addEventListener('close', () => image.removeAttribute('src'));
   }
 
-  initPageTurns();
+  initArticleNavigation();
   initReadingTime();
-  initInlineCodeHints();
   initHeadingAnchors();
   initCodeCopyButtons();
   initBackToTop();
   initContents();
   initImageViewer();
   initScrollTracker();
-  initScrollReveal();
   updateTitle();
   window.lucide?.createIcons();
   window.addEventListener('langchange', updateTitle);

@@ -1,299 +1,86 @@
-/* The horizon sits 64% down the original painting. Keep its position when cropping. */
+/* Leave the bottom 36% of the painting free for the sea. */
 body {
-  position: relative;
   display: grid;
   grid-template-rows: auto 1fr 36vh;
   grid-template-rows: auto 1fr 36svh;
   min-height: 100svh;
-  overflow-x: clip;
 }
-
-.watercolor-hero-bg {
-  position: fixed;
-  inset: 0;
-  height: 100%;
-  mask-image: none;
-  -webkit-mask-image: none;
-}
-
-.watercolor-hero-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(62% 52% at 50% 42%, color-mix(in srgb, var(--bg-primary) 54%, transparent), transparent 76%),
-    linear-gradient(180deg, color-mix(in srgb, var(--bg-primary) 26%, transparent) 0%, transparent 32%, color-mix(in srgb, var(--bg-primary) 14%, transparent) 100%);
-}
-.watercolor-hero-bg img {
-  object-position: 50% 64%;
-  transform-origin: 50% 60%;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .watercolor-hero-bg img {
-    animation:
-      bg-bloom 1.05s cubic-bezier(.16, 1, .3, 1) both,
-      sky-breathe 28s 1.05s ease-in-out infinite alternate;
-    will-change: transform, opacity;
-  }
-}
-@keyframes sky-breathe {
-  from { transform: scale(1) translate3d(0, 0, 0); }
-  to { transform: scale(1.045) translate3d(0, -6px, 0); }
-}
-
-.cover-paper {
-  position: fixed;
-  pointer-events: none;
-  inset: 0;
-  overflow: hidden;
-  box-shadow: inset 12px 0 18px -14px #142b4099, inset 0 -3px #fff6;
-}
-.cover-paper::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 12px;
-  width: 4px;
-  border-inline: 1px solid #203c5721;
-  box-shadow: 1px 0 #fff5;
-}
+.watercolor-hero-bg { inset: 0; height: 100%; --fade: none; }
+.watercolor-hero-bg img { object-position: 50% 64%; }
+.watercolor-hero-bg::after { background: none; }
 [data-theme="dark"] .watercolor-hero-bg {
-  filter: brightness(.38) saturate(.74);
-  opacity: .76;
+  opacity: .85;
+  filter: brightness(.34) saturate(.82);
 }
-[data-theme="dark"] .watercolor-hero-bg::after {
-  background:
-    radial-gradient(62% 52% at 50% 42%, rgba(20, 26, 35, 0.42), transparent 76%),
-    linear-gradient(180deg, rgba(20, 26, 35, 0.35) 0%, transparent 40%, rgba(20, 26, 35, 0.25) 100%);
-}
-
 .postcard-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 22px 5%;
-  gap: 18px;
+  padding: 1.5rem 5%;
 }
-
 .signature {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
   font: 500 2rem/1 var(--font-script);
-  white-space: nowrap;
-  text-shadow: 0 1px 12px color-mix(in srgb, var(--bg-primary) 70%, transparent);
-}
-
-.signature .lucide {
-  color: var(--ink-accent);
-  width: 25px;
-  height: 25px;
-  stroke-width: 1.5;
-  transition: transform .36s var(--ease-spring);
-}
-.signature:hover .lucide { transform: translate(2px, -2px) rotate(12deg); }
-
-.postcard-controls { margin-left: auto; }
-.postcard-controls .journal-controls {
-  background: color-mix(in srgb, var(--bg-primary) 72%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(145%);
-  backdrop-filter: blur(16px) saturate(145%);
-  border-radius: 999px;
-  border: 1px solid var(--border-color);
-  box-shadow: var(--shadow-paper);
-  padding: 3px 6px;
+  color: var(--text-primary);
 }
 .postcard-controls .journal-tool { color: var(--text-primary); }
-
 .postcard {
-  text-align: center;
   align-self: center;
-  padding: 20px 24px 36px;
-  position: relative;
+  padding: 1.5rem 1rem;
+  text-align: center;
 }
-
-.postcard-greeting {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  font: 500 1.65rem/1.3 var(--font-script);
-  color: var(--ink-accent);
-  text-shadow: 0 1px 14px color-mix(in srgb, var(--bg-primary) 80%, transparent);
-}
-[data-lang="zh"] .postcard-greeting {
-  font: 500 1.12rem/1.5 var(--font-serif);
-  letter-spacing: 0.12em;
-}
-
-.postcard-greeting::before, .postcard-greeting::after {
-  content: "";
-  width: 38px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent-warm));
-}
-.postcard-greeting::after {
-  background: linear-gradient(90deg, var(--accent-warm), transparent);
-}
-
-.postcard h1 {
-  margin: 22px 0 24px;
-  font-size: clamp(3.4rem, 7vw, 5.75rem);
-  font-weight: 560;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  text-shadow: 0 2px 24px color-mix(in srgb, var(--bg-primary) 70%, transparent);
-}
-.postcard h1 span { position: relative; isolation: isolate; }
-.postcard h1 span::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 6%;
-  right: 1%;
-  bottom: -.04em;
-  height: .16em;
-  opacity: .52;
-  background: var(--accent-warm);
-  clip-path: polygon(0 67%, 6% 40%, 42% 14%, 74% 8%, 98% 27%, 100% 49%, 84% 46%, 95% 63%, 48% 58%, 7% 90%);
-  transform-origin: left;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .postcard h1 span::after { animation: trace-lead .68s .28s var(--ease-out-expo) backwards; }
-}
-@keyframes trace-lead { from { transform: scaleX(0); } }
-[data-lang="zh"] .postcard h1 {
-  font-size: clamp(2.65rem, 6vw, 4.65rem);
-  line-height: 1.28;
-  letter-spacing: 0.03em;
-}
-
+.postcard h1 { font: 550 4.5rem/1.25 var(--font-serif); }
 .postcard-about {
-  max-width: 35rem;
-  margin-inline: auto;
+  margin: 1rem auto 1.8rem;
+  font: 400 1.35rem/1.6 var(--font-serif);
   text-wrap: balance;
-  color: var(--text-secondary);
-  font-size: 1.07rem;
-  line-height: 1.8;
-  text-shadow: 0 1px 14px color-mix(in srgb, var(--bg-primary) 85%, transparent);
 }
-[data-theme="dark"] .postcard-about,
-[data-theme="dark"] .postcard-greeting { color: var(--text-primary); }
-
+[data-lang="zh"] .postcard-about { font: 400 1.125rem/1.8 var(--font-serif); }
 .bookmarks {
-  margin-top: 36px;
   display: flex;
-  justify-content: center;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 12px 20px;
+  justify-content: center;
+  column-gap: 2.4rem;
 }
-
 .bookmarks a {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
+  min-width: 44px;
   justify-content: center;
-  gap: 9px;
-  min-height: 46px;
-  padding: 0 16px;
-  border-radius: 999px;
+  position: relative;
   font-weight: 600;
   color: var(--ink-accent);
   text-decoration: none;
-  transition:
-    background-color .24s ease,
-    border-color .24s ease,
-    color .2s ease,
-    transform .28s var(--ease-out-expo),
-    box-shadow .28s var(--ease-out-expo);
 }
-.bookmarks a:not(.journal-entry) {
-  background: color-mix(in srgb, var(--bg-primary) 54%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid color-mix(in srgb, var(--border-color) 90%, transparent);
-}
-.bookmarks a:not(.journal-entry):is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--bg-primary) 88%, transparent);
-  border-color: var(--accent-warm);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-paper);
-}
-
-.bookmarks .journal-entry {
-  position: relative;
-  overflow: hidden;
-  background: var(--ink-accent);
-  color: var(--bg-primary);
-  padding: 0 22px;
-  min-height: 52px;
-  border-radius: 6px 10px 10px 6px;
-  box-shadow:
-    inset 5px 0 rgba(20, 38, 56, 0.2),
-    inset 7px 0 rgba(255, 255, 255, 0.16),
-    0 2px var(--bg-primary),
-    0 4px var(--ink-accent),
-    0 10px 22px rgba(37, 56, 66, 0.2);
-  gap: 12px;
-}
-.bookmarks .journal-entry::after {
-  content: "";
+.bookmarks a::after {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(108deg, transparent 32%, rgba(255, 255, 255, 0.24) 50%, transparent 68%);
-  transform: translateX(-120%);
-  transition: transform .65s var(--ease-out-expo);
-  pointer-events: none;
+  content: "";
+  inset: auto 0 .3rem;
+  height: 2px;
+  background: var(--accent-warm);
+  transform: scaleX(.38);
+  transition: transform .22s var(--ease-paper);
 }
-.bookmarks .journal-entry:is(:hover, :focus-visible)::after {
-  transform: translateX(120%);
-}
-.journal-entry .lucide { transition: transform .32s var(--ease-spring); }
-.journal-entry:is(:hover, :focus-visible) {
-  transform: translateY(-3px);
-  box-shadow:
-    inset 5px 0 rgba(20, 38, 56, 0.2),
-    inset 7px 0 rgba(255, 255, 255, 0.2),
-    0 2px var(--bg-primary),
-    0 4px var(--ink-accent),
-    0 16px 30px rgba(37, 56, 66, 0.28);
-}
-.journal-entry:active { transform: translateY(1px); }
-.journal-entry:is(:hover, :focus-visible) .lucide-arrow-right { transform: translateX(4px); }
-.journal-entry:is(:hover, :focus-visible) .lucide-book-open { transform: rotate(-10deg) scale(1.06); }
+.bookmarks a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
 
-@media (max-width: 850px), (max-height: 775px) {
-  .postcard-header { padding-block: 12px; }
-  .postcard h1 { margin: 14px 0; }
-  .bookmarks { margin-top: 24px; }
+@media (max-width: 880px) {
+  .postcard h1 { font-size: 3.5rem; }
 }
 @media (max-width: 590px) {
-  .cover-paper::before { left: 5px; width: 2px; }
-  .watercolor-hero-bg img { object-position: 80% 64%; }
-  .postcard-header { gap: 4px; padding-inline: 22px 16px; }
-  .signature { font-size: 1.5rem; }
-  .signature .lucide { display: none; }
-  .postcard-about { font-size: .96875rem; }
-  .bookmarks {
-    display: grid;
-    grid-template-columns: max-content max-content;
-    gap: 12px 16px;
-    font-size: .9375rem;
-  }
-  .bookmarks .journal-entry { grid-column: 1 / -1; justify-self: center; }
+  .watercolor-hero-bg img { object-position: 78% 64%; }
+  .postcard-header { padding: 1rem 1.25rem; }
+  .signature { font-size: 1.7rem; }
+  .postcard h1 { font-size: 2.65rem; }
+  .postcard-about { font-size: 1.15rem; }
+  [data-lang="zh"] .postcard-about { font-size: 1rem; }
+  .bookmarks { column-gap: 1.65rem; }
 }
-@media (max-width: 370px) {
-  .postcard-header { padding-inline: 18px 10px; }
-  .postcard { padding-inline: 17px; }
-  .bookmarks { column-gap: 12px; }
+@media (max-width: 359px), (max-height: 530px) {
+  .postcard h1 { font-size: 2.25rem; }
+  .postcard-header { padding-block: .4rem; }
+  .postcard { padding-block: .25rem; }
+  .postcard-about { margin: .4rem auto; }
 }
-@media (max-height: 675px) {
-  .postcard-header { padding-block: 6px; }
-  .postcard { padding-block: 8px 12px; }
-  .postcard h1 { margin-block: 8px; }
-  .bookmarks { margin-top: 14px; }
-}
-@media (max-height: 530px) {
-  .postcard h1, [data-lang="zh"] .postcard h1 { font-size: 2.25rem; }
-  .postcard-about { font-size: .9375rem; }
-  .postcard-greeting { display: none; }
+@media (max-height: 400px) {
+  .postcard-about { display: none; }
 }
