@@ -51,6 +51,14 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
   }
 
+  function flashHeading(el) {
+    if (!el || reducedMotion.matches) return;
+    el.classList.remove('heading-flash');
+    void el.offsetWidth;
+    el.classList.add('heading-flash');
+    el.addEventListener('animationend', () => el.classList.remove('heading-flash'), { once: true });
+  }
+
   function getActiveTitleText() {
     const language = window.LangManager?.get() || 'en';
     const el = article.querySelector('.lang-' + language + ' .article-title')
@@ -164,7 +172,14 @@
       const contentEl = section.querySelector('.article-content');
       if (!dateEl || !contentEl) continue;
 
-      const text = contentEl.textContent.trim();
+      // Exclude TOC markup when estimating actual reading duration
+      const clone = contentEl.cloneNode(true);
+      clone.querySelectorAll('.toc').forEach(toc => {
+        if (toc.previousElementSibling?.matches('h2')) toc.previousElementSibling.remove();
+        toc.remove();
+      });
+
+      const text = clone.textContent.trim();
       let mins = 1;
       if (lang === 'zh') {
         const chars = text.replace(/\s+/g, '').length;
@@ -181,6 +196,14 @@
          <span class="reading-time-badge"><i data-lucide="clock" aria-hidden="true"></i>${label}</span>`
       );
     }
+  }
+
+  function initInlineCodeHints() {
+    article.querySelectorAll('.article-content :not(pre) > code').forEach(code => {
+      if (code.textContent.trim().length <= 18) {
+        code.classList.add('code-short');
+      }
+    });
   }
 
   function initHeadingAnchors() {
@@ -203,6 +226,7 @@
           location.hash = hash;
         }
         heading.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+        flashHeading(heading);
 
         if (navigator.clipboard?.writeText) {
           navigator.clipboard.writeText(location.href).catch(() => {});
@@ -308,7 +332,7 @@
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;
           const el = entry.target;
-          const delay = Math.min(batchIdx * 40, 160);
+          const delay = Math.min(batchIdx * 36, 144);
           batchIdx++;
           if (delay > 0) {
             el.style.transitionDelay = delay + 'ms';
@@ -320,24 +344,26 @@
           observer.unobserve(el);
         });
       },
-      { rootMargin: '0px 0px -5% 0px', threshold: 0.04 }
+      { rootMargin: '0px 0px -24px 0px', threshold: 0.01 }
     );
 
     function observeActiveBlocks() {
       const lang = window.LangManager?.get() || 'en';
       const scope = article.querySelector('.lang-' + lang) || article;
-      const targets = [
-        ...scope.querySelectorAll(
-          '.article-content > :not([hidden]):not(.toc), .gallery .photo-card'
-        ),
-        ...document.querySelectorAll('.article-turns a'),
-      ];
+      // Target individual blocks inside both flat articles and <section>-wrapped chapters
+      const contentBlocks = Array.from(
+        scope.querySelectorAll(
+          '.article-content :is(h2, h3, h4, p, ul, ol, blockquote, .code-block-wrap, .image-zoom, table, .image-gallery), .gallery .photo-card'
+        )
+      ).filter(el => !el.hidden && !el.closest('.toc, blockquote, li, .image-gallery > *'));
 
+      const targets = [...contentBlocks, ...document.querySelectorAll('.article-turns a')];
       const viewHeight = window.innerHeight;
+
       targets.forEach(el => {
         if (el.classList.contains('is-revealed')) return;
         const rect = el.getBoundingClientRect();
-        if (rect.top < viewHeight * 0.95) {
+        if (rect.top < viewHeight * 0.96) {
           el.classList.remove('reveal-item');
           el.classList.add('is-revealed');
         } else {
@@ -450,7 +476,11 @@
       if (!pinned && !panel.contains(document.activeElement)) toggle(false);
     });
     panel.addEventListener('click', event => {
-      if (event.target.closest('a')) toggle(false);
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      toggle(false);
+      const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      if (target) setTimeout(() => flashHeading(target), 220);
     });
     document.addEventListener('click', event => {
       if (!wrapper.contains(event.target)) toggle(false);
@@ -516,6 +546,7 @@
 
   initPageTurns();
   initReadingTime();
+  initInlineCodeHints();
   initHeadingAnchors();
   initCodeCopyButtons();
   initBackToTop();
