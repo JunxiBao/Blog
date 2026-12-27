@@ -10,6 +10,18 @@
 html:has(.reading-page) {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html:has(.reading-page)::-webkit-scrollbar,
+body.reading-page::-webkit-scrollbar {
+  display: none;
+}
+
+body.reading-page {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 /* Fixed watercolor meadow & lighthouse backdrop — GPU-promoted & completely stationary on scroll */
