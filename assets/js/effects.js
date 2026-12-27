@@ -59,8 +59,10 @@ function initScrollReveals() {
   if (document.body.classList.contains('reading-page')) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
 
+  // Above-the-fold elements animate immediately via CSS keyframes (zero flash).
+  // IntersectionObserver smoothly reveals below-the-fold items as the user scrolls.
   var targets = Array.from(document.querySelectorAll(
-    '.profile-photo, .profile-info > *, .picks li, .skill-card, .apps-link, .uptime-section, .page-intro > *, .filter-section, .article-grid .article-card, .apps-grid .app-card'
+    '.section-heading, .skill-card, .apps-link, .uptime-section, .article-grid .article-card, .apps-grid .app-card'
   ));
   if (!targets.length) return;
 
@@ -69,7 +71,7 @@ function initScrollReveals() {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
       var el = entry.target;
-      var delay = Math.min(batch * 45, 220);
+      var delay = Math.min(batch * 55, 240);
       batch++;
       if (delay > 0) {
         el.style.transitionDelay = delay + 'ms';
@@ -80,26 +82,12 @@ function initScrollReveals() {
       el.classList.add('is-revealed');
       observer.unobserve(el);
     });
-  }, { rootMargin: '0px 0px -24px 0px', threshold: 0.04 });
+  }, { rootMargin: '0px 0px -30px 0px', threshold: 0.04 });
 
   var vh = window.innerHeight;
-  var aboveFoldIdx = 0;
   targets.forEach(function (el) {
     var rect = el.getBoundingClientRect();
-    if (rect.top < vh * 0.94) {
-      el.classList.add('reveal-up');
-      var delay = Math.min(aboveFoldIdx * 42, 240);
-      aboveFoldIdx++;
-      el.style.transitionDelay = delay + 'ms';
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          el.classList.add('is-revealed');
-          el.addEventListener('transitionend', function () {
-            el.style.transitionDelay = '';
-          }, { once: true });
-        });
-      });
-    } else {
+    if (rect.top >= vh * 0.96) {
       el.classList.add('reveal-up');
       observer.observe(el);
     }

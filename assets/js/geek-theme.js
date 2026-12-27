@@ -117,4 +117,26 @@
   }
   setupAmbientMotes();
   motion.addEventListener('change', setupAmbientMotes);
+
+  // Smooth internal page transition fallback (when cross-document View Transitions aren't supported)
+  window.addEventListener('pageshow', () => {
+    document.documentElement.classList.remove('page-leaving');
+  });
+
+  const supportsCrossDocVT = 'CSS' in window && CSS.supports && CSS.supports('selector(::view-transition-new(root))') && 'onpageswap' in window;
+  if (!supportsCrossDocVT) {
+    document.addEventListener('click', event => {
+      if (motion.matches || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest('a[href]');
+      if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+      const href = link.getAttribute('href');
+      if (!href || /^(#|mailto:|tel:|javascript:)/.test(href)) return;
+      let dest;
+      try { dest = new URL(link.href, location.href); } catch { return; }
+      if (dest.origin !== location.origin || (dest.pathname === location.pathname && dest.search === location.search && dest.hash)) return;
+      event.preventDefault();
+      document.documentElement.classList.add('page-leaving');
+      setTimeout(() => { location.href = dest.href; }, 170);
+    });
+  }
 })();

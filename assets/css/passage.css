@@ -351,3 +351,16 @@
   .filter-btn { padding: .4rem .8rem; font-size: .83rem; }
   .search-suggestions { right: -98px; }
 }
+
+/* Silky first-paint cascade for archive toolbar and top article cards */
+@media (prefers-reduced-motion: no-preference) {
+  .filter-section {
+    animation: enter-up .66s .18s cubic-bezier(.16, 1, .3, 1) backwards;
+  }
+  .article-grid .article-card:not(.reveal-up):nth-child(1) { animation: enter-up .7s .2s cubic-bezier(.16, 1, .3, 1) backwards; }
+  .article-grid .article-card:not(.reveal-up):nth-child(2) { animation: enter-up .7s .26s cubic-bezier(.16, 1, .3, 1) backwards; }
+  .article-grid .article-card:not(.reveal-up):nth-child(3) { animation: enter-up .7s .32s cubic-bezier(.16, 1, .3, 1) backwards; }
+  .article-grid .article-card:not(.reveal-up):nth-child(4) { animation: enter-up .7s .38s cubic-bezier(.16, 1, .3, 1) backwards; }
+  .article-grid .article-card:not(.reveal-up):nth-child(5) { animation: enter-up .7s .44s cubic-bezier(.16, 1, .3, 1) backwards; }
+  .article-grid .article-card:not(.reveal-up):nth-child(6) { animation: enter-up .7s .5s cubic-bezier(.16, 1, .3, 1) backwards; }
+}

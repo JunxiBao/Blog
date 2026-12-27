@@ -31,6 +31,7 @@ function _themeRipple(x, y, applyChange) {
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return applyChange();
   if (document.startViewTransition) {
+    document.documentElement.classList.add('theme-transitioning');
     var tr = document.startViewTransition(applyChange);
     tr.ready.then(function () {
       document.documentElement.animate(
@@ -43,6 +44,9 @@ function _themeRipple(x, y, applyChange) {
         { duration: 500, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
       );
     }).catch(function () {});
+    tr.finished.finally(function () {
+      document.documentElement.classList.remove('theme-transitioning');
+    });
   } else {
     // Fallback: apply theme first, then show expanding overlay
     applyChange();
