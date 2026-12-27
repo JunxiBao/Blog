@@ -7,52 +7,44 @@
   <link rel="apple-touch-icon" href="./assets/images/favicon.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="index.title">JunxiBao's Blog</title>
-  <link rel="preconnect" href="https://unpkg.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="dns-prefetch" href="https://unpkg.com">
-  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <title data-i18n="index.title">鲍俊希的笔记本</title>
   <script src="./assets/js/theme.js"></script>
   <script src="./assets/js/lang.js"></script>
   <link rel="stylesheet" href="./assets/css/geek-theme.css">
-  <link rel="stylesheet" href="./assets/css/index.css?v=20261028e">
-  <link rel="stylesheet" href="./assets/css/cursor.css?v=20260417b">
+  <link rel="stylesheet" href="./assets/css/index.css">
   <link rel="stylesheet" href="./assets/css/enhance.css">
 </head>
 
 <body>
-  <!-- Particle Network Background handled by geek-theme.js -->
-
-
-  <!-- Main Terminal -->
-  <div class="terminal-container">
-    <div class="terminal-window">
-      <div class="terminal-header">
-        <div class="terminal-buttons">
-          <button class="terminal-button close"></button>
-          <button class="terminal-button minimize"></button>
-          <button class="terminal-button maximize"></button>
-        </div>
-        <div class="terminal-title">junxibao@terminal:~$</div>
-      </div>
-
-      <!-- Portrait background layer scaled to fit underneath the terminal -->
-      <div class="terminal-bg-portrait" aria-hidden="true">
-        <img decoding="async" data-progressive-off="1" data-st="./assets/images/portrait-bg.png" alt="" draggable="false">
-      </div>
-      
-      <div class="terminal-content" id="terminal-content"></div>
-    </div>
-
-    <div class="action-buttons">
-      <a href="./pages/home.html" class="action-btn" data-i18n="index.btn.enter"><i data-lucide="rocket"></i> Enter Website</a>
-    </div>
+  <div class="watercolor-hero-bg" aria-hidden="true">
+    <img data-src="./assets/images/illustrations/coastal-sky.png" alt="" fetchpriority="high">
   </div>
+  <div class="cover-paper" aria-hidden="true"></div>
 
-  <script defer src="https://unpkg.com/lucide@latest"></script>
-  <script defer src="./assets/js/effects.js"></script>
+  <header class="postcard-header">
+    <span class="signature" lang="en"><i data-lucide="feather"></i>Junxi Bao</span>
+    <div class="postcard-controls"></div>
+  </header>
+
+  <main class="postcard">
+    <p class="postcard-greeting" data-i18n="index.greeting">你好，见字如面</p>
+    <h1><span data-i18n="index.title">鲍俊希的笔记本</span></h1>
+    <p class="postcard-about" data-i18n="index.about">在这里，记下日常的片段、动手做过的东西，还有一路上的小发现。</p>
+    <nav class="bookmarks">
+      <a class="journal-entry" href="./pages/home.html">
+        <i data-lucide="book-open"></i><span data-i18n="index.btn.enter">翻开手账</span><i data-lucide="arrow-right"></i>
+      </a>
+      <a href="./pages/passage.html">
+        <i data-lucide="pen-line"></i><span data-i18n="index.btn.articles">文章随笔</span>
+      </a>
+      <a href="./pages/apps.html">
+        <i data-lucide="app-window"></i><span data-i18n="index.btn.apps">应用作品</span>
+      </a>
+    </nav>
+  </main>
+
+  <script defer src="./assets/js/lucide.min.js"></script>
   <script defer src="./assets/js/geek-theme.js"></script>
-  <script defer src="./assets/js/cursor.js?v=20260417b"></script>
   <script defer src="./assets/js/index-terminal.js"></script>
 </body>
 </html>

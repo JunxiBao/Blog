@@ -9,20 +9,25 @@
   <title>Setting Up a VPN Node and Dark Web Site</title>
   <script src="../../assets/js/theme.js"></script>
   <script src="../../assets/js/lang.js"></script>
+  <link rel="stylesheet" href="../../assets/css/geek-theme.css" />
   <link rel="stylesheet" href="../../assets/css/template.css" />
-  <link rel="stylesheet" href="../../assets/css/cursor.css?v=20260417b" />
-
+  <link rel="stylesheet" href="../../assets/css/enhance.css" />
   <link rel="icon" type="image/png" href="../../assets/images/favicon.png" />
   <link rel="shortcut icon" href="../../assets/images/favicon.ico" />
-  <link rel="apple-touch-icon" href="../../assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/images/favicon.png" />
 </head>
 
-<body>
-  <a href="javascript:history.back()" class="back-button" title="Back">
-    &#8592;
-  </a>
-  <div class="rainbow-border">
-    <div class="article-wrapper">
+<body class="reading-page">
+  <div class="watercolor-hero-bg" aria-hidden="true">
+    <img data-src="../../assets/images/illustrations/twilight-lighthouse.png" alt="">
+  </div>
+  <div class="reading-toolbar">
+    <a href="../passage.html" class="back-button">
+      <i data-lucide="arrow-left" aria-hidden="true"></i>
+      <span data-i18n="reading.back">Back</span>
+    </a>
+  </div>
+  <main class="article-wrapper">
       <article class="article-card">
 
         <!-- English -->
@@ -208,19 +213,19 @@
             <h2>目录</h2>
             <nav class="toc">
               <ul>
-                <li><a href="#setting-up-node">开始搭建节点</a>
+                <li><a href="#setting-up-node-zh">开始搭建节点</a>
                   <ul>
-                    <li><a href="#cmin2-route">了解服务器网络线路</a></li>
-                    <li><a href="#initial-attempts">初步尝试以及初步的用户管理</a></li>
-                    <li><a href="#s-ui-panel">迁移至 s-ui 面板</a></li>
-                    <li><a href="#ip-blocked">IP 被墙与更换IP</a></li>
-                    <li><a href="#post-mortem">IP 被封原因复盘</a></li>
+                    <li><a href="#cmin2-route-zh">了解服务器网络线路</a></li>
+                    <li><a href="#initial-attempts-zh">初步尝试以及初步的用户管理</a></li>
+                    <li><a href="#s-ui-panel-zh">迁移至 s-ui 面板</a></li>
+                    <li><a href="#ip-blocked-zh">IP 被墙与更换IP</a></li>
+                    <li><a href="#post-mortem-zh">IP 被封原因复盘</a></li>
                   </ul>
                 </li>
-                <li><a href="#dark-web">搭建暗网</a>
+                <li><a href="#dark-web-zh">搭建暗网</a>
                   <ul>
-                    <li><a href="#onion-address">生成专属 .onion 域名</a></li>
-                    <li><a href="#tor-nginx">服务器部署</a></li>
+                    <li><a href="#onion-address-zh">生成专属 .onion 域名</a></li>
+                    <li><a href="#tor-nginx-zh">服务器部署</a></li>
                   </ul>
                 </li>
               </ul>
@@ -230,14 +235,14 @@
               封锁的风险，一到晚高峰，拥堵的链路更是让连接速度大打折扣。加之 2026 年初国内对大量"机场"进行了严厉打击，许多技术博主开始提倡使用 VPS 自建节点。受此启发，我萌生了亲手搭建海外代理服务器的念头。</p>
 
             <section>
-              <h2 id="setting-up-node">开始搭建节点</h2>
+              <h2 id="setting-up-node-zh">开始搭建节点</h2>
 
-              <h3 id="cmin2-route">了解服务器网络线路</h3>
+              <h3 id="cmin2-route-zh">了解服务器网络线路</h3>
               <p>在调研了各项 VPS 参数后，我将目光锁定在了"网络线路"的选择上。由于我使用的是中国移动宽带，为了更好的直连体验，我决定寻找提供 CMIN2 或三网优化线路的服务器。</p>
               <p>当时心仪的促销机型大都已售罄，我只能耐心蹲守。直到 4 月 21 日，通过 Telegram 的频道推送，我看到 VMISS 的服务器终于补货了。虽然当时仅剩单网优化版本，但我感觉也没事,于是就入手了一台
                 1核 1G 的 CMIN2 线路服务器，年付 50 加元。</p>
 
-              <h3 id="initial-attempts">初步尝试以及初步的用户管理</h3>
+              <h3 id="initial-attempts-zh">初步尝试以及初步的用户管理</h3>
               <p>起初，为了快速验证构想，我在服务器上部署了 <code>fscarmen/sing-box</code> 脚本。这个工具对新手极度友好，不仅能迅速拉起节点，还默认开启了 BBR
                 拥塞控制算法以优化网络吞吐量。</p>
               <p>节点顺利跑通后，我希望能分享给朋友们使用，但前提是将核心控制权握在自己手中——即随时可以管控他们的访问权限。经过一番摸索，我设计了一套基于 Sub-Store 的"鉴权"策略：</p>
@@ -252,7 +257,7 @@
               <img data-src="../../assets/images/VPN_Darkweb/file-20260425104337488.png" alt="速度测试结果"
                 style="width: 100%; max-width: 1000px; margin: 1.5rem auto; display: block;" loading="lazy" />
 
-              <h3 id="s-ui-panel">迁移至 s-ui 面板</h3>
+              <h3 id="s-ui-panel-zh">迁移至 s-ui 面板</h3>
               <p>不过，随着探索的深入，我发现了一个更为优雅的终极解决方案：<code>alireza0/s-ui</code> 面板。</p>
               <p>它同样基于性能强悍的 sing-box 内核，但提供了一个极其直观的 Web UI 界面。它不仅能实时监控服务器的资源开销，还内置了一套完善的多用户管理机制。现在，我可以为每位朋友创建独立的账户，分配专属的
                 UUID，并精确限制流量上限与到期时间。在后台，他们的在线状态和流量消耗一目了然。若需收回权限，只需在面板中一键删除对应用户，该 UUID
@@ -260,12 +265,12 @@
               <img data-src="../../assets/images/VPN_Darkweb/file-20260425104337465.png" alt="s-ui 面板截图"
                 style="width: 100%; max-width: 1000px; margin: 1.5rem auto; display: block;" loading="lazy" />
 
-              <h3 id="ip-blocked">IP 被墙与更换IP</h3>
+              <h3 id="ip-blocked-zh">IP 被墙与更换IP</h3>
               <p>然而，好景不长。在稳定运行了大约两天后的一个夜晚，我突然发现节点无法连接了。我的第一反应是服务器配置出了差错，直到我通过 Ping.pe 测试，看着屏幕上中国大陆的一大片Timeout——我的 IP
                 在中国大陆全网阻断，这才猛然意识到：<strong>IP 被封了</strong>。</p>
               <p>我曾尝试通过 Cloudflare 隧道（Argo Tunnel）来"复活"节点，但这种方式会导致速度出现断崖式下跌。无奈之下，我最终向服务商支付了 5 加元，更换了一个全新的 IP 地址。</p>
 
-              <h3 id="post-mortem">IP 被封原因复盘</h3>
+              <h3 id="post-mortem-zh">IP 被封原因复盘</h3>
               <p>交了"学费"后，我开始复盘 IP 被封的根本原因。经过查阅资料与深入思考，我揪出了初次搭建时的几个致命隐患：</p>
               <ul>
                 <li><strong>协议特征明显</strong>：搭建初期，我保留了类似 Shadowsocks 这种容易被 GFW 识别并精准阻断的传统协议。</li>
@@ -284,14 +289,14 @@
             </section>
 
             <section>
-              <h2 id="dark-web">搭建暗网</h2>
+              <h2 id="dark-web-zh">搭建暗网</h2>
               <p>
                 当我和同学们聊起"暗网"时，他们往往会投来惊愕的目光。在大多数人的固有认知里，那里就是一个充斥着色情、暴力与非法交易的法外之地。但经过我的一番深入研究，我发现暗网的技术底层大有乾坤，不仅保护隐私，上面其实也运行着许多完全正规的站点——比如
                 CIA、Facebook 甚至诸大新闻机构，都拥有官方的 Tor 隐藏服务。</p>
               <p>我其实很早就在心里埋下了搭建一个暗网网站的种子，初衷非常简单：<strong>纯粹为了技术学习和"硬核整活"，绝不涉及任何违规行为</strong>。但苦于手头一直没有合适的海外服务器（国内的机器由于
                 GFW 的原因根本无法直连 Tor 网络），这个计划一直被搁置。这不，趁着刚折腾好这台美国 VPS，我决定顺手把这个暗网小站给跑起来。</p>
 
-              <h3 id="onion-address">生成专属 .onion 域名</h3>
+              <h3 id="onion-address-zh">生成专属 .onion 域名</h3>
               <p>搭建过程的第一步，是获取一个 <code>.onion</code> 域名。</p>
               <p>为了让域名带上个人印记，我之前就使用 <code>mkp224o</code>
                 这个暴力碰撞工具，靠着消耗算力硬生生算出了一个以我名字拼音开头的靓号地址。结果当时经验不足，光顾着保存那一串炫酷的地址，竟然忘记备份与之对应的公私钥对（Keypair）。在 Tor
@@ -299,7 +304,7 @@
               <p>无奈之下，我只好让电脑风扇狂转、CPU 满载地又熬了一个通宵，重新跑 <code>mkp224o</code> 算出了几个以我名字开头的新地址。这一次，我可是小心翼翼地把生成的密钥对文件夹妥善备份了起来。
               </p>
 
-              <h3 id="tor-nginx">服务器部署</h3>
+              <h3 id="tor-nginx-zh">服务器部署</h3>
               <p>搞定了专属域名和密钥，接下来的 Ubuntu 服务器端部署就比较简单了。整个架构并不复杂，核心就是通过 Tor 接收暗网流量，再转发给 Web 服务器处理：</p>
               <ol>
                 <li><strong>环境准备</strong>：首先通过 <code>apt</code> 包管理器，一键安装好 <code>tor</code> 和 <code>nginx</code>。</li>
@@ -316,10 +321,11 @@
         </div>
 
       </article>
-    </div>
-  </div>
-  <script src="../../assets/js/cursor.js?v=20260417b"></script>
-  <script defer src="../../assets/js/effects.js"></script>
+  </main>
+
+  <script defer src="../../assets/js/lucide.min.js"></script>
+  <script defer src="../../assets/js/geek-theme.js"></script>
+  <script defer src="../../assets/js/reading.js"></script>
 </body>
 
 </html>

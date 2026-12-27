@@ -8,20 +8,25 @@
   <title>Obsidian: The Best Note-Taking Tool</title>
   <script src="../../assets/js/theme.js"></script>
   <script src="../../assets/js/lang.js"></script>
+  <link rel="stylesheet" href="../../assets/css/geek-theme.css" />
   <link rel="stylesheet" href="../../assets/css/template.css" />
-  <link rel="stylesheet" href="../../assets/css/cursor.css?v=20260417b" />
-
+  <link rel="stylesheet" href="../../assets/css/enhance.css" />
   <link rel="icon" type="image/png" href="../../assets/images/favicon.png" />
   <link rel="shortcut icon" href="../../assets/images/favicon.ico" />
-  <link rel="apple-touch-icon" href="../../assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/images/favicon.png" />
 </head>
 
-<body>
-  <a href="javascript:history.back()" class="back-button" title="Back">
-    &#8592;
-  </a>
-  <div class="rainbow-border">
-    <div class="article-wrapper">
+<body class="reading-page">
+  <div class="watercolor-hero-bg" aria-hidden="true">
+    <img data-src="../../assets/images/illustrations/twilight-lighthouse.png" alt="">
+  </div>
+  <div class="reading-toolbar">
+    <a href="../passage.html" class="back-button">
+      <i data-lucide="arrow-left" aria-hidden="true"></i>
+      <span data-i18n="reading.back">Back</span>
+    </a>
+  </div>
+  <main class="article-wrapper">
       <article class="article-card">
 
         <!-- English -->
@@ -143,15 +148,15 @@
             <h2>目录</h2>
             <nav class="toc">
               <ul>
-                <li><a href="#intro">引言</a></li>
-                <li><a href="#themes">主题选择</a></li>
-                <li><a href="#latex-plugin">理科笔记的效率核心：LaTeX 插件</a></li>
-                <li><a href="#ai-assistant">AI 助手</a></li>
+                <li><a href="#intro-zh">引言</a></li>
+                <li><a href="#themes-zh">主题选择</a></li>
+                <li><a href="#latex-plugin-zh">理科笔记的效率核心：LaTeX 插件</a></li>
+                <li><a href="#ai-assistant-zh">AI 助手</a></li>
               </ul>
             </nav>
 
             <section>
-              <h2 id="intro">引言</h2>
+              <h2 id="intro-zh">引言</h2>
               <p>说起笔记工具，我其实折腾过不少。</p>
               <p>最早，我用的是微软的 OneNote。后来看到网上越来越多人推荐 Notion，我也跟风体验过一段时间。再后来，我又转向了苹果备忘录。尤其是在有了 iPad
                 之后，配合 Apple Pencil 记笔记，体验确实不错。只不过，对我来说，手写笔记始终有两个明显的问题：一是效率不够高，二是字确实写得不太好看。所以那段时间我之所以还愿意继续使用苹果备忘录，更多是因为它在记录复杂公式和符号时比较方便。</p>
@@ -169,7 +174,7 @@
             </section>
 
             <section>
-              <h2 id="themes">主题选择</h2>
+              <h2 id="themes-zh">主题选择</h2>
 
               <h3>Border</h3>
               <p>我现在主要使用的主题是 Border。这个主题曾在 2023
@@ -185,7 +190,7 @@
             </section>
 
             <section>
-              <h2 id="latex-plugin">理科笔记的效率核心：LaTeX 插件</h2>
+              <h2 id="latex-plugin-zh">理科笔记的效率核心：LaTeX 插件</h2>
               <p>我前面提到过，我曾经很喜欢用苹果备忘录配合 Apple Pencil 来记笔记，其中一个很重要的原因，就是它能够比较方便地记录公式。不过，对 Obsidian
                 来说，公式输入同样不是问题，甚至可以说非常轻松。</p>
               <p>首先，Markdown 本身就支持 LaTeX 公式语法。这意味着我完全可以直接在笔记中输入公式代码，而 Obsidian 会自动将其渲染成清晰、美观的数学公式。对于需要经常记录数学内容的人来说，这一点已经非常实用了。</p>
@@ -199,7 +204,7 @@
             </section>
 
             <section>
-              <h2 id="ai-assistant">AI 助手</h2>
+              <h2 id="ai-assistant-zh">AI 助手</h2>
               <p>用 AI 来辅助写笔记、整理笔记，在我看来真的是一个非常好的解决方案。我现在使用的是一个叫 <strong>Claudian</strong> 的插件。这个插件目前还没有上架
                 Obsidian 的第三方插件市场，需要通过 <a href="https://github.com/YishenTu/claudian">GitHub</a> 手动下载安装。</p>
               <p>我用它连接了电脑上的 Codex，并在里面配置了一些很实用的 skills。比如，用来生成思维导图的
@@ -213,10 +218,11 @@
         </div>
 
       </article>
-    </div>
-  </div>
-  <script src="../../assets/js/cursor.js?v=20260417b"></script>
-  <script defer src="../../assets/js/effects.js"></script>
+  </main>
+
+  <script defer src="../../assets/js/lucide.min.js"></script>
+  <script defer src="../../assets/js/geek-theme.js"></script>
+  <script defer src="../../assets/js/reading.js"></script>
 </body>
 
 </html>

@@ -2,109 +2,110 @@
 <html lang="en">
 
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="onion-location"
     content="http://junxibao7eqtslsmrjdwz7kxjym5a66omxd43tew6vy3fcp34wzeueyd.onion/pages/apps.html" />
   <link rel="icon" type="image/png" href="../assets/images/favicon.png" />
   <link rel="shortcut icon" href="../assets/images/favicon.ico" />
   <link rel="apple-touch-icon" href="../assets/images/favicon.png">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="nav.apps">Apps - JunxiBao's Blog</title>
-  <link rel="preconnect" href="https://unpkg.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="dns-prefetch" href="https://unpkg.com">
-  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <title data-i18n="home.apps.h2">Handcrafted Apps</title>
   <script src="../assets/js/theme.js"></script>
   <script src="../assets/js/lang.js"></script>
   <link rel="stylesheet" href="../assets/css/geek-theme.css">
-  <link rel="stylesheet" href="../assets/css/passage.css">
-  <link rel="stylesheet" href="../assets/css/cursor.css?v=20260417b">
+  <link rel="stylesheet" href="../assets/css/apps.css">
   <link rel="stylesheet" href="../assets/css/enhance.css">
 </head>
 
 <body>
-  <a href="javascript:history.back()" class="back-button" title="Back" style="position:fixed; top:20px; left:20px; font-size:24px; text-decoration:none; color:var(--text-primary); z-index:1000; width: 40px; height: 40px; display:flex; align-items:center; justify-content:center; background:var(--bg-secondary); border-radius:50%; border:1px solid var(--border-color); box-shadow:var(--shadow-sm); transition:all 0.2s ease;">
-    &#8592;
-  </a>
+  <nav class="nav-container" data-current="apps"></nav>
+  <div class="watercolor-hero-bg" aria-hidden="true">
+    <img data-src="../assets/images/illustrations/twilight-lighthouse.png" alt="">
+  </div>
 
-  <!-- Main Content -->
   <main class="main-content">
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <h1 class="hero-title reveal" style="--d: .05s" data-i18n="nav.apps">Application list</h1>
-      <p class="hero-subtitle reveal" style="--d: .2s" data-i18n="home.apps.subtitle">Discover the software and tools I've built</p>
-    </section>
+    <header class="page-intro">
+      <h1 data-i18n="home.apps.h2">Handcrafted Apps</h1>
+      <p data-i18n="home.apps.subtitle">Discover the software and tools I've built</p>
+    </header>
 
-    <!-- Apps Grid Section -->
-    <section class="articles-section" style="padding-top: 0;">
-      <div class="article-grid">
-        <!-- 紫癜精灵 -->
-        <article class="article-card reveal" style="--d: .1s">
-          <div class="article-icon theme-image-wrapper" style="width: 72px; height: 72px; margin-bottom: 1.5rem; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
-            <img data-src="../assets/images/APPs/紫癜精灵_light.jpg" alt="紫癜精灵" class="app-image light-image">
-            <img data-src="../assets/images/APPs/紫癜精灵_dark.png" alt="紫癜精灵" class="app-image dark-image">
+    <div class="apps-grid">
+      <article class="app-card">
+        <header>
+          <div class="app-icon">
+            <img data-src="../assets/images/APPs/紫癜精灵_light.jpg" alt="" class="light-image">
+            <img data-src="../assets/images/APPs/紫癜精灵_dark.png" alt="" class="dark-image">
           </div>
-          <div class="article-header">
-            <h3 class="article-title" data-i18n="home.apps.purpura.title">紫癜精灵 (Purpura Elf)</h3>
-          </div>
-          <p class="article-desc" style="color: var(--text-muted); line-height: 1.7; flex-grow: 1;" data-i18n="home.apps.purpura.desc">This software is a project I collaborated on with a classmate who suffers from purpura. It aims to track the disease through artificial intelligence so that purpura patients can have better health. To read more, click <a href="./articles/App_Making.html">here</a>.</p>
-          <div class="app-links">
-            <a class="pill-btn" href="https://apps.apple.com/cn/app/%E7%B4%AB%E7%99%9C%E7%B2%BE%E7%81%B5/id6749155721" target="_blank" rel="noopener"><img src="../assets/images/icons/apple.svg" class="btn-icon"> Apple</a>
-            <a class="pill-btn" href="https://appgallery.huawei.com/app/C116171217" target="_blank" rel="noopener"><img src="../assets/images/icons/huawei.svg" class="btn-icon"> Huawei</a>
-            <a class="pill-btn" href="https://zdelf.cn/share/app-release.apk" target="_blank" rel="noopener"><img src="../assets/images/icons/android.svg" class="btn-icon"> Android</a>
-            <a class="pill-btn" href="https://app.zdelf.cn" target="_blank" rel="noopener"><img src="../assets/images/icons/web.svg" class="btn-icon"> Web</a>
-          </div>
-        </article>
+          <h2 data-i18n="home.apps.purpura.title">Purpura Elf</h2>
+        </header>
+        <p data-i18n="home.apps.purpura.desc">A classmate who lives with purpura and I built this app together to help patients track their symptoms with AI.</p>
+        <a class="app-story" href="./articles/App_Making.html">
+          <span data-i18n="home.apps.story">Read the story</span>
+          <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+        </a>
+        <div class="app-links">
+          <a href="https://apps.apple.com/cn/app/%E7%B4%AB%E7%99%9C%E7%B2%BE%E7%81%B5/id6749155721" target="_blank" rel="noopener"><img src="../assets/images/icons/apple.svg" alt="">Apple</a>
+          <a href="https://appgallery.huawei.com/app/C116171217" target="_blank" rel="noopener"><img src="../assets/images/icons/huawei.svg" alt="">Huawei</a>
+          <a href="https://zdelf.cn/share/app-release.apk" target="_blank" rel="noopener"><img src="../assets/images/icons/android.svg" alt="">Android</a>
+          <a href="https://app.zdelf.cn" target="_blank" rel="noopener"><img src="../assets/images/icons/web.svg" alt="">Web</a>
+        </div>
+      </article>
 
-        <!-- 人间四季 -->
-        <article class="article-card reveal" style="--d: .2s">
-          <div class="article-icon" style="width: 72px; height: 72px; margin-bottom: 1.5rem; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); background: var(--bg-primary);">
-            <img data-src="../assets/images/APPs/人间四季.png" alt="人间四季" class="app-image">
+      <article class="app-card">
+        <header>
+          <div class="app-icon">
+            <img data-src="../assets/images/APPs/人间四季.png" alt="">
           </div>
-          <div class="article-header">
-            <h3 class="article-title" data-i18n="home.apps.seasons.title">人间四季 (The Four Seasons)</h3>
-          </div>
-          <p class="article-desc" style="color: var(--text-muted); line-height: 1.7; flex-grow: 1;" data-i18n="home.apps.seasons.desc">One day, while walking with my mother, I heard that there was no good calendar software on the market. The one that came with Apple was too complicated and did not have the lunar calendar function. The third-party ones were either full of ads or required money. So, I made one myself using AI. To read more, click <a href="./articles/calendar.html">here</a>.</p>
-          <div class="app-links">
-            <a class="pill-btn" href="https://apps.apple.com/cn/app/%E4%BA%BA%E9%97%B4%E5%9B%9B%E5%AD%A3/id6751413350" target="_blank" rel="noopener"><img src="../assets/images/icons/apple.svg" class="btn-icon"> Apple</a>
-          </div>
-        </article>
+          <h2 data-i18n="home.apps.seasons.title">The Four Seasons</h2>
+        </header>
+        <p data-i18n="home.apps.seasons.desc">On a walk with my mother, I learned she wanted a simple lunar calendar without ads or fees. I built one for her with AI.</p>
+        <a class="app-story" href="./articles/calendar.html">
+          <span data-i18n="home.apps.story">Read the story</span>
+          <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+        </a>
+        <div class="app-links">
+          <a href="https://apps.apple.com/cn/app/%E4%BA%BA%E9%97%B4%E5%9B%9B%E5%AD%A3/id6751413350" target="_blank" rel="noopener"><img src="../assets/images/icons/apple.svg" alt="">Apple</a>
+        </div>
+      </article>
 
-        <!-- Easy Agent -->
-        <article class="article-card reveal" style="--d: .3s">
-          <div class="article-icon" style="width: 72px; height: 72px; margin-bottom: 1.5rem; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); background: var(--bg-primary);">
-            <img data-src="../assets/images/APPs/Easyagent.png" alt="Easy Agent" class="app-image">
+      <article class="app-card">
+        <header>
+          <div class="app-icon">
+            <img data-src="../assets/images/APPs/Easyagent.png" alt="">
           </div>
-          <div class="article-header">
-            <h3 class="article-title" data-i18n="home.apps.easyagent.title">Easy Agent</h3>
-          </div>
-          <p class="article-desc" style="color: var(--text-muted); line-height: 1.7; flex-grow: 1;" data-i18n="home.apps.easyagent.desc">A lightweight application that can connect to various AI Agents and be triggered via a global shortcut (Option+Space), powered by the ACP protocol. To read more, click <a href='./articles/AI_Agent_Apps.html'>here</a>.</p>
-          <div class="app-links">
-            <a class="pill-btn" href="https://github.com/JunxiBao/EasyAgent" target="_blank" rel="noopener"><img src="../assets/images/icons/github.svg" class="btn-icon"> GitHub</a>
-          </div>
-        </article>
+          <h2 data-i18n="home.apps.easyagent.title">Easy Agent</h2>
+        </header>
+        <p data-i18n="home.apps.easyagent.desc">With Easy Agent I can press Option + Space anywhere on my Mac to reach the AI agents I use through the ACP protocol.</p>
+        <a class="app-story" href="./articles/AI_Agent_Apps.html">
+          <span data-i18n="home.apps.story">Read the story</span>
+          <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+        </a>
+        <div class="app-links">
+          <a href="https://github.com/JunxiBao/EasyAgent" target="_blank" rel="noopener"><img src="../assets/images/icons/github.svg" alt="">GitHub</a>
+        </div>
+      </article>
 
-        <!-- WeChatAutoReply -->
-        <article class="article-card reveal" style="--d: .4s">
-          <div class="article-icon" style="width: 72px; height: 72px; margin-bottom: 1.5rem; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); background: var(--bg-primary);">
-            <img data-src="../assets/images/APPs/WeChat Auto Reply.png" alt="WeChatAutoReply" class="app-image">
+      <article class="app-card">
+        <header>
+          <div class="app-icon">
+            <img data-src="../assets/images/APPs/WeChat Auto Reply.png" alt="">
           </div>
-          <div class="article-header">
-            <h3 class="article-title" data-i18n="home.apps.wechatautoreply.title">WeChatAutoReply</h3>
-          </div>
-          <p class="article-desc" style="color: var(--text-muted); line-height: 1.7; flex-grow: 1;" data-i18n="home.apps.wechatautoreply.desc">A native macOS app utilizing the VoiceOver Accessibility Tree to monitor and auto-reply to WeChat messages safely and efficiently. To read more, click <a href='./articles/AI_Agent_Apps.html'>here</a>.</p>
-          <div class="app-links">
-            <a class="pill-btn" href="https://github.com/JunxiBao/WeChatAutoReply" target="_blank" rel="noopener"><img src="../assets/images/icons/github.svg" class="btn-icon"> GitHub</a>
-          </div>
-        </article>
-      </div>
-    </section>
+          <h2 data-i18n="home.apps.wechatautoreply.title">WeChatAutoReply</h2>
+        </header>
+        <p data-i18n="home.apps.wechatautoreply.desc">I built a native Mac app that reads new WeChat messages through the macOS Accessibility API and replies using AI.</p>
+        <a class="app-story" href="./articles/AI_Agent_Apps.html#wechatautoreply">
+          <span data-i18n="home.apps.story">Read the story</span>
+          <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+        </a>
+        <div class="app-links">
+          <a href="https://github.com/JunxiBao/WeChatAutoReply" target="_blank" rel="noopener"><img src="../assets/images/icons/github.svg" alt="">GitHub</a>
+        </div>
+      </article>
+    </div>
   </main>
 
-  <script defer src="https://unpkg.com/lucide@latest"></script>
-  <script defer src="../assets/js/effects.js"></script>
+  <script defer src="../assets/js/lucide.min.js"></script>
   <script defer src="../assets/js/geek-theme.js"></script>
-  <script defer src="../assets/js/cursor.js?v=20260417b"></script>
 </body>
 
 </html>

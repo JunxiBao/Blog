@@ -1,100 +1,107 @@
-/* Global subtle enhancements: selection, scrollbar, focus ring, link hover */
+::selection { color: var(--text-primary); background: color-mix(in srgb, var(--accent-primary) 25%, var(--bg-primary)); }
+:focus-visible { outline: 2px solid var(--ink-accent); outline-offset: 4px; }
+* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--accent-primary) 50%, transparent) transparent; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 1; }
 
-/* Selection color (adapts to color scheme) */
-::selection { background: rgba(0,255,65,.28); color: #0b0b0b; }
-@media (prefers-color-scheme: dark) { ::selection { background: rgba(0,255,65,.32); color: #0b0b0b; } }
+/* Keep document turns separate from the same-page theme ripple. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
 
-/* Scrollbar (Chromium/WebKit) */
-@media (pointer: fine) {
-  * { scrollbar-width: thin; scrollbar-color: rgba(0,255,65,.45) rgba(0,0,0,.15); }
-  @supports selector(::-webkit-scrollbar) {
-    ::-webkit-scrollbar { width: 10px; height: 10px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, rgba(0,255,65,.55), rgba(0,128,255,.45)); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
-    ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, rgba(0,255,65,.72), rgba(0,128,255,.6)); }
+  :root:is([data-turn], [data-arrival]) {
+    --side: 1;
+    --binding: 0%;
+    --turn-time: 440ms;
+    --page-curve: 0 5vw 3vw 0 / 0 46% 32% 0;
+  }
+  :root:is([data-turn="back"], [data-arrival="back"]) {
+    --side: -1;
+    --binding: 100%;
+    --page-curve: 5vw 0 0 3vw / 46% 0 0 32%;
+  }
+  :root[data-turn]::view-transition-group(root) {
+    animation-duration: var(--turn-time);
+    overflow: clip;
+  }
+  :root[data-turn]::view-transition-old(root) {
+    z-index: 2;
+    transform-origin: var(--binding) 48%;
+    backface-visibility: hidden;
+    box-shadow: 0 0 24px #14203347;
+    animation: turn-sheet var(--turn-time) cubic-bezier(.32,.16,.24,1) both,
+               curve-sheet var(--turn-time) ease-in-out both;
+  }
+  :root[data-turn]::view-transition-new(root) {
+    z-index: 1;
+    transform-origin: calc(100% - var(--binding)) 48%;
+    animation: settle-sheet var(--turn-time) cubic-bezier(.23,.6,.26,1) both;
+  }
+  /* One continuous rotation. The bend peaks independently as the edge is lifted. */
+  @keyframes turn-sheet {
+    from { transform: perspective(245vw) translateX(0) rotateY(0) skewY(0); }
+    to {
+      transform: perspective(245vw) translateX(calc(-4% * var(--side)))
+                 rotateY(calc(90deg * var(--side))) skewY(calc(-1.5deg * var(--side)));
+    }
+  }
+  @keyframes curve-sheet {
+    0%, 100% { border-radius: 0; }
+    43% { border-radius: var(--page-curve); }
+  }
+  @keyframes settle-sheet {
+    from {
+      opacity: .78;
+      transform: perspective(240vw) translateX(calc(4% * var(--side)))
+                 rotateY(calc(-12deg * var(--side))) skewY(calc(.8deg * var(--side)));
+    }
+    to { opacity: 1; transform: perspective(240vw) translateX(0) rotateY(0) skewY(0); }
+  }
+
+  /* Local files have no outgoing snapshot. Unfold the incoming sheet at the viewport. */
+  :root[data-arrival] { overflow-x: clip; }
+  :root[data-arrival] body {
+    transform-origin: calc(100% - var(--binding)) 48svh;
+    animation: unfold-sheet .36s cubic-bezier(.18,.65,.27,1);
+  }
+  @keyframes unfold-sheet {
+    from {
+      transform: perspective(240vw) translateX(calc(10% * var(--side)))
+                 rotateY(calc(-26deg * var(--side))) skewY(calc(1.2deg * var(--side)));
+      opacity: .68;
+    }
+    to { transform: perspective(240vw) translateX(0) rotateY(0) skewY(0); opacity: 1; }
+  }
+  :root[data-arrival]::after {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    background: linear-gradient(90deg, #1e2a3930, #fff3 6%, transparent 20%);
+    transform-origin: center;
+    animation: paper-edge .36s cubic-bezier(.18,.65,.27,1) both;
+  }
+  @keyframes paper-edge {
+    from { transform: translateX(calc(10% * var(--side))) scaleX(var(--side)); opacity: .85; }
+    to { transform: translateX(0) scaleX(var(--side)); opacity: 0; }
   }
 }
 
-/* Accessible focus ring */
-:where(a, button, .btn, .article-button, input, textarea, select, [role="button"]) :focus { outline: none; }
-:where(a, button, .btn, .article-button, input, textarea, select, [role="button"]):focus-visible {
-  outline: 2px solid rgba(0,255,65,.9);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(0,255,65,.18);
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: open-note .24s var(--ease-paper); }
+  dialog[open]::backdrop { animation: fade-backdrop .2s ease-out; }
 }
-
-/* Link hover neon shimmer (subtle) */
-a:not([class*="btn"]):not([class*="button"]) {
-  position: relative;
-  transition: color .2s ease;
+@keyframes open-note {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
 }
-a:not([class*="btn"]):not([class*="button"]):hover {
-  color: var(--accent-green, #00ff41);
+@keyframes fade-backdrop { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
-a:not([class*="btn"]):not([class*="button"])::after {
-  content: '';
-  position: absolute; left: 0; bottom: -2px; height: 1px; width: 100%;
-  background: linear-gradient(90deg, transparent, rgba(0,255,65,.6), transparent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .25s ease;
-}
-a:not([class*="btn"]):not([class*="button"]):hover::after { transform: scaleX(1); }
-
-/* Lucide Icons Global Styling */
-.lucide {
-  width: 1em;
-  height: 1em;
-  vertical-align: -0.125em;
-  display: inline-block;
-  stroke-width: 1.75;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  filter: drop-shadow(0 0 4px color-mix(in oklab, currentColor 40%, transparent));
-}
-
-.btn .lucide, .action-btn .lucide, .article-button .lucide, .related-link .lucide {
-  margin-right: 0.5rem;
-  vertical-align: middle;
-}
-
-.btn:hover .lucide, .action-btn:hover .lucide, .article-button:hover .lucide {
-  transform: scale(1.15) rotate(-5deg);
-  filter: drop-shadow(0 0 8px color-mix(in oklab, currentColor 70%, transparent));
-}
-
-.skill-icon .lucide {
-  width: 2.5rem;
-  height: 2.5rem;
-  color: var(--accent-green, #00ff41);
-  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--accent-green, #00ff41) 50%, transparent));
-}
-
-.skill-card:hover .skill-icon .lucide {
-  transform: scale(1.15) translateY(-2px);
-  filter: drop-shadow(0 0 12px color-mix(in oklab, var(--accent-green, #00ff41) 80%, transparent));
-}
-
-.article-icon .lucide {
-  width: 2.2rem;
-  height: 2.2rem;
-  color: var(--accent-green, #00ff41);
-  filter: drop-shadow(0 0 5px color-mix(in oklab, var(--accent-green, #00ff41) 40%, transparent));
-}
-
-.article-card:hover .article-icon .lucide {
-  transform: scale(1.1) rotate(3deg);
-  filter: drop-shadow(0 0 10px color-mix(in oklab, var(--accent-green, #00ff41) 80%, transparent));
-}
-
-.search-icon .lucide {
-  width: 1.2rem;
-  height: 1.2rem;
-  color: var(--text-muted, #888);
-}
-
-.search-box:focus-within .search-icon .lucide,
-.search-box.searching .search-icon .lucide {
-  color: var(--accent-green, #00ff41);
-  transform: scale(1.1);
-  filter: drop-shadow(0 0 8px color-mix(in oklab, var(--accent-green, #00ff41) 60%, transparent));
+@media print {
+  .watercolor-hero-bg, .ambient-motes, .nav-container, .journal-controls, #backToTop, body::before { display: none; }
 }

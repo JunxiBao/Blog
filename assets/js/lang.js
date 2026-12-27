@@ -2,22 +2,6 @@
 (function () {
   var supported = ["en", "zh"];
 
-  // Inject CSS for 3D flip language-switch animation
-  var _langStyle = document.createElement('style');
-  _langStyle.textContent = [
-    '@keyframes lang-flip-out {',
-    '  0%   { transform: perspective(800px) rotateX(0deg);   opacity: 1; }',
-    '  100% { transform: perspective(800px) rotateX(-90deg); opacity: 0; }',
-    '}',
-    '@keyframes lang-flip-in {',
-    '  0%   { transform: perspective(800px) rotateX(90deg); opacity: 0; }',
-    '  100% { transform: perspective(800px) rotateX(0deg); opacity: 1; }',
-    '}',
-    '.lang-flip-out { animation: lang-flip-out .25s ease-in forwards; }',
-    '.lang-flip-in  { animation: lang-flip-in  .3s ease-out forwards; }',
-  ].join('\n');
-  document.head.appendChild(_langStyle);
-
   function detectLang() {
     // 1. URL param takes priority (user explicitly chose)
     try {
@@ -69,20 +53,14 @@
     },
 
     "home.profile.h2": { en: "Hello, I'm Junxi Bao", zh: "你好，我是鲍俊希" },
-    "home.profile.p1": {
-      en: "I'm a passionate high school student at <strong>NINGBO HD School</strong>, deeply fascinated by the world of technology, especially computer science and engineering.",
-      zh: "我是一名就读于<strong>宁波赫德实验学校</strong>的高中生，对科技世界充满热情，尤其痴迷于计算机科学和工程领域。",
-    },
-    "home.profile.p2": {
-      en: "In this Website, I document my journey through the fascinating realms of technology, like programming, smart home automation, and innovative projects. From building intelligent systems to crafting web applications, every project is a step forward in my tech adventure.",
-      zh: "在这个网站里，我记录着探索科技世界的旅程，包括编程、智能家居自动化以及各种创新项目。从构建智能系统到开发网页应用，每一个项目都是我技术探险路上的一步。",
-    },
+    "home.profile.p1": { en: "I keep this journal for the little things I’d like to remember, from everyday moments to ideas that turn into projects.", zh: "我把想留住的日常写在这里，也记下那些从一个念头慢慢变成现实的小项目。" },
+    "home.profile.p2": { en: "Sometimes it’s a photo. Other times it’s a few notes on building an app or getting the lights in my room to turn on at just the right time.", zh: "有时是一张照片，有时是几页笔记，写写一个应用是怎么做出来的，或是怎样让房间里的灯在合适的时候亮起来。" },
     "home.profile.p3": {
       en: "Join me as I explore the intersection of creativity and technology, sharing insights, challenges, and discoveries along the way.",
       zh: "欢迎与我一起探索创意与技术的交汇处，共同分享见解、挑战与发现。",
     },
 
-    "home.timeline.h2": { en: "// snapshots", zh: "// 生活快照" },
+    "home.timeline.h2": { en: "Snapshots", zh: "生活掠影" },
     "tl.smart.title": { en: "Smart home journey", zh: "智能家居之路" },
     "tl.smart.desc": { en: "The intelligent path in my room.", zh: "我房间里的智能之路。" },
     "tl.tangem.title": { en: "Tangem Cold Wallet", zh: "Tangem 冷钱包" },
@@ -96,7 +74,7 @@
     "tl.ctb.title": { en: "CTB National Championship", zh: "CTB 全国总决赛" },
     "tl.ctb.desc": { en: "Exhibition, defense and award ceremony.", zh: "展位展示、答辩与颁奖典礼。" },
 
-    "home.skills.h2": { en: "My Tech Arsenal", zh: "我的技术武器库" },
+    "home.skills.h2": { en: "Craft & Explorations", zh: "探索与创作领域" },
 
     "skill.app-dev.name": { en: "Application development", zh: "应用开发" },
     "skill.app-dev.desc": {
@@ -124,7 +102,7 @@
       zh: "区块链，智能合约，去中心化应用",
     },
 
-    "home.apps.h2": { en: "APP INSTALLATION", zh: "应用安装" },
+    "home.apps.h2": { en: "Handcrafted Apps", zh: "独立开发作品" },
     "home.apps.subtitle": {
       en: "Discover the software and tools I've built",
       zh: "探索我开发的应用软件和实用工具",
@@ -132,25 +110,13 @@
     "home.apps.btn": { en: "<i data-lucide='smartphone'></i> Open App List", zh: "<i data-lucide='smartphone'></i> 打开应用列表" },
     "home.apps.modal.title": { en: "Application list", zh: "应用列表" },
     "home.apps.purpura.title": { en: "Purpura Elf", zh: "紫癜精灵" },
-    "home.apps.purpura.desc": {
-      en: 'This software is a project I collaborated on with a classmate who suffers from purpura. It aims to track the disease through artificial intelligence so that purpura patients can have better health. To read more, click <a href="./articles/App_Making.html">here</a>.',
-      zh: '这款软件是我与一位患有紫癜的同学合作的项目，旨在通过人工智能追踪疾病，帮助紫癜患者改善健康状况。更多详情，点击<a href="./articles/App_Making.html">这里</a>。',
-    },
+    "home.apps.purpura.desc": { en: "A classmate who lives with purpura and I built this app to keep a record of symptoms and track changes over time.", zh: "我和一位患有紫癜的同学一起做了这款应用，用它记录症状，追踪病情变化。" },
     "home.apps.seasons.title": { en: "The Four Seasons", zh: "人间四季" },
-    "home.apps.seasons.desc": {
-      en: "One day, while walking with my mother, I heard that there was no good calendar software on the market. The one that came with Apple was too complicated and did not have the lunar calendar function. The third-party ones were either full of ads or required money. So, I made one myself using AI. To read more, click <a href='./articles/calendar.html'>here</a>.",
-      zh: "有一天跟妈妈散步，听见市面上没有好用的日历软件，苹果自带的太复杂还没用农历功能，第三方的满屏广告或者要钱。于是我自己用AI做了一个。点击<a href='./articles/calendar.html'>这里</a>阅读更多。",
-    },
+    "home.apps.seasons.desc": { en: "On a walk, my mother told me she wanted a simple calendar with lunar dates and no ads. I made one for her.", zh: "散步时，妈妈说想要一个简单、能看农历，又没有广告的日历。于是我动手做了一个。" },
     "home.apps.easyagent.title": { en: "Easy Agent", zh: "Easy Agent" },
-    "home.apps.easyagent.desc": {
-      en: "A lightweight application that can connect to various AI Agents and be triggered via a global shortcut (Option+Space), powered by the ACP protocol. To read more, click <a href='./articles/AI_Agent_Apps.html'>here</a>.",
-      zh: "一个轻量级的全局快捷键（Option+空格）AI唤起工具，通过 ACP 协议接入本地或远端开源 Agent。点击<a href='./articles/AI_Agent_Apps.html'>这里</a>阅读更多。",
-    },
+    "home.apps.easyagent.desc": { en: "I built a shortcut for the AI tools I use. Option + Space opens a chat with a local or remote agent over ACP.", zh: "我给常用的 AI 工具做了一个快捷入口。按下 Option + 空格，就能通过 ACP 和本地或远程助手对话。" },
     "home.apps.wechatautoreply.title": { en: "WeChatAutoReply", zh: "微信AI自动回复 (WeChatAutoReply)" },
-    "home.apps.wechatautoreply.desc": {
-      en: "A native macOS app utilizing the VoiceOver Accessibility Tree to monitor and auto-reply to WeChat messages safely and efficiently. To read more, click <a href='./articles/AI_Agent_Apps.html'>here</a>.",
-      zh: "基于 macOS 原生无障碍树（Accessibility API）开发的微信文本监控与 AI 自动回复工具，轻量高效防封号。点击<a href='./articles/AI_Agent_Apps.html'>这里</a>阅读更多。",
-    },
+    "home.apps.wechatautoreply.desc": { en: "A native macOS tool that uses the accessibility API to read incoming WeChat messages and reply automatically.", zh: "一个用 macOS 原生无障碍接口读取微信新消息、自动回复的工具。" },
 
     "home.cta.h2": {
       en: "Ready to Explore My Projects?",
@@ -165,32 +131,29 @@
     "home.cta.email": { en: "<i data-lucide='mail'></i> Get in Touch", zh: "<i data-lucide='mail'></i> 联系我" },
 
     // Uptime (shared)
-    "uptime.label": { en: "// site has been running for", zh: "// 网站已运行" },
+    "uptime.label": { en: "Quietly recording for", zh: "小站已静静记录" },
     "uptime.days": { en: "days", zh: "天" },
     "uptime.hours": { en: "hours", zh: "小时" },
     "uptime.mins": { en: "mins", zh: "分钟" },
     "uptime.secs": { en: "secs", zh: "秒" },
 
     // ── passage.html ──────────────────────────────────────────────────────────
-    "passage.hero.title": { en: "Knowledge Repository", zh: "知识库" },
+    "passage.hero.title": { en: "Articles", zh: "文章随笔" },
     "passage.hero.subtitle": {
       en: "Exploring technology, sharing insights, building the future",
       zh: "探索技术，分享见解，构建未来",
     },
 
     "passage.stats.h2": { en: "Article Statistics", zh: "文章数据概览" },
-    "passage.stats.total": { en: "Total Articles", zh: "文章总数" },
-    "passage.stats.updated": { en: "Last Updated", zh: "最近更新" },
+    "passage.stats.total": { en: "articles", zh: "篇随笔" },
+    "passage.stats.updated": { en: "Last updated", zh: "最近更新于" },
 
     "passage.filter.h3": { en: "Filter by Category", zh: "按分类筛选" },
-    "passage.filter.all": { en: "All Articles", zh: "全部文章" },
+    "passage.filter.all": { en: "All", zh: "全部" },
     "passage.filter.projects": { en: "Projects", zh: "项目" },
     "passage.filter.daily": { en: "Daily", zh: "日常" },
-    "passage.filter.app-development": { en: "APP Development", zh: "APP开发" },
-    "passage.search.placeholder": {
-      en: "Search articles by title, tag or description...",
-      zh: "按标题、标签或描述搜索文章...",
-    },
+    "passage.filter.app-development": { en: "App development", zh: "应用开发" },
+    "passage.search.placeholder": { en: "Search titles, topics and summaries", zh: "搜索标题、分类或摘要" },
     "passage.article.read": { en: "Read Article →", zh: "阅读文章 →" },
 
     "article.ai_agent_apps.title": {
@@ -364,14 +327,29 @@
       zh: "一年备考六门 AP——从物理模考屡战屡败的煎熬，到统计出乎意料的难题，再到正式考试时物理意外简单的释然。记录我高中最有压力的一年。",
     },
 
-    // ── index.html ────────────────────────────────────────────────────────────
-    "index.title": { en: "JunxiBao's Blog", zh: "鲍俊希的博客" },
-    "index.output.whoami": { en: "Junxi Bao - High School Student & Tech Enthusiast", zh: "鲍俊希 - 高中生 & 科技爱好者" },
-    "index.output.about1": { en: "Passionate about computer science, engineering, and smart home technology.", zh: "热爱计算机科学、工程学与智能家居技术。" },
-    "index.output.about2": { en: "Currently studying at NINGBO HD School.", zh: "目前就读于宁波赫德实验学校。" },
-    "index.output.projects": { en: "Smart Home Setup | Web Development | App Development | Raspberry Pi Projects", zh: "智能家居 | 网页开发 | 应用开发 | 树莓派项目" },
-    "index.output.ready": { en: "Ready to explore?", zh: "准备好探索了吗？" },
-    "index.btn.enter": { en: "<i data-lucide='rocket'></i> Enter Website", zh: "<i data-lucide='rocket'></i> 进入网站" },
+    "index.title": { en: "Junxi Bao", zh: "鲍俊希的笔记本" },
+    "index.greeting": { en: "Hello, glad you’re here", zh: "你好，见字如面" },
+    "index.about": { en: "A journal of everyday moments, things I make and small discoveries along the way.", zh: "在这里，记下日常的片段、动手做过的东西，还有一路上的小发现。" },
+    "index.btn.enter": { en: "Enter Journal", zh: "翻开手账" },
+    "index.btn.articles": { en: "Essays", zh: "文章随笔" },
+    "index.btn.apps": { en: "Apps", zh: "应用作品" },
+    "nav.menu": { en: "Menu", zh: "菜单" },
+    "theme.dark": { en: "Dark mode", zh: "切换到深色模式" },
+    "theme.light": { en: "Light mode", zh: "切换到浅色模式" },
+    "reading.back": { en: "Back", zh: "返回文章列表" },
+    "reading.article": { en: "Back to article", zh: "返回原文" },
+    "reading.contents": { en: "Contents", zh: "目录" },
+    "reading.sequence": { en: "Browse articles", zh: "翻阅文章" },
+    "reading.prev": { en: "Previous", zh: "上一篇" },
+    "reading.next": { en: "Next", zh: "下一篇" },
+    "reading.close": { en: "Close", zh: "关闭" },
+    "home.apps.story": { en: "Read the story", zh: "开发手记" },
+    "home.timeline.prev": { en: "Previous photo", zh: "上一张" },
+    "home.timeline.next": { en: "Next photo", zh: "下一张" },
+    "passage.view.grid": { en: "Grid view", zh: "网格视图" },
+    "passage.view.list": { en: "List view", zh: "列表视图" },
+    "passage.empty": { en: "No matching articles", zh: "没有找到匹配的文章" },
+    "passage.reset": { en: "Clear filters", zh: "清除筛选" },
 
     // ── Article category tags ─────────────────────────────────────────────────
     "tag.daily": { en: "daily", zh: "日常" },
@@ -390,13 +368,15 @@
         : null;
   }
 
-  function updateLinks() {
-    document.querySelectorAll("a[href]").forEach(function (a) {
+  function updateLinks(root = document) {
+    root.querySelectorAll("a[href]").forEach(function (a) {
       var href = a.getAttribute("href");
       if (!href || /^(https?:|mailto:|javascript:|tel:|#)/.test(href)) return;
       try {
         var u = new URL(href, location.href);
-        if (u.hostname !== location.hostname) return;
+        if (u.origin !== location.origin || !/\.html?$/.test(u.pathname)) return;
+        const theme = window.ThemeManager?.get();
+        if (theme) u.searchParams.set("theme", theme);
         u.searchParams.set("lang", currentLang);
         a.setAttribute("href", u.pathname + (u.search || "") + (u.hash || ""));
       } catch (e) { }
@@ -443,11 +423,6 @@
       new CustomEvent("langchange", { detail: { lang: currentLang } }),
     );
 
-    // Re-initialize lucide icons for newly injected translation elements
-    if (window.lucide && typeof window.lucide.createIcons === 'function') {
-      window.lucide.createIcons();
-    }
-
     // Signal that translations are ready — image loading can begin
     window.__langReady = true;
     window.dispatchEvent(new CustomEvent('langready'));
@@ -461,102 +436,25 @@
     set: function (lang) {
       if (supported.indexOf(lang) === -1) return;
 
-      var targets = document.querySelectorAll('[data-i18n]');
-      var FLIP_OUT_MS = 250;
-
-      // Save scroll position so the page stays put
-      var scrollY = window.pageYOffset || document.documentElement.scrollTop;
-
-      // Phase 1 — flip current text backward
-      targets.forEach(function (el) {
-        el.classList.remove('lang-flip-in');
-        el.classList.add('lang-flip-out');
-      });
-
-      // Phase 2 — after flip-out, swap text and flip new text in
-      setTimeout(function () {
-        currentLang = lang;
-        document.documentElement.setAttribute("data-lang", lang);
-
-        try {
-          var url = new URL(location.href);
-          url.searchParams.set("lang", lang);
-          history.replaceState(null, "", url.toString());
-        } catch (e) { }
-        applyTranslations();
-
-        // Restore scroll position after text swap
-        window.scrollTo(0, scrollY);
-
-        // Flip new text in from behind
-        requestAnimationFrame(function () {
-          targets.forEach(function (el) {
-            el.classList.remove('lang-flip-out');
-            el.classList.add('lang-flip-in');
-          });
-          window.scrollTo(0, scrollY);
-        });
-      }, FLIP_OUT_MS);
+      currentLang = lang;
+      document.documentElement.dataset.lang = lang;
+      const url = new URL(location.href);
+      url.searchParams.set("lang", lang);
+      // Local files can navigate with query parameters but may not rewrite them in place.
+      if (location.protocol !== "file:") history.replaceState(history.state, "", url);
+      applyTranslations();
     },
     cycle: function () {
       this.set(currentLang === "zh" ? "en" : "zh");
     },
     translate: get,
+    updateLinks,
   };
 
-  // Apply on DOMContentLoaded
+  window.addEventListener("themechange", () => updateLinks());
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", applyTranslations);
   } else {
     applyTranslations();
   }
-
-  // Carry lang URL param when navigating to internal pages (same pattern as theme.js)
-  document.addEventListener(
-    "click",
-    function (e) {
-      var link = e.target.closest && e.target.closest("a[href]");
-      if (!link) return;
-      var href = link.getAttribute("href");
-      if (!href || /^(https?:|mailto:|javascript:|tel:|#)/.test(href)) return;
-      // theme.js already handles navigation with its own interceptor;
-      // lang param is embedded in the href attribute via updateLinks(), so theme.js
-      // will carry it automatically. Nothing extra needed here.
-    },
-    true,
-  );
-
-  // ─── Fix anchor links when duplicate IDs exist across lang-en / lang-zh ───
-  // When both language sections have the same id (e.g. #popup-ui-fix), the
-  // browser always scrolls to the FIRST one in DOM order, which is in the
-  // hidden lang-en section. This handler finds the visible element instead.
-  document.addEventListener("click", function (e) {
-    var link = e.target.closest && e.target.closest("a[href]");
-    if (!link) return;
-    var href = link.getAttribute("href");
-    if (!href || href.charAt(0) !== "#") return;
-
-    var targetId = href.slice(1);
-    if (!targetId) return;
-
-    // Find all elements with this id
-    var candidates = document.querySelectorAll("[id=\"" + targetId + "\"]");
-    if (candidates.length <= 1) return; // No duplicates → browser handles it fine
-
-    // Pick the one that is currently visible (inside the active lang section)
-    var visibleTarget = null;
-    for (var i = 0; i < candidates.length; i++) {
-      if (candidates[i].offsetParent !== null || candidates[i].getClientRects().length > 0) {
-        visibleTarget = candidates[i];
-        break;
-      }
-    }
-
-    if (visibleTarget) {
-      e.preventDefault();
-      visibleTarget.scrollIntoView({ behavior: "smooth", block: "start" });
-      // Update URL hash without triggering default scroll
-      history.replaceState(null, "", "#" + targetId);
-    }
-  });
 })();

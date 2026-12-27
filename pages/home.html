@@ -10,226 +10,186 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="page.title.home">Home - JunxiBao's Blog</title>
-  <link rel="preconnect" href="https://unpkg.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="dns-prefetch" href="https://unpkg.com">
-  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
   <script src="../assets/js/theme.js"></script>
   <script src="../assets/js/lang.js"></script>
   <link rel="stylesheet" href="../assets/css/geek-theme.css">
   <link rel="stylesheet" href="../assets/css/home.css">
-  <link rel="stylesheet" href="../assets/css/cursor.css?v=20260417b">
   <link rel="stylesheet" href="../assets/css/enhance.css">
 </head>
 
 <body>
-  <!-- Navigation -->
-  <nav class="nav-container">
-    <div class="nav-content">
-      <div class="nav-brand">JunxiBao.com</div>
+  <nav class="nav-container" data-current="home"></nav>
+  <div class="watercolor-hero-bg" aria-hidden="true">
+    <img data-src="../assets/images/illustrations/breeze-meadow.png" alt="">
+  </div>
 
-      <button class="mobile-menu-toggle" id="mobileMenuToggle">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="home.html" data-i18n="nav.about" class="active">About Myself</a></li>
-        <li><a href="passage.html" data-i18n="nav.articles">Articles</a></li>
-        <li><a href="https://github.com/junxibao" target="_blank"><i data-lucide="github" style="width:16px;height:16px;margin-right:4px;vertical-align:-2px;"></i>Github</a></li>
-        <li><a href="mailto:mail@junxibao.com" data-i18n="nav.email">Email</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <!-- Main Content -->
   <main class="main-content">
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <h1 class="hero-title reveal" style="--d: .05s" data-i18n="home.hero.title">Welcome to My Website</h1>
-      <p class="hero-subtitle reveal" style="--d: .2s" data-i18n="home.hero.subtitle">In this page, I will record my
-        study life, welcome to watch</p>
-    </section>
-
-    <!-- Profile Section -->
     <section class="profile-section">
-      <div class="profile-container">
-
-        <figure class="profile-photo reveal" style="--d: .05s">
-          <div class="photo-frame">
-            <img data-src="../assets/images/my.jpeg" alt="Junxi Bao" width="682" height="1024" loading="lazy">
-            <span class="corner tl"></span><span class="corner br"></span>
-          </div>
-          <figcaption class="photo-tag">&gt; junxi_bao<span class="photo-cursor">_</span></figcaption>
-        </figure>
-
-        <div class="profile-info">
-          <h2 class="reveal" style="--d: .1s" data-i18n="home.profile.h2">Hello, I'm Junxi Bao</h2>
-          <p class="reveal" style="--d: .2s" data-i18n="home.profile.p1">I'm a passionate high school student at
-            <strong>NINGBO HD School</strong>,
-            deeply fascinated by the world of technology, especially computer science and engineering.
-          </p>
-
-          <p class="reveal" style="--d: .3s" data-i18n="home.profile.p2">In this Website, I document my journey through
-            the fascinating realms of
-            technology, like programming, smart home automation, and innovative projects. From building intelligent
-            systems to crafting web applications, every project is a step forward in my tech adventure.</p>
-
-          <p class="reveal" style="--d: .4s" data-i18n="home.profile.p3">Join me as I explore the intersection of
-            creativity and technology, sharing
-            insights, challenges, and discoveries along the way.</p>
+      <figure class="profile-photo polaroid">
+        <span class="washi-tape" aria-hidden="true"></span>
+        <img data-src="../assets/images/my.jpeg" alt="Junxi Bao" width="682" height="1024">
+        <figcaption>Junxi Bao</figcaption>
+      </figure>
+      <div class="profile-info">
+        <h1 data-i18n="home.profile.h2">Hello, I'm Junxi Bao</h1>
+        <p data-i18n="home.profile.p1">I keep this journal for the little things I’d like to remember, from everyday moments to ideas that turn into projects.</p>
+        <p data-i18n="home.profile.p2">Sometimes it’s a photo. Other times it’s a few notes on building an app or getting the lights in my room to turn on at just the right time.</p>
+        <div class="profile-links">
+          <a href="passage.html" data-i18n="home.cta.articles"><i data-lucide="book-open"></i> Read Articles</a>
+          <a href="mailto:mail@junxibao.com" data-i18n="home.cta.email"><i data-lucide="mail"></i> Get in Touch</a>
         </div>
       </div>
     </section>
 
-    <!-- Gallery (scroll-driven horizontal) -->
-    <section class="timeline-section">
+    <section class="timeline-section" aria-labelledby="snapshots">
       <div class="tl-pin" id="tlPin">
         <div class="tl-sticky">
-          <h2 class="tl-heading" data-i18n="home.timeline.h2">// snapshots</h2>
+          <h2 class="section-heading" id="snapshots">
+            <i data-lucide="camera" aria-hidden="true"></i>
+            <span data-i18n="home.timeline.h2">Snapshots</span>
+          </h2>
           <div class="tl-viewport">
             <div class="timeline" id="tlTrack">
-              <figure class="tl-item">
+              <figure class="tl-item polaroid">
                 <div class="tl-photo"><img decoding="async" data-progressive-off="1" data-tl="../assets/images/snapshots/s1.jpg" alt="Junxi Bao photo 1" style="object-position:40% 12%"></div>
+                <figcaption>№ 01</figcaption>
               </figure>
-              <figure class="tl-item">
+              <figure class="tl-item polaroid">
                 <div class="tl-photo"><img decoding="async" data-progressive-off="1" data-tl="../assets/images/snapshots/s2.jpg" alt="Junxi Bao photo 2" style="object-position:50% 25%"></div>
+                <figcaption>№ 02</figcaption>
               </figure>
-              <figure class="tl-item">
+              <figure class="tl-item polaroid">
                 <div class="tl-photo"><img decoding="async" data-progressive-off="1" data-tl="../assets/images/snapshots/s3.jpg" alt="Junxi Bao photo 3" style="object-position:50% 22%"></div>
+                <figcaption>№ 03</figcaption>
               </figure>
-              <figure class="tl-item">
+              <figure class="tl-item polaroid">
                 <div class="tl-photo"><img decoding="async" data-progressive-off="1" data-tl="../assets/images/snapshots/s4.jpg" alt="Junxi Bao photo 4" style="object-position:62% 50%"></div>
+                <figcaption>№ 04</figcaption>
               </figure>
-              <figure class="tl-item">
+              <figure class="tl-item polaroid">
                 <div class="tl-photo"><img decoding="async" data-progressive-off="1" data-tl="../assets/images/snapshots/s5.jpg" alt="Junxi Bao photo 5" style="object-position:50% 18%"></div>
+                <figcaption>№ 05</figcaption>
               </figure>
-              <figure class="tl-item">
+              <figure class="tl-item polaroid">
                 <div class="tl-photo"><img decoding="async" data-progressive-off="1" data-tl="../assets/images/snapshots/s6.jpg" alt="Junxi Bao photo 6" style="object-position:50% 30%"></div>
+                <figcaption>№ 06</figcaption>
               </figure>
-              <figure class="tl-item">
+              <figure class="tl-item polaroid">
                 <div class="tl-photo"><img decoding="async" data-progressive-off="1" data-tl="../assets/images/snapshots/s7.jpg" alt="Junxi Bao photo 7" style="object-position:40% 20%"></div>
+                <figcaption>№ 07</figcaption>
               </figure>
             </div>
           </div>
-          <div class="tl-progress" aria-hidden="true"><span class="tl-count" id="tlCount">01 / 07</span><div class="tl-bar"><i id="tlFill"></i></div><span class="tl-hint">scroll &darr;</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section class="skills-section">
-      <h2 style="text-align: center; margin-bottom: 2rem;" data-i18n="home.skills.h2">My Tech Arsenal</h2>
-      <div class="skills-grid">
-        <div class="skill-card reveal" style="--d: .1s" role="button" tabindex="0" data-skill="app-dev"
-          aria-label="Application development details">
-          <div class="skill-bg" data-bg="../assets/images/APPs/Easyagent.png" aria-hidden="true"></div>
-          <div class="skill-icon"><i data-lucide="smartphone"></i></div>
-          <div class="skill-name" data-i18n="skill.app-dev.name">Application development</div>
-          <div class="skill-description" data-i18n="skill.app-dev.desc">SQL database, Capacitor Framework, API keys,
-            Network Request</div>
-        </div>
-
-        <div class="skill-card reveal" style="--d: .2s" role="button" tabindex="0" data-skill="smart-home"
-          aria-label="Smart Home details">
-          <div class="skill-bg" data-bg="../assets/images/intelligent_home/Chandelier.jpg" aria-hidden="true"></div>
-          <div class="skill-icon"><i data-lucide="home"></i></div>
-          <div class="skill-name" data-i18n="skill.smart-home.name">Smart Home</div>
-          <div class="skill-description" data-i18n="skill.smart-home.desc">Home Assistant, IoT, Automation</div>
-        </div>
-
-        <div class="skill-card reveal" style="--d: .3s" role="button" tabindex="0" data-skill="web-dev"
-          aria-label="Web Development details">
-          <div class="skill-bg" data-bg="../assets/images/Obsidian/Obsidian_Primary_Theme.png" aria-hidden="true"></div>
-          <div class="skill-icon"><i data-lucide="globe"></i></div>
-          <div class="skill-name" data-i18n="skill.web-dev.name">Web Development</div>
-          <div class="skill-description" data-i18n="skill.web-dev.desc">HTML, CSS, JavaScript</div>
-        </div>
-
-        <div class="skill-card reveal" style="--d: .4s" role="button" tabindex="0" data-skill="raspberry-pi"
-          aria-label="Raspberry Pi details">
-          <div class="skill-bg" data-bg="../assets/images/intelligent_home/Raspberry_Pi.jpg" aria-hidden="true"></div>
-          <div class="skill-icon"><i data-lucide="cpu"></i></div>
-          <div class="skill-name" data-i18n="skill.raspberry-pi.name">Raspberry Pi</div>
-          <div class="skill-description" data-i18n="skill.raspberry-pi.desc">Embedded Systems, Linux, Face Recognition
+          <div class="tl-progress">
+            <button type="button" id="tlPrev" data-i18n-aria-label="home.timeline.prev" aria-label="Previous photo" aria-controls="tlTrack">
+              <i data-lucide="arrow-left"></i>
+            </button>
+            <span id="tlCount">01 / 07</span>
+            <div class="tl-bar" aria-hidden="true"><i id="tlFill"></i></div>
+            <button type="button" id="tlNext" data-i18n-aria-label="home.timeline.next" aria-label="Next photo" aria-controls="tlTrack">
+              <i data-lucide="arrow-right"></i>
+            </button>
           </div>
         </div>
-
-        <div class="skill-card reveal" style="--d: .5s" role="button" tabindex="0" data-skill="web3"
-          aria-label="Web 3 details">
-          <div class="skill-bg" data-bg="../assets/images/Tangem/card.png" aria-hidden="true"></div>
-          <div class="skill-icon"><i data-lucide="coins"></i></div>
-          <div class="skill-name" data-i18n="skill.web3.name">Web 3</div>
-          <div class="skill-description" data-i18n="skill.web3.desc">Blockchain, Smart Contracts, DApps</div>
-        </div>
       </div>
     </section>
 
-    <!-- Skills Modal -->
-    <div id="skillModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
-      <div class="modal" role="document">
-        <div class="modal-header">
-          <h3 id="skillModalTitle">Skill details</h3>
-          <button class="modal-close" data-i18n-aria-label="modal.close" aria-label="Close">×</button>
-        </div>
-        <div class="modal-body" id="skillModalBody"></div>
-      </div>
-    </div>
+    <section class="skills-section">
+      <h2 class="section-heading">
+        <i data-lucide="compass" aria-hidden="true"></i>
+        <span data-i18n="home.skills.h2">Craft &amp; Explorations</span>
+      </h2>
+      <div class="skills-grid">
+        <button type="button" class="skill-card" data-skill="app-dev" aria-haspopup="dialog" aria-controls="skillModal">
+          <img class="skill-bg" data-src="../assets/images/APPs/Easyagent.png" alt="">
+          <span class="skill-icon" aria-hidden="true"><i data-lucide="smartphone"></i></span>
+          <span class="skill-name" data-i18n="skill.app-dev.name">Application development</span>
+          <span class="skill-description" data-i18n="skill.app-dev.desc">SQL database, Capacitor Framework, API keys,
+            Network Request</span>
+        </button>
 
-    <!-- Apps Section -->
-    <section class="apps-section">
-      <h2 class="reveal" style="--d: .05s; text-align:center" data-i18n="home.apps.h2">APP INSTALLATION</h2>
-      <p class="reveal" style="--d: .15s; text-align:center; color: var(--text-muted)" data-i18n="home.apps.subtitle">Discover the software and tools I've built</p>
-      <div class="apps-cta" style="text-align:center; margin-top:1.5rem;">
-        <a href="apps.html" class="btn no-ripple reveal" style="--d: .25s; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:0.5rem;" data-i18n="home.apps.btn"><i data-lucide="smartphone"></i> Open App List</a>
+        <button type="button" class="skill-card" data-skill="smart-home" aria-haspopup="dialog" aria-controls="skillModal">
+          <img class="skill-bg" data-src="../assets/images/intelligent_home/Chandelier.jpg" alt="">
+          <span class="skill-icon" aria-hidden="true"><i data-lucide="home"></i></span>
+          <span class="skill-name" data-i18n="skill.smart-home.name">Smart Home</span>
+          <span class="skill-description" data-i18n="skill.smart-home.desc">Home Assistant, IoT, Automation</span>
+        </button>
+
+        <button type="button" class="skill-card" data-skill="web-dev" aria-haspopup="dialog" aria-controls="skillModal">
+          <img class="skill-bg" data-src="../assets/images/Obsidian/Obsidian_Primary_Theme.png" alt="">
+          <span class="skill-icon" aria-hidden="true"><i data-lucide="globe"></i></span>
+          <span class="skill-name" data-i18n="skill.web-dev.name">Web Development</span>
+          <span class="skill-description" data-i18n="skill.web-dev.desc">HTML, CSS, JavaScript</span>
+        </button>
+
+        <button type="button" class="skill-card" data-skill="raspberry-pi" aria-haspopup="dialog" aria-controls="skillModal">
+          <img class="skill-bg" data-src="../assets/images/intelligent_home/Raspberry_Pi.jpg" alt="">
+          <span class="skill-icon" aria-hidden="true"><i data-lucide="cpu"></i></span>
+          <span class="skill-name" data-i18n="skill.raspberry-pi.name">Raspberry Pi</span>
+          <span class="skill-description" data-i18n="skill.raspberry-pi.desc">Embedded Systems, Linux, Face Recognition
+          </span>
+        </button>
+
+        <button type="button" class="skill-card" data-skill="web3" aria-haspopup="dialog" aria-controls="skillModal">
+          <img class="skill-bg" data-src="../assets/images/Tangem/card.png" alt="">
+          <span class="skill-icon" aria-hidden="true"><i data-lucide="coins"></i></span>
+          <span class="skill-name" data-i18n="skill.web3.name">Web 3</span>
+          <span class="skill-description" data-i18n="skill.web3.desc">Blockchain, Smart Contracts, DApps</span>
+        </button>
+
+        <a class="apps-link" href="apps.html">
+          <span class="skill-name" data-i18n="home.apps.h2">Handcrafted Apps</span>
+          <span class="skill-description" data-i18n="home.apps.subtitle">Discover the software and tools I've built</span>
+          <span class="apps-cta" data-i18n="home.apps.btn"><i data-lucide="smartphone"></i> Open App List</span>
+        </a>
       </div>
     </section>
 
-    <!-- Site Uptime -->
-    <section class="uptime-section reveal">
-      <p class="uptime-label" data-i18n="uptime.label">// site has been running for</p>
+    <footer class="uptime-section">
+      <p class="uptime-label" data-i18n="uptime.label">Quietly recording for</p>
       <div class="uptime-counter">
         <div class="uptime-unit">
           <span class="uptime-value" id="uptime-days">000</span>
           <span class="uptime-name" data-i18n="uptime.days">days</span>
         </div>
-        <span class="uptime-sep">:</span>
         <div class="uptime-unit">
           <span class="uptime-value" id="uptime-hours">00</span>
           <span class="uptime-name" data-i18n="uptime.hours">hours</span>
         </div>
-        <span class="uptime-sep">:</span>
         <div class="uptime-unit">
           <span class="uptime-value" id="uptime-mins">00</span>
           <span class="uptime-name" data-i18n="uptime.mins">mins</span>
         </div>
-        <span class="uptime-sep">:</span>
         <div class="uptime-unit">
           <span class="uptime-value" id="uptime-secs">00</span>
           <span class="uptime-name" data-i18n="uptime.secs">secs</span>
         </div>
       </div>
-      <p class="uptime-since">est. 2025.05.20 &nbsp;13:13 CST</p>
-    </section>
+    </footer>
   </main>
 
-  <!-- 返回顶部按钮 -->
+  <dialog id="skillModal" aria-labelledby="skillModalTitle">
+    <div class="modal-header">
+      <h2 id="skillModalTitle"></h2>
+      <button type="button" class="modal-close" data-i18n-aria-label="modal.close" aria-label="Close" autofocus>
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div id="skillModalBody"></div>
+  </dialog>
+
   <button id="backToTop" class="back-to-top" data-i18n-aria-label="btn.backToTop" aria-label="Back to top">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12 4L4 12H8V20H16V12H20L12 4Z" fill="currentColor" />
-    </svg>
+    <i data-lucide="arrow-up"></i>
   </button>
 
+  <script defer src="../assets/js/lucide.min.js"></script>
+  <script defer src="../assets/js/effects.js"></script>
+  <script defer src="../assets/js/geek-theme.js"></script>
   <script>
-    // Skill cards modal logic
     (function () {
       const modal = document.getElementById('skillModal');
       const titleEl = document.getElementById('skillModalTitle');
       const bodyEl = document.getElementById('skillModalBody');
-      const closeBtn = modal ? modal.querySelector('.modal-close') : null;
-      const cards = document.querySelectorAll('.skill-card[data-skill]');
-      if (!modal || !titleEl || !bodyEl || !closeBtn || cards.length === 0) return;
 
       const contentMap = {
         'app-dev': {
@@ -347,7 +307,7 @@
             title: 'Raspberry Pi',
             html: [
               '<div class="section">',
-              '<p class="intro">Raspberry Pi was the first tech project I explored after entering an international high school. I developed on it, learned Linux and related tooling, and completed practical projects like face recognition.</p>',
+              '<p class="intro">I learned my way around Linux on a Raspberry Pi and used it to build projects like a face recognition system.</p>',
               '</div>',
               '<div class="section">',
               '<div class="section-title">Related articles</div>',
@@ -361,7 +321,7 @@
             title: '树莓派',
             html: [
               '<div class="section">',
-              '<p class="intro">树莓派是我进入国际高中后探索的第一个科技项目。我在上面开发，学习了Linux及相关工具，并完成了人脸识别等实际项目。</p>',
+              '<p class="intro">我用树莓派学习 Linux，也试着在上面做了一个人脸识别系统。</p>',
               '</div>',
               '<div class="section">',
               '<div class="section-title">相关文章</div>',
@@ -385,7 +345,6 @@
               '<a class="related-link" href="./articles/From_500_RMB_Liquidation_to_Web3.html"><i data-lucide="coins"></i> From a 500 RMB Liquidation to Building a Crypto Portfolio</a>',
               '<a class="related-link" href="./articles/Tangem_Cold_Wallet_Unboxing.html"><i data-lucide="credit-card"></i> Taking the First Step in Crypto Investing: My Tangem Cold Wallet Unboxing Experience</a>',
               '</div>',
-              '</div>',
               '</div>'
             ].join('')
           },
@@ -401,159 +360,107 @@
               '<a class="related-link" href="./articles/From_500_RMB_Liquidation_to_Web3.html"><i data-lucide="coins"></i> 从500元爆仓到构建加密货币投资组合</a>',
               '<a class="related-link" href="./articles/Tangem_Cold_Wallet_Unboxing.html"><i data-lucide="credit-card"></i> 踏出加密投资的第一步：我的 Tangem 冷钱包开箱体验</a>',
               '</div>',
-              '</div>',
               '</div>'
             ].join('')
           }
         }
       };
 
-      let currentSkillKey = null;
-
-      function openModalFor(key) {
-        const data = contentMap[key];
-        if (!data) return;
-        currentSkillKey = key;
-        const lang = window.LangManager ? window.LangManager.get() : 'en';
-        const content = data[lang] || data.en;
+      function showSkill(key) {
+        const lang = LangManager.get();
+        const content = contentMap[key][lang];
         titleEl.textContent = content.title;
         bodyEl.innerHTML = content.html;
-        if (window.lucide) {
-          lucide.createIcons({ root: bodyEl });
-        }
-        // Propagate lang param to dynamically injected links
-        bodyEl.querySelectorAll('a[href]').forEach(function (a) {
-          var href = a.getAttribute('href');
-          if (!href || /^(https?:|mailto:|javascript:|tel:|#)/.test(href)) return;
-          try {
-            var u = new URL(href, location.href);
-            if (u.hostname !== location.hostname) return;
-            u.searchParams.set('lang', lang);
-            a.setAttribute('href', u.pathname + (u.search || '') + (u.hash || ''));
-          } catch (e) { }
-        });
-        modal.classList.add('show');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
+        bodyEl.scrollTop = 0;
+        window.lucide?.createIcons({ root: bodyEl });
+        LangManager.updateLinks(bodyEl);
+        modal.dataset.skill = key;
+        if (!modal.open) modal.showModal();
       }
 
-      function closeModal() {
-        modal.classList.remove('show');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-      }
-
-      cards.forEach(card => {
-        card.addEventListener('click', () => openModalFor(card.getAttribute('data-skill')));
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openModalFor(card.getAttribute('data-skill'));
-          }
-        });
+      document.querySelectorAll('.skill-card').forEach(card =>
+        card.addEventListener('click', () => showSkill(card.dataset.skill))
+      );
+      modal.querySelector('.modal-close').addEventListener('click', () => modal.close());
+      modal.addEventListener('click', event => {
+        if (event.target !== modal) return;
+        const { left, top, right, bottom } = modal.getBoundingClientRect();
+        if (event.clientX < left || event.clientX > right ||
+            event.clientY < top || event.clientY > bottom) modal.close();
       });
-
-      closeBtn.addEventListener('click', closeModal);
-      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('show')) closeModal(); });
-
-      // Re-render modal content when language changes
       window.addEventListener('langchange', () => {
-        if (currentSkillKey && modal.classList.contains('show')) openModalFor(currentSkillKey);
+        if (modal.open) showSkill(modal.dataset.skill);
       });
     })();
   </script>
-  <script defer src="https://unpkg.com/lucide@latest"></script>
-  <script defer src="../assets/js/effects.js"></script>
-  <script defer src="../assets/js/geek-theme.js"></script>
-  <script defer src="../assets/js/cursor.js?v=20260417b"></script>
+
   <script>
     (function () {
-      var pin = document.getElementById('tlPin'), track = document.getElementById('tlTrack');
-      if (!pin || !track || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var items = [].slice.call(track.children), imgs = items.map(function (it) { return it.querySelector('img'); });
-      var fills = items.map(function (it) { return it.querySelector('.tl-date .f'); });
-      var fill = document.getElementById('tlFill'), count = document.getElementById('tlCount');
-      // Pause the background particle canvas while the timeline is pinned (frees the GPU/CPU)
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (es) {
-          var c = document.getElementById('particleNetworkBg');
-          if (c) c.style.display = es[0].isIntersecting ? 'none' : '';
-        }, { threshold: 0 }).observe(pin);
-      }
-      var dist = 0, winW = 0, winH = 0, pinTop = 0, total = 0;
-      var centers = [], target = 0, cur = 0, active = -1, running = false;
+      const pin = document.getElementById('tlPin');
+      const sticky = pin.querySelector('.tl-sticky');
+      const track = document.getElementById('tlTrack');
+      const photos = Array.from(track.children);
+      const prev = document.getElementById('tlPrev');
+      const next = document.getElementById('tlNext');
+      const fill = document.getElementById('tlFill');
+      const count = document.getElementById('tlCount');
+      const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 550px)');
+      let start = 0, distance = 0, progress = 0, frame = 0, active = -1;
+      const number = n => String(n).padStart(2, '0');
 
-      // Measure once (no layout reads while animating)
+      function draw() {
+        const target = Math.min(1, Math.max(0, (scrollY - start) / distance));
+        const settled = Math.abs(progress - target) < 0.001;
+        progress = settled ? target : progress + (target - progress) * 0.2;
+        track.style.transform = 'translate3d(' + -progress * distance + 'px, 0, 0)';
+        fill.style.transform = 'scaleX(' + progress + ')';
+        const index = Math.round(progress * (photos.length - 1));
+        if (index !== active) {
+          photos[active]?.classList.remove('current');
+          photos[index].classList.add('current');
+          count.textContent = number(index + 1) + ' / ' + number(photos.length);
+          prev.disabled = index === 0;
+          next.disabled = index === photos.length - 1;
+          active = index;
+        }
+        frame = settled ? 0 : requestAnimationFrame(draw);
+      }
+
+      // One vertical pixel moves the strip by one pixel while the gallery is pinned.
       function layout() {
-        winW = window.innerWidth; winH = window.innerHeight;
-        track.style.transform = 'none';
-        dist = Math.max(0, track.offsetWidth - winW);
-        pin.style.height = (winH + dist * 1.1) + 'px';
-        pinTop = pin.getBoundingClientRect().top + window.pageYOffset;
-        total = pin.offsetHeight - winH;
-        centers = items.map(function (it) { return it.offsetLeft + it.offsetWidth / 2; });
-        readScroll(); cur = target; render();
-      }
-      function readScroll() {
-        var p = total > 0 ? (window.pageYOffset - pinTop) / total : 0;
-        target = p < 0 ? 0 : p > 1 ? 1 : p;
-      }
-      function render() {
-        var x = cur * dist, mid = winW / 2, best = 0, bestD = 1e9;
-        track.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
-        fill.style.transform = 'scaleX(' + cur + ')';
-        for (var i = 0; i < items.length; i++) {
-          var off = (centers[i] - x - mid) / winW, d = off < 0 ? -off : off;
-          if (d < bestD) { bestD = d; best = i; }
-          // Everything is a continuous function of distance from center: no class toggles, no CSS transitions,
-          // only transform/opacity are written (compositor-only, no layout or repaint).
-          var t = d / 0.3; t = t > 1 ? 1 : t; t = t * t * (3 - 2 * t);
-          items[i].style.transform = 'scale3d(' + (1 - 0.12 * t).toFixed(3) + ',' + (1 - 0.12 * t).toFixed(3) + ',1)';
-          items[i].style.opacity = (1 - 0.55 * t).toFixed(3);
-          if (fills[i]) fills[i].style.opacity = (1 - t).toFixed(3);
-          if (imgs[i] && d < 1.2) imgs[i].style.transform = 'translate3d(' + (off * -36).toFixed(1) + 'px,0,0) scale(1.15)';
+        cancelAnimationFrame(frame);
+        frame = 0;
+        pin.style.height = '';
+        track.style.transform = '';
+        if (!motion.matches) {
+          distance = 0;
+          return;
         }
-        if (best !== active) {
-          active = best;
-          count.textContent = ('0' + (best + 1)).slice(-2) + ' / ' + ('0' + items.length).slice(-2);
-        }
+        distance = Math.max(0, track.offsetWidth - sticky.clientWidth);
+        if (!distance) return;
+        start = pin.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(sticky).top);
+        pin.style.height = sticky.offsetHeight + distance + 'px';
+        draw();
       }
-      // Smooth follow: ease toward the scroll position each frame
-      function loop() {
-        cur += (target - cur) * 0.12;
-        if (Math.abs(target - cur) < 0.0004) { cur = target; running = false; }
-        render();
-        if (running) requestAnimationFrame(loop);
+
+      function step(direction) {
+        const top = start + distance * (active + direction) / (photos.length - 1);
+        window.scrollTo({ top, behavior: 'smooth' });
       }
-      function onScroll() {
-        readScroll();
-        if (!running) { running = true; requestAnimationFrame(loop); }
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
+
+      prev.addEventListener('click', () => step(-1));
+      next.addEventListener('click', () => step(1));
+      window.addEventListener('scroll', () => {
+        if (distance && !frame) frame = requestAnimationFrame(draw);
+      }, { passive: true });
       window.addEventListener('resize', layout);
       window.addEventListener('load', layout);
+      window.addEventListener('langchange', layout);
+      motion.addEventListener('change', layout);
+      const observer = new ResizeObserver(layout);
+      observer.observe(document.querySelector('.profile-section'));
+      observer.observe(sticky);
       layout();
-    })();
-  </script>
-  <script>
-    /* Progressive background photos for skill cards: lowres first, then full-res */
-    (function () {
-      var els = document.querySelectorAll('.skill-bg[data-bg]');
-      function low(u) { return u.replace('assets/images/', 'assets/images/.lowres/'); }
-      function set(el, u) { el.style.backgroundImage = 'url("' + u + '")'; }
-      function upgrade(el) {
-        var full = el.getAttribute('data-bg'), im = new Image();
-        im.onload = function () { set(el, full); };
-        im.src = full;
-      }
-      var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); upgrade(e.target); } });
-      }, { rootMargin: '200px' }) : null;
-      els.forEach(function (el) {
-        set(el, low(el.getAttribute('data-bg')));
-        io ? io.observe(el) : upgrade(el);
-      });
     })();
   </script>
 </body>
