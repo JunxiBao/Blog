@@ -6,7 +6,7 @@
     content="http://junxibao7eqtslsmrjdwz7kxjym5a66omxd43tew6vy3fcp34wzeueyd.onion/index.html" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Setting Up a VPN Node and Dark Web Site</title>
+  <title>What I did with my new VPS</title>
   <script src="../../assets/js/theme.js"></script>
   <script src="../../assets/js/lang.js"></script>
   <link rel="stylesheet" href="../../assets/css/geek-theme.css" />
@@ -32,7 +32,7 @@
 
         <!-- English -->
         <div class="lang-en">
-          <h1 class="article-title">Setting Up a VPN Node and Dark Web Site on an Overseas Server</h1>
+          <h1 class="article-title">What I did with my new VPS</h1>
           <p class="article-date">Apr 25 2026</p>
           <div class="article-content">
             <h2>Table of Contents</h2>
@@ -56,27 +56,14 @@
               </ul>
             </nav>
 
-            <p>As my understanding of the underlying logic of networking and proxy technologies deepened, I began to
-              grow tired of and dissatisfied with the traditional "airport" (proxy subscription) services available on
-              the market. These services universally suffer from severe IP overselling — multiple users sharing the same
-              IP not only greatly increases the risk of being blocked by the GFW (Great Firewall), but during peak
-              evening hours, the congested links drastically reduce connection speeds. Moreover, in early 2026,
-              authorities in China launched a harsh crackdown on numerous "airport" services, prompting many tech
-              bloggers to advocate for self-hosting nodes using a VPS. Inspired by this, I conceived the idea of
-              building my own overseas proxy server.</p>
+            <p>What bothered me most was how a service that worked fine during the day could slow to a crawl every evening. I was sharing an IP with a lot of other people, and if it got blocked we all lost access. When a number of services shut down in early 2026, I decided to try renting my own server.</p>
 
             <section>
               <h2 id="setting-up-node">Starting to Build the Node</h2>
 
               <h3 id="cmin2-route">Understanding Server Network Routes</h3>
-              <p>After researching the various VPS specifications, I zeroed in on the choice of "network route." Since I
-                use China Mobile broadband, I decided to look for servers offering CMIN2 or tri-network optimized routes
-                for a better direct connection experience.</p>
-              <p>At the time, most of the promotional server models I had my eye on were already sold out, so I had no
-                choice but to wait patiently. It wasn't until April 21st that I saw a Telegram channel notification that
-                VMISS had finally restocked its servers. Although only the single-network optimized version was
-                available, I figured it was still fine, so I bought a 1-core, 1GB server on a CMIN2 route for CAD 50 per
-                year.</p>
+              <p>I usually look at CPU and memory first when picking a server. This time I spent most of my time comparing routes. We use China Mobile at home, so I was looking at CMIN2 and plans optimized for all three carriers.</p>
+              <p>Everything I liked in the sale was sold out. On April 21 I finally got a Telegram notification that VMISS had restocked. By the time I opened it only the single-carrier plans were left. Well, I only had China Mobile at home anyway. I paid 50 Canadian dollars for a year of CMIN2, one core and 1 GB of RAM.</p>
 
               <h3 id="initial-attempts">Initial Attempt and Early User Management</h3>
               <p>Initially, to quickly validate my concept, I deployed the <code>fscarmen/sing-box</code> script on the
@@ -93,17 +80,14 @@
                   fetch the latest UUID for that day. As soon as the UUID fails to match on both ends, the connection is
                   naturally blocked.</li>
               </ol>
-              <p>Subsequently, I conducted thorough testing on the server's routing. The results confirmed that under
-                China Mobile broadband, it indeed routes through the CMIN2 line, with excellent latency and sufficient
-                bandwidth to smoothly stream YouTube 8K videos.</p>
+              <p>I checked from home and the connection did use CMIN2. Latency was low, and even an 8K video on YouTube played smoothly.</p>
               <img data-src="../../assets/images/VPN_Darkweb/file-20260425104337466.png" alt="Route test results"
                 style="width: 100%; max-width: 1000px; margin: 1.5rem auto; display: block;" loading="lazy" />
               <img data-src="../../assets/images/VPN_Darkweb/file-20260425104337488.png" alt="Speed test results"
                 style="width: 100%; max-width: 1000px; margin: 1.5rem auto; display: block;" loading="lazy" />
 
               <h3 id="s-ui-panel">Migrating to the s-ui Panel</h3>
-              <p>However, as I explored further, I discovered an even more elegant ultimate solution: the
-                <code>alireza0/s-ui</code> panel.</p>
+              <p>Only after I’d got all of that working did I come across <code>alireza0/s-ui</code>.</p>
               <p>It is also based on the high-performance sing-box core, but offers an extremely intuitive Web UI
                 interface. It not only monitors server resource usage in real-time but also has a comprehensive built-in
                 multi-user management system. Now, I can create independent accounts for each friend, assign dedicated
@@ -116,18 +100,13 @@
                 style="width: 100%; max-width: 1000px; margin: 1.5rem auto; display: block;" loading="lazy" />
 
               <h3 id="ip-blocked">IP Blocked and Replacing the IP</h3>
-              <p>However, good things don't last. About two days after stable operation, one evening I suddenly found
-                that the node couldn't connect. My first instinct was that the server configuration had gone wrong,
-                until I ran a test on Ping.pe and saw a sea of timeouts across mainland China. That's when it hit me:
-                <strong>the IP had been banned</strong>.</p>
+              <p>About two days later I couldn’t connect one evening. My first thought was that I’d messed up a setting somewhere. Then I opened Ping.pe and saw timeout after timeout across mainland China. That was when I started to suspect the IP had been blocked.</p>
               <p>I tried to "resurrect" the node through a Cloudflare tunnel (Argo Tunnel), but this approach caused
                 speeds to plummet catastrophically. Left with no other option, I ultimately paid the service provider
                 CAD 5 to get a brand new IP address.</p>
 
               <h3 id="post-mortem">Post-Mortem on Why the IP Was Blocked</h3>
-              <p>After paying this "tuition fee," I began a thorough post-mortem on the root causes of the IP ban.
-                Through research and deep reflection, I identified several fatal vulnerabilities from my initial setup:
-              </p>
+              <p>After paying the extra five dollars I went back over my settings. These are the things I was suspicious of at the time. I couldn’t tell which, if any, had actually caused the block.</p>
               <ul>
                 <li><strong>Obvious protocol signatures</strong>: During the early setup phase, I had kept legacy
                   protocols like Shadowsocks that are easily identified and precisely blocked by the GFW.</li>
@@ -150,25 +129,13 @@
                 <li><strong>Reduced attack surface</strong>: Completely took offline the Sub-Store and SubConverter
                   containers that posed exposure risks.</li>
               </ol>
-              <p>After this entire ordeal of troubleshooting and optimization, my node finally entered a truly stable
-                period. This experience not only gave me a high-speed private proxy but also provided me with profound,
-                hands-on knowledge of network security and protocol disguise.</p>
+              <p>It ran steadily after that. I’d spent all that time deciding whether 50 Canadian dollars a year was a good deal and ended up paying another five almost straight away.</p>
             </section>
 
             <section>
               <h2 id="dark-web">Building a Dark Web Site</h2>
-              <p>When I bring up the "dark web" with my classmates, they often look at me with astonishment. In most
-                people's preconceived notions, it's a lawless wasteland filled with pornography, violence, and illegal
-                transactions. But after my own in-depth research, I discovered that the dark web's technical
-                underpinnings are fascinating — it not only protects privacy, but actually hosts many perfectly
-                legitimate sites. For instance, the CIA, Facebook, and even major news organizations all have official
-                Tor hidden services.</p>
-              <p>I had actually planted the seed of building a dark web site in my mind long ago. My original intention
-                was very simple: <strong>purely for technical learning and "hardcore tinkering," with absolutely no
-                  involvement in any illegal activities</strong>. But I was held back by not having a suitable overseas
-                server (domestic machines in China can't directly connect to the Tor network due to the GFW), so the
-                plan was shelved indefinitely. Well, now that I'd just finished setting up this US VPS, I decided to go
-                ahead and get this dark web mini-site up and running.</p>
+              <p>I got quite a reaction when I mentioned the dark web to my classmates. I’d been curious about what was actually on it myself. One surprise was finding out that Facebook, the CIA and several news organizations all had sites there.</p>
+              <p>I’d wanted to try putting a page of my own there for a while but hadn’t had a suitable server. Now I had a VPS in the US and could finally get back to it.</p>
 
               <h3 id="onion-address">Generating a Custom .onion Domain</h3>
               <p>The first step in the setup process was obtaining a <code>.onion</code> domain.</p>
@@ -197,17 +164,14 @@
                   reverse proxy. When Nginx receives local requests forwarded by Tor, it can smoothly serve back the
                   static web page content I've written.</li>
               </ol>
-              <p>After everything was configured and services restarted, I typed that unique string of characters into
-                the Tor Browser. As the page loaded successfully, the entire workflow was confirmed working, and my
-                hidden corner on the Tor network — my "Forgotten Archive" — was officially built and successfully
-                brought online!</p>
+              <p>I restarted the services, typed the address into Tor Browser and there was my page. I called the site Forgotten Archive.</p>
             </section>
           </div>
         </div>
 
         <!-- 中文 -->
         <div class="lang-zh">
-          <h1 class="article-title">通过海外服务器搭建翻墙节点和暗网网站</h1>
+          <h1 class="article-title">租了台海外服务器之后，我折腾了些什么</h1>
           <p class="article-date">2026年4月25日</p>
           <div class="article-content">
             <h2>目录</h2>
@@ -231,16 +195,14 @@
               </ul>
             </nav>
 
-            <p>随着对网络底层逻辑与代理技术的了解不断加深，我开始对市面上传统的"机场"服务感到疲劳与不满。这些服务普遍存在严重的 IP 超售问题——多人共用同一 IP 不仅成倍增加了被 GFW
-              封锁的风险，一到晚高峰，拥堵的链路更是让连接速度大打折扣。加之 2026 年初国内对大量"机场"进行了严厉打击，许多技术博主开始提倡使用 VPS 自建节点。受此启发，我萌生了亲手搭建海外代理服务器的念头。</p>
+            <p>我最受不了的就是白天用得好好的，一到晚上网速就慢下来。买来的“机场”好多人共用一个 IP，碰上 IP 被封，大家一起用不了。2026 年初又有不少服务停了，我就想，要不自己租台服务器试试？</p>
 
             <section>
               <h2 id="setting-up-node-zh">开始搭建节点</h2>
 
               <h3 id="cmin2-route-zh">了解服务器网络线路</h3>
-              <p>在调研了各项 VPS 参数后，我将目光锁定在了"网络线路"的选择上。由于我使用的是中国移动宽带，为了更好的直连体验，我决定寻找提供 CMIN2 或三网优化线路的服务器。</p>
-              <p>当时心仪的促销机型大都已售罄，我只能耐心蹲守。直到 4 月 21 日，通过 Telegram 的频道推送，我看到 VMISS 的服务器终于补货了。虽然当时仅剩单网优化版本，但我感觉也没事,于是就入手了一台
-                1核 1G 的 CMIN2 线路服务器，年付 50 加元。</p>
+              <p>以前买服务器我先看几核、多少内存。这次我家里用的是移动宽带，挑来挑去，花时间最多的反倒是看线路。我当时主要在看 CMIN2 和三网优化的机器。</p>
+              <p>看中的几款促销机全卖完了。一直等到 4 月 21 日，Telegram 上终于弹出来一条 VMISS 补货的消息。点进去一看，只剩单网优化的了。我想反正家里用的就是移动，买了。1 核 1 GB，CMIN2，一年 50 加元。</p>
 
               <h3 id="initial-attempts-zh">初步尝试以及初步的用户管理</h3>
               <p>起初，为了快速验证构想，我在服务器上部署了 <code>fscarmen/sing-box</code> 脚本。这个工具对新手极度友好，不仅能迅速拉起节点，还默认开启了 BBR
@@ -251,14 +213,14 @@
                 <li>在服务器端设定脚本，每天定时自动更换节点的 UUID。</li>
                 <li>这样一来，一旦我在 Sub-Store 中切断了某位朋友的订阅权限，他的客户端就无法获取当日最新的 UUID。只要两端的 UUID 匹配失败，连接自然会被阻断。</li>
               </ol>
-              <p>随后，我对服务器的链路进行了详尽测试。结果证明，在移动宽带下确实走的是 CMIN2 线路，延迟极佳，带宽也完全足以流畅播放 YouTube 8K 视频。</p>
+              <p>在家里测了一下，确实走的是 CMIN2。延迟挺低，拿 YouTube 的 8K 视频试了试，也能流畅播放。</p>
               <img data-src="../../assets/images/VPN_Darkweb/file-20260425104337466.png" alt="线路测试结果"
                 style="width: 100%; max-width: 1000px; margin: 1.5rem auto; display: block;" loading="lazy" />
               <img data-src="../../assets/images/VPN_Darkweb/file-20260425104337488.png" alt="速度测试结果"
                 style="width: 100%; max-width: 1000px; margin: 1.5rem auto; display: block;" loading="lazy" />
 
               <h3 id="s-ui-panel-zh">迁移至 s-ui 面板</h3>
-              <p>不过，随着探索的深入，我发现了一个更为优雅的终极解决方案：<code>alireza0/s-ui</code> 面板。</p>
+              <p>等我把上面这一套折腾完，才发现有个现成的面板叫 <code>alireza0/s-ui</code>。</p>
               <p>它同样基于性能强悍的 sing-box 内核，但提供了一个极其直观的 Web UI 界面。它不仅能实时监控服务器的资源开销，还内置了一套完善的多用户管理机制。现在，我可以为每位朋友创建独立的账户，分配专属的
                 UUID，并精确限制流量上限与到期时间。在后台，他们的在线状态和流量消耗一目了然。若需收回权限，只需在面板中一键删除对应用户，该 UUID
                 的连接便会立即失效。这不仅大幅降低了我的维护成本，也让节点的管理变得更加专业、高效。</p>
@@ -266,12 +228,11 @@
                 style="width: 100%; max-width: 1000px; margin: 1.5rem auto; display: block;" loading="lazy" />
 
               <h3 id="ip-blocked-zh">IP 被墙与更换IP</h3>
-              <p>然而，好景不长。在稳定运行了大约两天后的一个夜晚，我突然发现节点无法连接了。我的第一反应是服务器配置出了差错，直到我通过 Ping.pe 测试，看着屏幕上中国大陆的一大片Timeout——我的 IP
-                在中国大陆全网阻断，这才猛然意识到：<strong>IP 被封了</strong>。</p>
+              <p>才用了两天左右，有天晚上突然就连不上了。我第一反应是自己又把什么地方配错了。后来打开 Ping.pe，国内那一片全是 Timeout，我才开始怀疑是 IP 被封了。</p>
               <p>我曾尝试通过 Cloudflare 隧道（Argo Tunnel）来"复活"节点，但这种方式会导致速度出现断崖式下跌。无奈之下，我最终向服务商支付了 5 加元，更换了一个全新的 IP 地址。</p>
 
               <h3 id="post-mortem-zh">IP 被封原因复盘</h3>
-              <p>交了"学费"后，我开始复盘 IP 被封的根本原因。经过查阅资料与深入思考，我揪出了初次搭建时的几个致命隐患：</p>
+              <p>这 5 加元交完，我回头把之前的配置看了一遍。下面是我当时觉得可能有问题的地方。具体是哪一条导致的，我也没法确定。</p>
               <ul>
                 <li><strong>协议特征明显</strong>：搭建初期，我保留了类似 Shadowsocks 这种容易被 GFW 识别并精准阻断的传统协议。</li>
                 <li><strong>端口配置不当</strong>：我使用的 VLESS+Reality 协议没有绑定 443 端口，导致流量未能完美伪装成正常的 HTTPS 流量，最终露出破绽。</li>
@@ -285,16 +246,13 @@
                 <li><strong>面板加密</strong>：通过 Cloudflare 将 s-ui 面板绑定了专属域名，强制全站开启 HTTPS 加密传输。</li>
                 <li><strong>缩减攻击面</strong>：彻底下线了存在暴露风险的 Sub-Store 和 SubConverter 容器。</li>
               </ol>
-              <p>经过这一系列的折腾与优化，我的节点终于迎来了真正的稳定期。这次经历不仅让我收获了一个高速的私人代理，更让我对网络安全与协议伪装有了深刻的实战认知。</p>
+              <p>后来用着倒是一直挺稳定。原来买服务器的时候光顾着算一年 50 加元划不划算，没想到第二天就又多花了 5 加元。</p>
             </section>
 
             <section>
               <h2 id="dark-web-zh">搭建暗网</h2>
-              <p>
-                当我和同学们聊起"暗网"时，他们往往会投来惊愕的目光。在大多数人的固有认知里，那里就是一个充斥着色情、暴力与非法交易的法外之地。但经过我的一番深入研究，我发现暗网的技术底层大有乾坤，不仅保护隐私，上面其实也运行着许多完全正规的站点——比如
-                CIA、Facebook 甚至诸大新闻机构，都拥有官方的 Tor 隐藏服务。</p>
-              <p>我其实很早就在心里埋下了搭建一个暗网网站的种子，初衷非常简单：<strong>纯粹为了技术学习和"硬核整活"，绝不涉及任何违规行为</strong>。但苦于手头一直没有合适的海外服务器（国内的机器由于
-                GFW 的原因根本无法直连 Tor 网络），这个计划一直被搁置。这不，趁着刚折腾好这台美国 VPS，我决定顺手把这个暗网小站给跑起来。</p>
+              <p>我跟同学提起“暗网”的时候，他们的反应都很大。其实我自己刚开始也挺好奇，上面到底有些什么？查了一下才知道，连 Facebook、CIA 和一些新闻机构都有自己的站点。</p>
+              <p>我很早就想把自己写的网页也放上去试试，一直没合适的海外服务器。现在手上刚好多了一台美国的 VPS，之前搁置的这个小项目也可以接着做了。</p>
 
               <h3 id="onion-address-zh">生成专属 .onion 域名</h3>
               <p>搭建过程的第一步，是获取一个 <code>.onion</code> 域名。</p>
@@ -314,8 +272,7 @@
                 <li><strong>配置 Web 服务</strong>：最后，调整 Nginx 的配置作为反向代理。当 Nginx 监听到 Tor 转发过来的本地请求时，就能顺利地将我写好的静态网页内容响应回去。
                 </li>
               </ol>
-              <p>一切配置妥当并重启服务后，我在 Tor 浏览器中输入了那串专属的代码。随着页面成功加载，全套流程宣告跑通，我在 Tor 网络上的隐秘角落——我的"Forgotten
-                Archive"——就这样正式搭建完毕并成功上线了！</p>
+              <p>重启完服务，我在 Tor 浏览器里敲进那个地址，自己的网页终于出来了。我给这个小站起了个名字，叫 Forgotten Archive。</p>
             </section>
           </div>
         </div>

@@ -5,7 +5,7 @@
   <meta http-equiv="onion-location" content="http://junxibao7eqtslsmrjdwz7kxjym5a66omxd43tew6vy3fcp34wzeueyd.onion/index.html" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>From Zero to App Store: My First Swift App Made with AI</title>
+  <title>How I ended up making a calendar for my mom</title>
   <script src="../../assets/js/theme.js"></script>
   <script src="../../assets/js/lang.js"></script>
   <link rel="stylesheet" href="../../assets/css/geek-theme.css" />
@@ -31,53 +31,33 @@
 
         <!-- English -->
         <div class="lang-en">
-          <h1 class="article-title">From Zero to App Store: My First Swift App Made with AI</h1>
+          <h1 class="article-title">How I ended up making a calendar for my mom</h1>
           <p class="article-date">Aug 27 2025</p>
           <div class="article-content">
-            <p>For someone who had never touched Apple's Swift development before, I was amazed to find that—with the
-              help of AI—I could actually build a complete app. Here's my story.
-
-              One evening, while walking with my mom, we talked about how many Chinese apps are overloaded with ads. She
-              casually complained that the calendar app she was using was full of them. I was surprised—why not just use
-              Apple's built-in Calendar? She explained that it didn't have the features she needed, like public holidays
-              and the traditional Chinese almanac. At that moment, a lightbulb went off: I already had a developer
-              account, so why not just build one myself?
-
-              So I opened up AI and asked: "Can you write me a Swift calendar app with a beautiful UI that supports dark
-              mode?" Almost instantly, AI generated the code. When I ran it, the interface looked great. Next, I needed
-              to display holidays. Since I had no budget, AI suggested using the free holiday API provided by
-              timor.tech. It not only integrated the API but also added local caching so the app would still work
-              offline.
-
-              I then asked for a "year view" with color-coded holidays, and AI delivered. For the almanac feature, AI
-              generated a JSON dataset and wrote an algorithm to process it. I noticed the results didn't always match
-              other calendar apps. AI explained that different "calculation standards" exist and even added a toggle so
-              users could switch between them.
-
-              Once that was done, I asked it to adapt the app for visionOS and macOS—AI handled that smoothly too. Since
-              all of the code was generated in one go, what I had was just a single, very long file without any modular
-              structure. When I first submitted it to the App Store, Apple rejected it under Guideline 4.2:
-              Design—Minimum Functionality. I went back, asked AI to add push notifications and a welcome screen, and on
-              the next submission, it finally passed review.</p>
+            <p>I was out for a walk with my mom one evening and we got talking about all the ads in apps these days. She said she even had to sit through ads to check her calendar. I was confused. Didn’t her iPhone already come with a calendar? Why download another one?</p>
+            <p>She wanted to check public holidays, see which weekends were workdays and occasionally look something up in the Chinese almanac. She couldn’t find what she needed in Apple’s calendar. I already had a developer account, so why not make her one?</p>
+            <p>One small problem. I’d never written any Swift.</p>
+            <p>I asked AI to make me a nice-looking calendar in Swift with dark mode. It came back with some code almost immediately. I ran it and, to my surprise, it actually looked pretty good.</p>
+            <p>I didn’t have a budget for holiday data. AI found a free API at timor.tech and added a local cache so I could check dates offline. Then I asked for a year view with the holidays marked in different colors.</p>
+            <p>The almanac confused me. AI generated some JSON and wrote the calculations. I picked the same day in another calendar and got different results. When I asked why, it said there were different ways of doing the calculations. It even gave me a switch to pick one.</p>
+            <p>I had it add support for visionOS and macOS too. By then I had a calendar that ran on several platforms. I opened the project and found the entire thing in one very long file.</p>
+            <p>Apple rejected the first submission under guideline 4.2 for having too little functionality. I went back to AI for push notifications and a welcome screen, submitted it again and got in.</p>
           </div>
         </div>
 
         <!-- 中文 -->
         <div class="lang-zh">
-          <h1 class="article-title">从零到App Store：我用AI开发的第一款Swift应用</h1>
+          <h1 class="article-title">陪妈妈散了个步，回来做了个日历</h1>
           <p class="article-date">2025年8月27日</p>
           <div class="article-content">
-            <p>作为一个从未接触过Apple Swift开发的人，我惊讶地发现——借助AI的帮助——我竟然能构建出一个完整的应用。这是我的故事。
-
-              一天晚上，我和妈妈散步时聊到国内很多应用广告泛滥。她随口抱怨说自己用的日历应用满是广告。我很惊讶——为什么不用苹果自带的日历呢？她解释说自带的日历没有她需要的功能，比如法定节假日和传统黄历。那一刻，我灵光一闪：我已经有开发者账号了，为什么不自己做一个呢？
-
-              于是我打开AI问道："你能帮我写一个界面漂亮、支持深色模式的Swift日历应用吗？"几乎瞬间，AI就生成了代码。运行后，界面效果很好。接下来，我需要显示节假日。由于没有预算，AI建议使用 timor.tech
-              提供的免费节假日API。它不仅集成了API，还添加了本地缓存，使应用在离线时也能正常工作。
-
-              然后我要求做一个带有颜色标记节假日的"年视图"，AI完成了。对于黄历功能，AI生成了一个JSON数据集并编写了处理算法。我注意到结果并不总是与其他日历应用一致。AI解释说存在不同的"计算标准"，甚至还添加了一个切换开关让用户自行选择。
-
-              完成这些后，我让它为visionOS和macOS做适配——AI也顺利搞定了。由于所有代码都是一次性生成的，我拿到的只是一个非常长的单文件，没有任何模块化结构。当我首次提交到App
-              Store时，Apple以准则4.2：设计——最低功能要求为由拒绝了。我回去让AI添加了推送通知和欢迎界面，再次提交后终于通过了审核。</p>
+            <p>有天晚上和我妈出去散步，聊着聊着就聊到了现在的 App 怎么这么多广告。我妈说她连看个日历都要看广告。我就很奇怪，苹果自己不就有日历吗？干嘛还要下一个？</p>
+            <p>她说她要看哪天放假、哪天调休，有时候还想翻翻黄历。这些她在自带的日历上都找不到。我一想，反正我开发者账号都有了，要不我自己做一个？</p>
+            <p>有一个小问题，我之前压根没写过 Swift。</p>
+            <p>于是我就去问 AI，能不能帮我用 Swift 写个日历，界面好看一点，顺便适配一下深色模式。它很快就写好了。我跑了一下，居然真的挺好看。</p>
+            <p>接下来是放假的问题。因为我没打算在这上面花钱，AI 给我找了 timor.tech 的免费节假日 API，还顺手做了本地缓存，没网也能看。我又让它加了一个年视图，把放假的日子用不同的颜色标出来。</p>
+            <p>最让我搞不懂的是黄历。AI 给我生成了一份 JSON，又写了算法。我拿别的日历一对，怎么同一天算出来的东西还不一样？它跟我说是计算标准不同，最后甚至给我加了个开关，让我自己选用哪一种。</p>
+            <p>后来我又让它适配了 visionOS 和 macOS。到这里为止我已经有了一个能在好几个平台上跑的日历，打开工程一看，所有代码居然全挤在一个文件里。</p>
+            <p>第一次交上去，苹果按 4.2 把我拒了，嫌功能太少。于是我又回去找 AI，加了推送通知和欢迎页，再交了一次。这次过了。</p>
           </div>
         </div>
 

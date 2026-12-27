@@ -3,7 +3,6 @@
 document.addEventListener('DOMContentLoaded', function () {
   initBackToTop();
   initUptimeCounter();
-  initMidResSwap();
 });
 
 function initBackToTop() {
@@ -36,28 +35,4 @@ function initUptimeCounter() {
   }
   tick();
   setInterval(tick, 1000);
-}
-
-function initMidResSwap() {
-  function loadPhoto(img) {
-    const u = img.dataset.tl;
-    var big = new Image();
-    big.decoding = 'async';
-    big.src = u.replace('assets/images/', 'assets/images/.mid/');
-    (big.decode ? big.decode() : Promise.resolve())
-      .then(function () { img.src = big.src; })
-      .catch(function () { img.src = u; });
-  }
-  const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      observer.unobserve(entry.target);
-      loadPhoto(entry.target);
-    }
-  }, { rootMargin: '120px 320px' });
-  document.querySelectorAll('img[data-tl]').forEach(img => {
-    img.src = img.dataset.tl.replace('assets/images/', 'assets/images/.lowres/');
-    if (observer) observer.observe(img);
-    else loadPhoto(img);
-  });
 }

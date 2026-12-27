@@ -30,21 +30,6 @@ body {
   border-inline: 1px solid #203c5721;
   box-shadow: 1px 0 #fff5;
 }
-.cover-paper::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 78px;
-  height: 78px;
-  background: linear-gradient(135deg, transparent 48%, #24303c44 50%, var(--bg-tertiary) 51%, var(--bg-primary) 68%, var(--bg-tertiary) 70%);
-  border-top-left-radius: 8px;
-  filter: drop-shadow(-3px -3px 4px #1a334944);
-  transform-origin: bottom right;
-  transform: scale(.64);
-  transition: transform .36s var(--ease-paper);
-}
-body:has(.journal-entry:is(:hover, :focus-visible)) .cover-paper::after { transform: scale(1); }
 [data-theme="dark"] .watercolor-hero-bg {
   filter: brightness(.38) saturate(.7);
   opacity: .72;
@@ -179,7 +164,6 @@ body:has(.journal-entry:is(:hover, :focus-visible)) .cover-paper::after { transf
 }
 @media (max-width: 590px) {
   .cover-paper::before { left: 5px; width: 2px; }
-  .cover-paper::after { width: 54px; height: 54px; }
   .watercolor-hero-bg img { object-position: 84% 64%; }
   .postcard-header { gap: 4px; padding-inline: 22px 16px; }
   .signature { font-size: 1.5rem; }

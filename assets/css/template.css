@@ -181,6 +181,12 @@ p.article-date::before {
 
 .article-content code { padding: .08em .3em; }
 .article-content pre {
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+  overflow-wrap: normal;
+  word-break: normal;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   padding: 1rem;
   line-height: 1.65;
   overflow-x: auto;
@@ -300,6 +306,24 @@ pre.line-numbers { padding-left: 3.7em; }
 }
 
 @media (max-width: 640px) {
+  .article-content pre {
+    font-size: .8125rem;
+    line-height: 1.55;
+    padding: .8rem;
+    border-radius: 6px;
+  }
+  .article-content pre.line-numbers { padding-left: 3.1em; }
+  .line-numbers-rows { left: -3.1em; width: 2.55em; padding-right: .45em; }
+  .article-content :not(pre) > code { font-size: .875em; overflow-wrap: anywhere; }
+  .article-content blockquote { padding: .75rem .9rem; }
+  .article-content :is(ul, ol) { padding-left: 1.25rem; }
+  .article-content table { display: block; overflow-x: auto; max-width: 100%; }
+  .article-content :is(th, td) { min-width: 5em; }
+  .article-content .image-gallery { flex-wrap: wrap; gap: .75rem; }
+  .article-content .image-gallery img { max-width: 100% !important; margin-block: .35rem; }
+  .article-content .article-date { white-space: normal; }
+  .reading-toolbar .back-button { font-size: .875rem; white-space: nowrap; }
+  .floating-toc-content { width: min(300px, 100vw - 32px); overscroll-behavior: contain; }
   .folio { display: none; }
   .article-turns { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .article-turns a[rel="next"] { grid-column: 1; }
@@ -312,6 +336,15 @@ pre.line-numbers { padding-left: 3.7em; }
   .article-content h2 { font-size: 1.45rem; }
   p.article-date { margin-bottom: 1.75rem; }
   .floating-toc-wrapper { top: 12px; right: 16px; }
+}
+
+@media (max-width: 375px) {
+  .article-content pre { font-size: .75rem; }
+  .article-wrapper { width: calc(100% - 16px); }
+  .article-card { padding: 1.5rem .85rem; }
+  .article-title { font-size: 1.6rem; }
+  .reading-toolbar { padding-inline: .625rem; }
+  .reading-toolbar .back-button { gap: .3rem; }
 }
 
 @media print {

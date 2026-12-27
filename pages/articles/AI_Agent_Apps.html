@@ -5,7 +5,7 @@
   <meta http-equiv="onion-location" content="http://junxibao7eqtslsmrjdwz7kxjym5a66omxd43tew6vy3fcp34wzeueyd.onion/index.html" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Building Two Apps with AI: Easy Agent & WeChatAutoReply</title>
+  <title>Two little Mac apps I made for myself</title>
   <script src="../../assets/js/theme.js"></script>
   <script src="../../assets/js/lang.js"></script>
   <link rel="stylesheet" href="../../assets/css/geek-theme.css" />
@@ -31,7 +31,7 @@
 
         <!-- English -->
         <div class="lang-en">
-          <h1 class="article-title">Building Two Apps with AI: Easy Agent & WeChatAutoReply</h1>
+          <h1 class="article-title">Two little Mac apps I made for myself</h1>
           <p class="article-date">Aug 04 2026</p>
           <div class="article-content">
             <h2>Table of Contents</h2>
@@ -41,31 +41,32 @@
                 <li><a href="#wechatautoreply">WeChatAutoReply</a></li>
               </ul>
             </nav>
-            <p>AI Agents have been incredibly popular lately, with tools like OpenClaw and Hermes leading the charge. Having used these tools heavily for a while, I can genuinely say they are fantastic. They can directly control my computer to automate tedious tasks, such as organizing research materials and batch-processing files. However, as my reliance on AI Agents grew, I began to notice a few pain points and sparked some new ideas. So, I decided to build two apps myself through AI-assisted programming.</p>
+            <p>Lately I’ve been using OpenClaw and Hermes quite a bit to sort through my files. I could hand over a whole batch at once, yet I was still switching windows all the time. So I had AI help me write two little Mac apps.</p>
 
             <h2 id="easy-agent">Easy Agent</h2>
-            <p>On macOS, official AI apps like ChatGPT can be summoned globally using a simple keyboard shortcut (like <code>Option + Space</code>). It's incredibly convenient. But for powerful open-source agents like OpenClaw or Hermes Agent, you're usually restricted to running them in the terminal or a standalone desktop window, which feels a bit disjointed.</p>
+            <p>My favorite thing about the ChatGPT app on my Mac might be <code>Option + Space</code>. Whatever I’m doing, the little input box pops up. With OpenClaw or Hermes I kept having to find the terminal or app window I’d left open. I wanted the same shortcut for those too.</p>
 
-            <p>This gave me an idea: I wanted to build a lightweight application that could connect to various AI Agents and be triggered via a global shortcut, just like ChatGPT. Initially, I assumed there wasn't a universal protocol to achieve this, so I put the idea on hold. Later, while exploring Obsidian, I stumbled upon a plugin called Agent Client, which connects to agents using something called the ACP protocol! This protocol uses JSON to communicate between the frontend client and the agent backend. The user simply needs to input the agent's local address.</p>
+            <p>I didn’t want to write a different client for every agent. I couldn’t find a common way to talk to them, so I put the idea aside.</p>
+            <p>Then I came across an Obsidian plugin called Agent Client. How was it talking to all these agents? I had a look and found ACP, a protocol that lets the client and the agent exchange JSON. Someone had already built the very thing I’d assumed didn’t exist.</p>
 
-            <p>With this discovery, and with the help of AI, the development process went surprisingly smooth.</p>
+            <p>The rest went pretty quickly. AI helped me put together the window, I pointed it at my local agent, and I finally had my shortcut.</p>
             <p><strong>Project repository:</strong> <a href="https://github.com/JunxiBao/EasyAgent" target="_blank">https://github.com/JunxiBao/EasyAgent</a></p>
 
             <h2 id="wechatautoreply">WechatAutoReply</h2>
-            <p>The motivation behind this software was the current landscape of "AI WeChat auto-reply" solutions. Most methods available on the market either easily lead to account bans, or rely on AI vision to read the screen and simulate clicks. The latter approach is not only slow and high-latency, but the API cost for constant image recognition is also absurdly high. I wanted to find a more efficient and safer local solution.</p>
+            <p>I also looked into automatic replies on WeChat. Some of the tools I found risked getting my account banned. Others took a screenshot, sent it to a model and simulated clicks. It seemed silly to wait and pay for image recognition every time I got a few lines of text.</p>
 
-            <p>Then I had a lightbulb moment: Apple devices have the "VoiceOver" accessibility feature that reads screen content out loud. This means the system layer must be able to read WeChat text messages directly! If so, could I write a software to read these messages natively, evaluate them, and let AI reply?</p>
+            <p>Then I thought of VoiceOver. If my Mac could read a WeChat message out loud, surely it already had the few lines of text I was after?</p>
 
-            <p>Guided by AI, I learned about macOS's native Accessibility API (Accessibility Tree). It can parse every UI element on the screen, including WeChat's text bubbles. The logic instantly clicked: I could have the software read all current messages in the chat window upon startup, and then continuously monitor for changes. Any newly appended text would be identified as a new message from the other person. The AI could then formulate an intelligent reply based on this captured context.</p>
+            <p>I asked AI about it and learned about the macOS Accessibility API. I could read the text in the WeChat window. My app keeps a copy of the conversation, compares it with what’s on screen when the text changes and passes the new message along with the earlier context to the model.</p>
 
-            <p>After searching the internet extensively, apart from an unrelated MCP, I couldn't find any ready-to-use, out-of-the-box solutions. So, once again with the help of AI, I built one myself from scratch. It works remarkably well!</p>
+            <p>I’d hoped to download something ready-made. The closest I found was an MCP project, so I ended up writing this one with AI too. It’s worked pretty well for me so far.</p>
             <p><strong>Project repository:</strong> <a href="https://github.com/JunxiBao/WeChatAutoReply" target="_blank">https://github.com/JunxiBao/WeChatAutoReply</a></p>
           </div>
         </div>
 
         <!-- 中文 -->
         <div class="lang-zh">
-          <h1 class="article-title">通过 AI 编程开发的两款实用 APP：Easy Agent 与 WeChatAutoReply</h1>
+          <h1 class="article-title">最近给自己写了两个小工具，Easy Agent 和 WeChatAutoReply</h1>
           <p class="article-date">2026年8月4日</p>
           <div class="article-content">
             <h2>目录</h2>
@@ -75,24 +76,25 @@
                 <li><a href="#wechatautoreply-zh">WeChatAutoReply</a></li>
               </ul>
             </nav>
-            <p>最近 AI Agent 真的非常火爆，比如 OpenClaw、Hermes 等等。我自己也深度使用了这些工具很长一段时间，感觉确实非常顺手。它们可以直接操纵我的电脑来完成不少繁琐的任务，比如整理资料、批量处理文件等。但随着我对 AI Agent 的依赖和使用量不断加大，我渐渐开始察觉到一些痛点，同时也产生了一些新的想法。于是，我决定借助 AI 编程，自己动手做两款 APP。</p>
+            <p>最近我经常让 OpenClaw 和 Hermes 帮我整理资料，有时候一堆文件丢给它们就好了。用久了我发现，明明有些事 AI 都能帮我做了，我自己倒是还要来回切好几个窗口。于是我又让 AI 帮我写了两个小工具。</p>
 
             <h2 id="easy-agent-zh">Easy Agent</h2>
-            <p>在 Mac 上，像 ChatGPT 这类官方 AI 客户端都可以直接通过快捷键（比如 <code>Option + 空格</code>）在任何地方全局唤起，这真的极其方便。但是对于 OpenClaw、Hermes Agent 这些强大的开源智能体软件，目前往往只能在终端或者独立的桌面端窗口使用，这就显得有些割裂和不便了。</p>
+            <p>我很喜欢 Mac 上 ChatGPT 的一个功能。不管正在干什么，按一下 <code>Option + 空格</code>，输入框就出来了。换成 OpenClaw 或者 Hermes，我还得去找刚才开着的终端或者客户端。能不能也给它们弄个快捷键呢？</p>
 
-            <p>于是我萌生了一个想法：我想自己做一个轻量级软件，可以像 ChatGPT 一样通过全局快捷键唤起，并且能够自由接入各个 AI Agent。起初，我以为目前可能还没有一种通用的协议能做到这点，所以一度搁置了开发计划。但后来，我在 Obsidian 里偶然发现了一个叫 Agent Client 的插件，它竟然是通过一个叫 ACP 的协议来接入 Agent 的！这个协议通过 JSON 格式让前端软件和 Agent 后端进行联络，用户只需要输入 Agent 运行的本地地址就可以了。</p>
+            <p>要是每接一个 Agent 就得重新写一遍，那还是算了。因为没找到通用的接法，这事就被我搁置了。</p>
+            <p>后来有一天我在 Obsidian 里看到了一个叫 Agent Client 的插件。它怎么什么都能接？我去看了一下，原来有个协议就叫 ACP，客户端和 Agent 之间用 JSON 传消息。我一直以为没有的东西，人家早就做好了。</p>
 
-            <p>有了这个发现，在 AI 的帮助下我的开发过程异常顺利。</p>
+            <p>剩下的就顺利多了。我让 AI 帮我把小窗口写好，填上本地 Agent 的运行地址，终于可以按快捷键把它叫出来了。</p>
             <p><strong>项目开源地址：</strong> <a href="https://github.com/JunxiBao/EasyAgent" target="_blank">https://github.com/JunxiBao/EasyAgent</a></p>
 
             <h2 id="wechatautoreply-zh">WechatAutoReply</h2>
-            <p>做这款软件的起因是，现在市面上大多数“AI 自动回复微信”的方案要么非常容易导致封号，要么是通过 AI 视觉识别屏幕图像再进行模拟点击操作。后者不仅速度慢、延迟高，而且每次识别图片的 API 成本也相当昂贵。我想找一个更高效、更安全的本地解决方案。</p>
+            <p>至于微信，我在网上找了一圈，有的自动回复方案容易封号，还有的得先截个图，发给 AI 看完再模拟点击。就为了读几行微信消息，每次都得等它看完一张图，还得付识图的钱，我觉得实在有点亏。</p>
 
-            <p>我突然灵机一动：苹果设备自带的“旁白（VoiceOver）”辅助功能可以朗读屏幕上的内容，那系统底层肯定是可以直接读取到微信文本消息的！既然如此，能不能让我的软件也从底层读取这些消息，然后判断并调用 AI 进行回复呢？</p>
+            <p>后来我想到了苹果的旁白。它都能把屏幕上的字念出来了，那它读到微信消息的时候，拿到的难道不就是我想要的那几行字吗？</p>
 
-            <p>在 AI 的查阅和指导下，我了解到了 macOS 原生的“无障碍树（Accessibility API）”功能。它可以解析屏幕上的每一个 UI 元素，当然也包括微信的文字消息。思路瞬间打开：我可以让软件在启动时先读取当前聊天窗口里的所有消息，然后实时监控，只要前后对比多出了新的文本，那就是对方发送的新消息。随后，AI 就可以基于这些捕获到的上下文进行智能回复。</p>
+            <p>问了一下 AI，才知道 macOS 有个 Accessibility API。通过它能读到微信聊天窗口里显示的文字。我写的程序先记下当前的聊天内容，窗口里的文字有变化时再比较一下，把新消息和前面的聊天记录一起交给 AI。</p>
 
-            <p>在网上找了一大圈之后，除了找到一个相关的 MCP 之外，我并没有发现什么好用的、开箱即用的成熟解决方案。于是，我又在 AI 的帮助下自己手搓了一个，目前实测效果相当不错！</p>
+            <p>我本来想找个现成的，最后只找到一个相关的 MCP。结果第二个软件也是我和 AI 自己写的。目前我自己用下来还挺顺手。</p>
             <p><strong>项目开源地址：</strong> <a href="https://github.com/JunxiBao/WeChatAutoReply" target="_blank">https://github.com/JunxiBao/WeChatAutoReply</a></p>
           </div>
         </div>

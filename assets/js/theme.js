@@ -13,77 +13,6 @@ themePreference.addEventListener('change', () => {
   if (!selectedTheme) applyTheme();
 });
 
-// Register in the head, before the browser prepares the first frame of a navigation.
-(() => {
-  const root = document.documentElement;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const local = location.protocol === 'file:';
-  const sections = ['index.html', 'home.html', 'passage.html', 'apps.html'];
-
-  function section(path) {
-    if (path.includes('/pages/album/')) return 5;
-    if (path.includes('/pages/articles/')) return 4;
-    return Math.max(0, sections.indexOf(path.split('/').pop()));
-  }
-
-  function direction() {
-    const activation = window.navigation?.activation;
-    if (activation?.navigationType === 'traverse' && activation.from && activation.entry) {
-      return activation.from.index > activation.entry.index ? 'back' : 'forward';
-    }
-    if (local && new URLSearchParams(location.search).get('turn') === 'back') return 'back';
-    const from = activation?.from?.url || document.referrer;
-    const previous = from ? new URL(from).pathname : '';
-    const next = document.querySelector('.article-turns [rel="next"]');
-    if (previous === next?.pathname) return 'back';
-    return section(previous) > section(location.pathname) ? 'back' : 'forward';
-  }
-
-  // file: navigation often strips the referrer. Keep this hint off public URLs.
-  if (local) document.addEventListener('click', event => {
-    const link = event.target.closest?.('a[href]');
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
-        event.shiftKey || event.altKey || !link || link.target || link.hasAttribute('download')) return;
-    const url = new URL(link.href);
-    if (url.protocol !== 'file:' || url.pathname === location.pathname ||
-        !url.pathname.endsWith('.html')) return;
-    if (link.matches('[rel="prev"], .back-button, .album-return') ||
-        section(url.pathname) < section(location.pathname)) {
-      url.searchParams.set('turn', 'back');
-      link.href = url;
-    }
-  });
-
-  function clearTurn() {
-    delete root.dataset.turn;
-    delete root.dataset.arrival;
-  }
-  window.addEventListener('pagehide', clearTurn);
-  window.addEventListener('pagereveal', event => {
-    const transition = event.viewTransition;
-    if (!transition) return;
-    clearTurn();
-    if (reduced.matches) {
-      transition.skipTransition();
-      return;
-    }
-    root.dataset.turn = direction();
-    transition.finished.then(clearTurn, clearTurn);
-  });
-
-  // When snapshots aren't available, bend the incoming document only.
-  if (local || !('onpagereveal' in window) || !('CSSViewTransitionRule' in window)) {
-    document.addEventListener('DOMContentLoaded', () => {
-      const nav = performance.getEntriesByType?.('navigation')[0];
-      if (root.dataset.turn || reduced.matches || nav?.type === 'reload' || location.hash) return;
-      const back = direction() === 'back';
-      if (!back && !document.referrer && section(location.pathname) === 0) return;
-      root.dataset.arrival = back ? 'back' : 'forward';
-      setTimeout(() => delete root.dataset.arrival, 390);
-    }, { once: true });
-  }
-})();
-
 function _themeUpdateURL(theme) {
   if (location.protocol === 'file:') return;
   try {
@@ -356,13 +285,8 @@ window.ThemeManager = {
   }
 
   function startLoadingAfterLang() {
-    // Keep image decoding out of the first rendered frame and any active page turn.
-    requestAnimationFrame(function () {
-      const state = document.documentElement.dataset;
-      if (state.turn || state.arrival) setTimeout(startIntersectionLoading, state.turn ? 450 : 370);
-      else if (window.requestIdleCallback) requestIdleCallback(startIntersectionLoading, { timeout: 150 });
-      else setTimeout(startIntersectionLoading, 0);
-    });
+    if (window.requestIdleCallback) requestIdleCallback(startIntersectionLoading, { timeout: 150 });
+    else setTimeout(startIntersectionLoading, 0);
   }
 
   // ─── Bootstrap ──────────────────────────────────────────────────────────────

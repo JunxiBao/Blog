@@ -5,7 +5,7 @@
   <meta http-equiv="onion-location" content="http://junxibao7eqtslsmrjdwz7kxjym5a66omxd43tew6vy3fcp34wzeueyd.onion/index.html" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The process of me making an app</title>
+  <title>Making Purpura Elf, part 1. A summer project</title>
   <script src="../../assets/js/theme.js"></script>
   <script src="../../assets/js/lang.js"></script>
   <link rel="stylesheet" href="../../assets/css/geek-theme.css" />
@@ -31,7 +31,7 @@
 
         <!-- English -->
         <div class="lang-en">
-          <h1 class="article-title">The process of me making an app</h1>
+          <h1 class="article-title">Making Purpura Elf, part 1. A summer project</h1>
           <p class="article-date">Aug 1 2025</p>
           <div class="article-content">
             <h2>Category</h2>
@@ -51,7 +51,7 @@
                 </li>
                 <li><a href="#http2https">Switching from http to https</a></li>
                 <li>
-                  <a href="#biggest-difficulty">The biggest difficulty so far</a>
+                  <a href="#biggest-difficulty">All I wanted was a greeting</a>
                 </li>
                 <li>
                   <a href="#AI API request">Integrating DeepSeek: Building an AI Assistant</a>
@@ -75,69 +75,31 @@
             <!-- Main Article Content -->
             <section>
               <h2 id="welcome">Welcome Back!</h2>
-              <p>
-                Hello everyone, long time no see! It's finally summer vacation,
-                and I have two major goals during this break.
-              </p>
-              <p>
-                The first is to achieve a great score on the TOEFL exam — a real
-                challenge for me. The second is to kick off a project that I'll
-                be working on in the next semester.
-              </p>
+              <p>It’s been a while since I wrote anything here. Summer break is finally here and I have two things I want to get done.</p>
+              <p>One is to get a decent TOEFL score. That’s going to be the hard one for me. The other is to get a head start on a project for next semester.</p>
             </section>
 
             <section>
               <h2 id="project">About My Project</h2>
-              <p>
-                In this post, I'd like to share something about my project and
-                what I've accomplished so far.
-              </p>
-              <p>
-                My project is to develop an app designed to help people with
-                anaphylactoid purpura track their diet, symptoms, and share
-                personal experiences or medical knowledge about the condition.
-                Beyond simple logging, the app uses AI to provide intelligent
-                suggestions and analyses based on user-submitted data.
-              </p>
-              <p>
-                I'm working on this project with one of my classmates, who also
-                suffers from purpura. She hopes this app can be a meaningful
-                tool for others facing the same condition.
-              </p>
+              <p>I’ll leave TOEFL for another day. Here’s how the project is going.</p>
+              <p>I’m making an app where people with allergic purpura can keep track of what they eat and how they feel, and share their experiences and information about the condition. Once they’ve made a few entries, they can also ask AI to look through the records.</p>
+              <p>The classmate I’m working with has purpura herself. She’s wanted to make something that other people with the same condition could use.</p>
             </section>
 
             <section>
               <h2 id="public-testing">Public Testing & Source Code</h2>
-              <p>
-                I'm excited to announce that the app is now available for public
-                testing on Apple's TestFlight. You can try it out using the
-                following link:
-              </p>
+              <p>By the time I got around to writing this, we already had a build on TestFlight. Here’s the link.</p>
               <p>
                 <a href="https://testflight.apple.com/join/dZQy4fKN"
                   target="_blank">https://testflight.apple.com/join/dZQy4fKN</a>
               </p>
-              <p>
-                If you have any suggestions or find any bugs, feel free to
-                contact me — your feedback is truly appreciated.
-              </p>
+              <p>Let me know if you come across a bug or there’s something you’d like us to add.</p>
             </section>
 
             <section>
               <h2 id="cross-platform">Cross-Platform Challenges</h2>
-              <p>
-                Before developing the app, I struggled with the question of how
-                to efficiently support multiple platforms. iOS uses Swift, while
-                Android uses Kotlin — learning and maintaining both would be
-                quite difficult. While exploring solutions, I discovered
-                Google's Flutter framework. However, I found the learning curve
-                a bit steep. Then, I had an idea: since I'm already familiar
-                with HTML, why not create a web app and embed it into a native
-                app? This would drastically reduce my workload and development
-                time. As a result, the current version of my app follows this
-                hybrid structure. The core code in Xcode is very simple, I
-                generated it directly using artificial intelligence.
-              </p>
+              <p>Before I’d written a line I had a question. Was I going to have to write the whole thing twice? Learning Swift and Kotlin at the same time sounded bad enough, let alone keeping two copies up to date. I had a look at Flutter and figured that would take me a while too.</p>
+              <p>Then I remembered I already knew how to build a website. Why not put the same page inside both apps? That’s what I ended up doing. AI even wrote the few lines I needed in Xcode.</p>
               <p>
                 The code I wrote on the Apple side is very simple, I can just
                 put it out:
@@ -190,18 +152,8 @@
 
             <section>
               <h2 id="project-begins">Project Begins: Creating the UI</h2>
-              <p>
-                In the early days, I deployed my project directly using
-                Cloudflare Pages, as I only needed to write simple UI elements
-                and didn't need to run code. Just like this website, when
-                writing the UI, I simply wrote some HTML, and the CSS code was
-                completely generated by AI. I have to say, AI is really useful
-                these days. During this process, I would repeatedly let the AI
-                optimize the UI to make the page look good. In my opinion, UI is
-                more important than functionality, as a good UI makes my website
-                pleasing to the eye. During this process, since I didn't have a
-                ChatGPT membership, I registered several email addresses to use.
-              </p>
+              <p>At first I just had a few pages and no backend to run, so I put them on Cloudflare Pages. Same arrangement as this blog. I wrote the HTML and AI did the CSS. I’d barely got anything working and I was already asking it to redo the same screen over and over because something looked off.</p>
+              <p>I didn’t have a ChatGPT subscription then. I went through several email accounts just working on the UI.</p>
             </section>
 
             <section>
@@ -221,61 +173,15 @@
               </p>
               <!--第一次绑定域名-->
               <h2 id="http2https">Switching from http to https</h2>
-              <p>
-                Originally, I planned to use the app to access the server via
-                its public IP address to retrieve data. However, I later read
-                that Apple requires all network requests made by apps to use the
-                HTTPS protocol; using HTTP is highly likely to result in
-                rejection during the app review process. As a result, I decided
-                to register a domain name. My primary domain is hosted on
-                Cloudflare and hasn't undergone ICP registration in China, which
-                means it cannot be linked to a public server hosted in the
-                country. Registering a new domain and completing the ICP
-                approval process would have taken several weeks. Then I
-                remembered that I had previously registered a domain name for a
-                website I was planning to build for people with disabilities.
-                Unfortunately, the project never moved forward because my
-                friend, who was supposed to collaborate with me, backed out. So
-                I repurposed that domain name and pointed it to my server. I
-                then installed an SSL certificate using Let's Encrypt, which
-                enabled access to the site over HTTPS. However, my backend—built
-                using the Flask library—was still configured to serve over HTTP.
-                I switched it to HTTPS, but ran into a series of problems, such
-                as CORS-related issues, which took a considerable amount of time
-                to debug and resolve, with help from AI tools.
-              </p>
-              <h2 id="biggest-difficulty">The biggest difficulty so far</h2>
-              <p>
-                After deploying the backend services and setting up HTTPS
-                encryption, I planned to display something like "Username +
-                Greeting" at the top of the homepage. Sounds simple, right? All
-                I had to do was use the frontend JavaScript to request a request
-                from the backend server, which would query the database and
-                return the result. But honestly, this was the most challenging
-                part of the project, and it took me a significant amount of
-                time. Initially, the entire page was stuck loading. Even adding
-                timeout logic to the JavaScript file had no effect. I began to
-                suspect my JavaScript wasn't running at all. I opened my
-                browser's developer tools and, sure enough, found that the
-                browser wasn't loading daily.js. After consulting AI, I realized
-                that my daily.html page was dynamically loaded from index.html,
-                so I had to manually load daily.js in index.js. In theory, this
-                should have fixed the problem. However, strangely, even though
-                daily.js was loading, the code wasn't executing. I added
-                debugging information to the code and realized the problem lay
-                in event binding: the AI-generated code relied on the
-                DOMContentLoaded event. Since daily.js was dynamically loaded,
-                the event had already been triggered by the time it loaded, so
-                the code wasn't executed at all. I ultimately changed the logic
-                to run the initialization code directly whenever the event was
-                triggered, and the problem was resolved. The AI's help during
-                this process was limited. It could only statically analyze a few
-                files and had no understanding of the dynamic loading structure
-                of my code, nor could it determine the specific timing of event
-                triggering. Ultimately, it was through my own analysis and
-                debugging that I finally identified the true cause of the
-                problem.
-              </p>
+              <p>I’d planned to send requests straight to the server’s public IP. Then I read Apple’s HTTPS requirements and started worrying about getting through review with HTTP. I needed a domain.</p>
+              <p>My main domain was on Cloudflare and didn’t have an ICP filing in China. Starting over with a new one could take weeks. Then I remembered a site a friend and I had planned to build for people with disabilities. My friend had dropped out and we never made the site, but I still had the domain.</p>
+              <p>I pointed it at my server and got a certificate from Let’s Encrypt. The page loaded over HTTPS. My Flask backend was still serving HTTP. Once I’d changed that, I got to spend quite a while working through CORS errors with AI.</p>
+              <h2 id="biggest-difficulty">All I wanted was a greeting</h2>
+              <p>With the backend and HTTPS working, I wanted to put a greeting and the user’s name at the top of the home page. One request and a database lookup. How long could that take?</p>
+              <p>So far it’s taken me longer than anything else. The page just kept loading. I added a timeout and even the timeout message didn’t show up. Was my JavaScript running at all?</p>
+              <p>I opened the developer tools. Sure enough, the browser hadn’t even loaded daily.js. Since index.html loaded daily.html dynamically, I needed to load daily.js myself from index.js. I did that, saw the file load and got exactly the same screen.</p>
+              <p>A few debug messages later I found the initialization code AI had written inside a DOMContentLoaded listener. By the time daily.js arrived, that event was long over. I ran the initialization as soon as the script loaded and finally saw the username.</p>
+              <p>Giving AI the files separately hadn’t helped much. The bit it kept missing was the order in which they ran.</p>
             </section>
 
             <section>
@@ -301,66 +207,20 @@
               <h2 id="designing-the-core-with-AI">
                 Designing the Core: User Data Collection and AI Analysis
               </h2>
-              <p>
-                Okay, now that the preliminary preparations are complete, the AI
-                has been invoked, and all the pages have been set up, I can move
-                on to the core content of the website. The core of our software
-                is to analyze user-recorded data, so the first step in building
-                the website is, of course, to record that data. In this version
-                of the concept, we need three types of data: time, diet, and
-                physical condition. My idea is to have a date selection window
-                on the top of the page. The default date is the current date,
-                which the user can change if they wish. Below is an input box
-                where the user can enter anything, and the AI will analyze
-                "which are diet and which are physical conditions." I also added
-                a route using the Flask library to request DeepSeek to process
-                this data. DeepSeek returns data in a JSON format encapsulated
-                in Markdown. After removing the ``` markdown encapsulation in
-                the Flask library, I return it to the front-end for display.
-              </p>
+              <p>I had the pages and the AI working. Then I realized you still couldn’t do the main thing the app was for. You couldn’t record anything.</p>
+              <p>I wanted a date, a food diary and a record of symptoms. The date picker at the top defaults to today, but you can go back if you missed a day. Below that I wanted just one box. Type in what you ate and how you felt and let DeepSeek sort out which was which.</p>
+              <p>I added a Flask route for that. DeepSeek kept wrapping the JSON in a Markdown code block, so the backend strips off the extra formatting before handing the result to the page.</p>
             </section>
 
             <section>
               <h2 id="Make_my_project_safer">Make my project safer</h2>
-              <p>
-                Recently, I came across a video about SQL injection online, and
-                it immediately made me realize that my SQL database might have
-                security vulnerabilities. Previously, I was accessing the
-                database by concatenating strings on the frontend—a very risky
-                approach. So, I quickly updated the backend logic to use %s
-                placeholders to prevent injection attacks. After making that
-                change, another thought struck me—my DeepSeek API key and
-                database password were written in plain text directly in my
-                Python code! To make matters worse, the entire project was
-                open-sourced on GitHub. That sent a chill down my spine, and I
-                took immediate action: I moved all sensitive information into a
-                .env file and added it to .gitignore. Finally, I regenerated
-                both the API key and the database password to completely close
-                this security loophole. Although I believe that, at this stage,
-                no one would bother attacking my database—after all, the project
-                is still small and the DeepSeek API account only has about 10
-                yuan in it—I firmly believe that cybersecurity awareness must
-                always be maintained. Waiting until something goes wrong to take
-                action is simply too late.
-              </p>
+              <p>Halfway through a video about SQL injection I remembered how I’d been building queries. I was joining strings together with values from the frontend. I went back and switched to parameterized queries with %s placeholders.</p>
+              <p>While I was there I noticed I’d written the DeepSeek API key and database password straight into a Python file. And the repository was public on GitHub.</p>
+              <p>I moved the settings into .env, added it to .gitignore, replaced the key and changed the database password. I only had about ten yuan in my DeepSeek account, but realizing I’d put my password on GitHub still gave me quite a scare.</p>
 
               <h2 id="A-Complete-UI-Overhaul">A Complete UI Overhaul</h2>
-              <p>
-                1:00 AM, August 8th, Beijing time. OpenAI had just released
-                GPT-5, and I couldn't wait to give it a try. The result? Its
-                capabilities went far beyond my expectations. Naturally, I
-                handed it the task of revamping my project's UI. Just a few
-                hours later, a brand-new interface was born: clean layouts,
-                well-defined hierarchy, and animations flowing as smoothly as
-                water. Although all my daily devices are made by Apple, I've
-                never been particularly fond of Apple's design
-                language—especially the liquid-glass effect introduced in iOS
-                26. It's flashy, but not quite my style. In contrast, I've
-                always preferred Google's flat design: simple, restrained, and
-                timeless. That's why this UI overhaul embraces Google's visual
-                language entirely—and the outcome turned out even better than I
-                imagined.
-              </p>
+              <p>GPT-5 came out at 1 a.m. Beijing time on August 8. Of course I had to try it. It also gave me an excuse to redo the UI yet again. A few hours later I had a new layout and animations.</p>
+              <p>Nearly everything I use is from Apple, but I actually prefer Google’s flatter designs. Liquid Glass in iOS 26 looks cool. I just don’t particularly want it in my own app. So I went with the Google look this time.</p>
             </section>
             <section>
               <h2 style="margin: 0 0 12px">
@@ -372,12 +232,7 @@
                 database—and each user must be precisely distinguished—this step
                 is crucial.
               </p>
-              <p>
-                I used an advanced GPT‑5 model to generate a beautiful UI and
-                added several buttons. Some of these buttons don't have
-                functionality yet, but I expect they'll be useful in future
-                iterations.
-              </p>
+              <p>I had GPT-5 put together the screen and add a few buttons. Some of them still do absolutely nothing when I tap them. I’ll get to those.</p>
 
               <h3 style="margin: 24px 0 12px">Implemented Features</h3>
               <ul>
@@ -397,14 +252,7 @@
               </ul>
 
               <h3 style="margin: 24px 0 12px">Security Note</h3>
-              <p>
-                I identified a security issue: the server currently returns
-                data—including passwords—in plaintext. I can't fully fix this
-                immediately because the frontend relies on that data for some
-                logic. However, I'll address this by moving all password-related
-                checks to the cloud so that plaintext passwords never appear on
-                the frontend.
-              </p>
+              <p>I also found a fairly serious problem. The server was sending the password back to the client in plain text. Some of my checks still depended on that value, so simply removing the field broke things. I need to move those checks to the server.</p>
             </section>
 
             <section>
@@ -462,26 +310,16 @@
                 database to include a <code>phone_number</code> column, so users
                 could be uniquely identified by their phone.
               </p>
-              <p>
-                Honestly, the whole process was much less daunting than I had
-                imagined. Alibaba Cloud's documentation was thorough, and their
-                APIs were fast and reliable. Adding SMS-based registration and
-                login made the app feel more professional, and it was satisfying
-                to see it all come together so smoothly.
-              </p>
-              <p>
-                The process of making the app is not over yet, I will continue
-                to update this passage, thank you, Because this post is already
-                quite long, I will open a separate page for the next post. You can click <a
-                  href="./App_Making_2.html">here </a>to view the next article.
-              </p>
+              <p>I’d put this off because I thought getting approved to send text messages would take ages. The initial paperwork took two hours to clear. I could have done this much earlier.</p>
+              <p>I only meant to write a quick summer update. I just scrolled back up and saw how long this has got. I’ll continue <a
+                  href="./App_Making_2.html">here </a>.</p>
             </section>
           </div>
         </div>
 
         <!-- 中文 -->
         <div class="lang-zh">
-          <h1 class="article-title">我做App的过程</h1>
+          <h1 class="article-title">我做 App 的过程（一）暑假开工了</h1>
           <p class="article-date">2025年8月1日</p>
           <div class="article-content">
             <h2>目录</h2>
@@ -501,7 +339,7 @@
                 </li>
                 <li><a href="#http2https-zh">从http切换到https</a></li>
                 <li>
-                  <a href="#biggest-difficulty-zh">目前最大的困难</a>
+                  <a href="#biggest-difficulty-zh">想在首页打个招呼怎么这么难</a>
                 </li>
                 <li>
                   <a href="#AI API request-zh">集成DeepSeek：构建AI助手</a>
@@ -524,46 +362,31 @@
             <!-- 正文内容 -->
             <section>
               <h2 id="welcome-zh">欢迎回来！</h2>
-              <p>
-                大家好，好久不见！终于放暑假了，这个假期我有两个主要目标。
-              </p>
-              <p>
-                第一个是在托福考试中取得好成绩——这对我来说是个真正的挑战。第二个是启动一个我将在下学期继续推进的项目。
-              </p>
+              <p>好久没在这里写东西了，终于放暑假了！这个暑假我给自己安排了两件事。</p>
+              <p>一个是把托福考好（这个对我来说实在是有点难），还有一个就是把下学期要做的项目先做起来。</p>
             </section>
 
             <section>
               <h2 id="project-zh">关于我的项目</h2>
-              <p>
-                在这篇文章中，我想分享一些关于我的项目以及我目前取得的进展。
-              </p>
-              <p>
-                我的项目是开发一款App，旨在帮助过敏性紫癜患者记录饮食、症状，并分享个人经验或关于该疾病的医学知识。除了简单的记录功能，这款App还利用AI根据用户提交的数据提供智能建议和分析。
-              </p>
-              <p>
-                我和一位同学一起做这个项目，她也患有紫癜。她希望这款App能成为帮助其他同样面临这种疾病的人的有意义的工具。
-              </p>
+              <p>托福的事情先不说，今天写写第二件事。</p>
+              <p>我想做个 App，让过敏性紫癜患者能把每天吃了什么、有什么症状记下来，也能在里面分享自己的经历和相关的医学知识。记了一段时间以后，还可以让 AI 帮忙看看这些记录，给点建议。</p>
+              <p>和我一起做这个 App 的同学自己就有紫癜。她一直想做点什么，能帮到和她有一样困扰的人。</p>
             </section>
 
             <section>
               <h2 id="public-testing-zh">公开测试与源代码</h2>
-              <p>
-                我很高兴地宣布，这款App现在已经可以通过Apple的TestFlight进行公开测试。你可以通过以下链接来试用：
-              </p>
+              <p>写到这里的时候，App 已经可以在 TestFlight 上试用了。我把链接放在下面。</p>
               <p>
                 <a href="https://testflight.apple.com/join/dZQy4fKN"
                   target="_blank">https://testflight.apple.com/join/dZQy4fKN</a>
               </p>
-              <p>
-                如果你有任何建议或发现了Bug，欢迎联系我——非常感谢你的反馈。
-              </p>
+              <p>用的时候要是碰到什么 Bug，麻烦告诉我一声。有想加的功能也可以跟我说。</p>
             </section>
 
             <section>
               <h2 id="cross-platform-zh">跨平台挑战</h2>
-              <p>
-                在开发App之前，我一直在纠结如何高效地支持多个平台。iOS使用Swift，而Android使用Kotlin——同时学习和维护两者确实很困难。在探索解决方案的过程中，我发现了Google的Flutter框架。但我觉得学习曲线有点陡峭。然后，我有了一个想法：既然我已经熟悉HTML，为什么不创建一个Web应用然后嵌入到原生App中呢？这将大幅减少我的工作量和开发时间。因此，当前版本的App采用了这种混合结构。Xcode中的核心代码非常简单，我直接用人工智能生成的。
-              </p>
+              <p>还没开始写我就有个问题，iOS 和安卓难道要我写两遍吗？一边学 Swift，一边学 Kotlin，写完还得改两份，我想想就头大。看了一下 Google 的 Flutter，感觉一时半会儿也学不完。</p>
+              <p>后来我想，我会写网页啊。把网页写好，再放进 App 里，不就可以两边一起用了吗？所以我现在就是这么干的。连 Xcode 里那几行代码都是我让 AI 写的。</p>
               <p>
                 我在Apple端写的代码非常简单，我可以直接放出来：
               </p>
@@ -615,10 +438,8 @@
 
             <section>
               <h2 id="project-begins-zh">项目开始：创建UI</h2>
-              <p>
-                在早期，我直接使用Cloudflare
-                Pages来部署项目，因为我只需要写一些简单的UI元素，不需要运行代码。就像这个网站一样，写UI时我只需要写一些HTML，CSS代码完全由AI生成。不得不说，现在的AI真的很好用。在这个过程中，我会反复让AI优化UI，使页面看起来更美观。在我看来，UI比功能更重要，因为好的UI让我的网站赏心悦目。在这个过程中，由于我没有ChatGPT的会员，我注册了好几个邮箱来使用。
-              </p>
+              <p>刚开始只有几个页面，没什么后端要跑，直接扔到 Cloudflare Pages 上就行了。和做这个博客一样，我写 HTML，CSS 全靠 AI。我这个人有点奇怪，功能都还没写几个，光是看着哪里不顺眼，就能让它把界面改上好几遍。</p>
+              <p>那时候我还没买 ChatGPT 会员，为了改这点 UI，前前后后注册了好几个邮箱。</p>
             </section>
 
             <section>
@@ -630,15 +451,15 @@
               </p>
               <!--第一次绑定域名-->
               <h2 id="http2https-zh">从http切换到https</h2>
-              <p>
-                最初，我打算让App通过服务器的公网IP地址来获取数据。但后来我读到Apple要求App发出的所有网络请求都必须使用HTTPS协议；使用HTTP很可能会在审核过程中被拒绝。因此，我决定注册一个域名。我的主域名托管在Cloudflare上，没有在中国进行ICP备案，这意味着它无法绑定到国内的公共服务器。注册新域名并完成ICP审批过程需要好几周。后来我想起来，我之前为了给残障人士建一个网站注册过一个域名。不幸的是，那个项目因为本来要和我合作的朋友退出了而没有推进。所以我把那个域名拿来用了，指向了我的服务器。然后我使用Let's
-                Encrypt安装了SSL证书，这样就可以通过HTTPS访问网站了。但是，我使用Flask库搭建的后端仍然配置为HTTP。我把它切换到了HTTPS，但遇到了一系列问题，比如CORS相关的问题，花了相当多的时间来调试和解决，当然也借助了AI工具的帮助。
-              </p>
-              <h2 id="biggest-difficulty-zh">目前最大的困难</h2>
-              <p>
-                在部署好后端服务并设置好HTTPS加密之后，我计划在主页顶部显示类似"用户名 +
-                问候语"的内容。听起来很简单，对吧？我只需要用前端JavaScript向后端服务器发送请求，查询数据库并返回结果。但说实话，这是整个项目中最具挑战性的部分，花了我很多时间。最初，整个页面卡在加载状态。即使在JavaScript文件中添加超时逻辑也没有效果。我开始怀疑我的JavaScript根本没有运行。我打开浏览器的开发者工具，果然发现浏览器没有加载daily.js。咨询AI后，我意识到我的daily.html页面是从index.html动态加载的，所以我必须在index.js中手动加载daily.js。理论上，这应该能解决问题。然而，奇怪的是，尽管daily.js已经在加载，代码却没有执行。我在代码中添加了调试信息，发现问题出在事件绑定上：AI生成的代码依赖DOMContentLoaded事件。由于daily.js是动态加载的，加载时该事件已经触发过了，所以代码根本没有执行。我最终修改了逻辑，在事件触发时直接运行初始化代码，问题就解决了。在这个过程中，AI的帮助很有限。它只能静态分析几个文件，无法理解我代码的动态加载结构，也无法判定事件触发的具体时机。最终，是通过我自己的分析和调试，才找到了问题的真正原因。
-              </p>
+              <p>我一开始想得挺简单，App 直接往服务器的公网 IP 发请求就好了。后来去看苹果对 HTTPS 的要求，怕用 HTTP 过不了审，就得先把域名的事情解决。</p>
+              <p>我的主域名在 Cloudflare 上，没做国内的 ICP 备案。重新注册再备案，我估计得等上好几个星期。这时候我才想起来，之前打算和朋友一起给残障人士做网站，域名都注册好了。后来朋友退出，网站没做成，域名倒还在。</p>
+              <p>我把那个域名指到服务器，用 Let's Encrypt 配好了证书。网页能用 HTTPS 打开了，我写的 Flask 后端还在用 HTTP。等把它也改完，跨域请求又出了问题。我和 AI 在 CORS 上又折腾了好一阵子。</p>
+              <h2 id="biggest-difficulty-zh">想在首页打个招呼怎么这么难</h2>
+              <p>后端有了，HTTPS 也配好了。我想在首页最上面放一句问候语，顺便把用户的名字显示出来。发个请求，查一下数据库，能花多少时间？</p>
+              <p>结果这是我到目前为止花时间最多的地方。页面一直在加载，我连超时都写好了，居然连超时的提示也不出来。难道我的 JavaScript 压根没跑？</p>
+              <p>打开开发者工具一看，果然，浏览器连 daily.js 都没加载。daily.html 是从 index.html 动态载入的，我得在 index.js 里自己把 daily.js 加进来。改完再看，文件是加载了，页面还是老样子。</p>
+              <p>最后我在代码里加了几处调试输出，才发现 AI 把初始化写在了 DOMContentLoaded 的回调里。等 daily.js 加载进来的时候，这个事件早就触发完了。改成文件加载好就直接初始化，总算看到了用户名。</p>
+              <p>这次把几个文件分开给 AI 看，它一直没搞明白这几个文件到底谁先加载。</p>
             </section>
 
             <section>
@@ -652,24 +473,20 @@
               <h2 id="designing-the-core-with-AI-zh">
                 设计核心：用户数据收集与AI分析
               </h2>
-              <p>
-                好的，前期准备工作都完成了，AI已经接入，所有页面也都搭建好了，我可以开始做网站的核心内容了。我们软件的核心是分析用户记录的数据，所以搭建网站的第一步当然是记录这些数据。在这个版本的构想中，我们需要三类数据：时间、饮食和身体状况。我的想法是在页面顶部放一个日期选择窗口。默认日期为当天，用户可以根据需要更改。下面是一个输入框，用户可以输入任何内容，AI会分析"哪些是饮食，哪些是身体状况"。我还使用Flask库添加了一个路由来请求DeepSeek处理这些数据。DeepSeek返回的数据是封装在Markdown中的JSON格式。在Flask库中去除```Markdown封装后，我将其返回给前端展示。
-              </p>
+              <p>页面有了，AI 也接上了，回头一看，最重要的记录功能我还没写。</p>
+              <p>我想记三样东西，时间、饮食和身体状况。日期放在最上面，默认今天，漏记了可以往前选。下面我只想留一个输入框，吃了什么、哪里不舒服，一起打进去就行，剩下的让 DeepSeek 去分。</p>
+              <p>为此我在 Flask 里又加了一个路由。DeepSeek 返回的 JSON 外面还包了一层 Markdown 代码块，我在后端先把这层去掉，再发给前端显示。</p>
             </section>
 
             <section>
               <h2 id="Make_my_project_safer-zh">让我的项目更安全</h2>
-              <p>
-                最近，我在网上看到了一个关于SQL注入的视频，这立即让我意识到我的SQL数据库可能存在安全漏洞。之前，我通过前端拼接字符串来访问数据库——这是一种非常危险的做法。所以，我迅速更新了后端逻辑，使用%s占位符来防止注入攻击。做完这个改动后，另一个想法又涌上心头——我的DeepSeek
-                API密钥和数据库密码竟然以明文直接写在Python代码里！更糟糕的是，整个项目还在GitHub上开源了。这让我不寒而栗，我立刻采取行动：将所有敏感信息移到了.env文件中，并将其添加到.gitignore。最后，我重新生成了API密钥和数据库密码，彻底关闭了这个安全漏洞。虽然我相信在现阶段，没有人会费心攻击我的数据库——毕竟项目还很小，DeepSeek
-                API账户里也只有大约10块钱——但我坚信网络安全意识必须时刻保持。等到出了问题才采取行动，那就太晚了。
-              </p>
+              <p>最近刷到了一个讲 SQL 注入的视频。看到一半我就想起来，我之前从前端传过来的东西，直接拼成字符串去查数据库了。赶紧回去改成参数化查询，用 %s 占位。</p>
+              <p>改完一看，我居然还把 DeepSeek 的 API 密钥和数据库密码直接写在了 Python 文件里。偏偏这个项目在 GitHub 上还是公开的。</p>
+              <p>我把这些配置挪进 .env，把 .env 加进 .gitignore，又重新生成了密钥、换了数据库密码。当时我 DeepSeek 账号里一共也就十来块钱，不过光想想把密码传到 GitHub 上这件事，我就有点后怕。</p>
 
               <h2 id="A-Complete-UI-Overhaul-zh">全面UI改版</h2>
-              <p>
-                北京时间8月8日凌晨1点。OpenAI刚刚发布了GPT-5，我迫不及待地想试一试。结果？它的能力远远超出了我的预期。自然而然地，我把改造项目UI的任务交给了它。仅仅几个小时后，一个全新的界面就诞生了：布局整洁、层次分明、动画流畅如水。虽然我日常使用的设备全是苹果的，但我从未特别喜欢Apple的设计语言——尤其是iOS
-                26中引入的液态玻璃效果。它很炫酷，但不太是我的风格。相比之下，我一直更喜欢Google的扁平化设计：简洁、克制、永不过时。这就是为什么这次UI改版完全拥抱了Google的视觉语言——效果甚至比我想象的还要好。
-              </p>
+              <p>北京时间 8 月 8 日凌晨 1 点，GPT-5 发布了。我当然要试一下，正好又有理由把 App 的界面改一遍。几个小时后，布局和动画都换了。</p>
+              <p>虽然我平时用的基本都是苹果的设备，但说到 UI，我反倒更喜欢 Google 那种扁平一点的风格。尤其是 iOS 26 的液态玻璃，看着挺炫酷的，我自己做 App 还真不太想用。所以这次我就让它照着我喜欢的 Google 风格改了。</p>
             </section>
             <section>
               <h2 style="margin: 0 0 12px">
@@ -678,9 +495,7 @@
               <p>
                 接下来，我计划实现用户信息管理。由于App生成的所有数据都需要写入数据库——而且必须精确区分每个用户——这一步至关重要。
               </p>
-              <p>
-                我使用了先进的GPT-5模型来生成漂亮的UI，并添加了几个按钮。其中一些按钮目前还没有功能，但我预计它们在未来的迭代中会派上用场。
-              </p>
+              <p>我先让 GPT-5 画好了页面，顺便放了几个按钮。现在有几个按了还没反应，先放着，后面再慢慢补。</p>
 
               <h3 style="margin: 24px 0 12px">已实现的功能</h3>
               <ul>
@@ -693,9 +508,7 @@
               </ul>
 
               <h3 style="margin: 24px 0 12px">安全说明</h3>
-              <p>
-                我发现了一个安全问题：服务器目前以明文返回数据——包括密码。由于前端的某些逻辑依赖这些数据，我无法立即完全修复。不过，我会通过将所有密码相关的检查移到云端来解决这个问题，这样明文密码就永远不会出现在前端。
-              </p>
+              <p>写到这里还发现了一个挺严重的问题。现在服务器把密码也明文返回给了前端。前端有几处判断还在用这个值，所以光删掉这一项，别的地方就跑不起来了。我接下来得把这些判断搬到服务端去。</p>
             </section>
 
             <section>
@@ -723,12 +536,8 @@
               <p>
                 一切就绪后，我在Flask后端写了一个新的<code>sms</code>路由。我把它分成了两个子路由：<code>send</code>用于向用户手机发送验证码，<code>verify</code>用于验证用户输入的验证码。我还更新了数据库中的<code>users</code>表，添加了<code>phone_number</code>列，这样用户就可以通过手机号来唯一标识。
               </p>
-              <p>
-                说实话，整个过程比我想象的要轻松得多。阿里云的文档很详尽，API也快速可靠。添加基于短信的注册和登录功能让App感觉更加专业，看到一切如此顺利地整合在一起也很有成就感。
-              </p>
-              <p>
-                做App的过程还没有结束，我会继续更新这篇文章，谢谢。由于这篇文章已经很长了，下一篇我会另开一页。你可以点击<a href="./App_Making_2.html">这里</a>查看下一篇文章。
-              </p>
+              <p>本来我最担心的是短信资质要审很久，结果提交材料到审核通过就花了两个小时。早知道这么快，我就早点弄了。</p>
+              <p>本来只想记一下暑假做了点什么，往上一翻居然已经写了这么长。后面的进度另开一篇，放在<a href="./App_Making_2.html">这里</a>。</p>
             </section>
           </div>
         </div>

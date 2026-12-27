@@ -5,7 +5,7 @@
   <meta http-equiv="onion-location" content="http://junxibao7eqtslsmrjdwz7kxjym5a66omxd43tew6vy3fcp34wzeueyd.onion/index.html" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home Networking Router Setup</title>
+  <title>Setting up mesh Wi-Fi at home</title>
   <script src="../../assets/js/theme.js"></script>
   <script src="../../assets/js/lang.js"></script>
   <link rel="stylesheet" href="../../assets/css/geek-theme.css" />
@@ -31,33 +31,21 @@
 
         <!-- English -->
         <div class="lang-en">
-          <h1 class="article-title">Building a Home Networking Solution with Mesh Routers</h1>
+          <h1 class="article-title">Setting up mesh Wi-Fi at home</h1>
           <p class="article-date"> April 15 2025</p>
           <div class="article-content">
-            <p>My home has numerous devices that require internet access, such as the Home Assistant system running on
-              my Raspberry Pi. Installing proxy software like Clash directly on these devices proved extremely
-              challenging, so I decided to implement a network-wide proxy solution using a software router approach.</p>
-            <p>Given the size of my home, a single router wouldn't provide adequate coverage, so I opted for a mesh
-              networking solution. Mesh networking uses a main router connected to satellite nodes to extend network
-              coverage. All proxy processing runs on the main router, which requires substantial performance
-              capabilities.</p>
+            <p>I have quite a few things on my home network, including a Raspberry Pi running Home Assistant. Installing Clash on my computer was easy enough. I didn’t fancy figuring it out all over again for every device in the house, so I decided to handle it on the router.</p>
+            <p>One router couldn’t cover the whole house either. I settled on a mesh with several nodes and left the proxy on the main router. That narrowed down my choice of hardware a bit.</p>
             <p>I chose the Xiaomi BE6500 for its powerful performance and excellent integration with other Xiaomi smart
               home devices in my setup. Following the tutorial from <a
                 href="https://www.youtube.com/watch?v=dlsoMDtmDHA"
                 target="_blank">https://www.youtube.com/watch?v=dlsoMDtmDHA</a>, I enabled SSH access and installed
               Clash proxy software. After importing the proxy nodes, I set up a web panel accessible via port 9999 on
               the local network, allowing me to monitor network usage and configure routing rules.</p>
-            <p>At this point, my entire home network successfully accessed the internet through the proxy. However,
-              after some time, my parents complained that the internet was very slow. Upon investigation, I discovered
-              that all the websites they frequently visited were being routed through the proxy, which explained the
-              performance issues.</p>
-            <p>Most of these sites were matching a rule called "漏网之鱼" (stray fish), so I configured that rule for direct
-              connection instead of proxy routing. But this created another problem - Google was also included in this
-              "漏网之鱼" rule. If I set this rule to direct connection, I would lose access to Google services.</p>
-            <p>As a solution, I had to add custom rules to ensure Google traffic still goes through the proxy while
-              allowing other domestic Chinese websites to connect directly for better performance. This fine-tuning
-              process required careful rule management to balance accessibility with speed.</p>
-            <p>The implementation involved several key steps:</p>
+            <p>I tried it, everything loaded, and I thought I was done. A little later my parents asked why the internet at home had got so slow. I checked the dashboard. Nearly every site they used was going through my proxy.</p>
+            <p>Most of those sites had fallen through to the catch-all rule. Easy enough, I thought. I switched it to a direct connection and tried Google. It wouldn’t load. Apparently Google had fallen through to that rule too.</p>
+            <p>I ended up giving Google its own rule and leaving the sites my family normally visits on a direct connection.</p>
+            <p>Here’s what I did, in case I forget by the time I replace the router.</p>
             <ul>
               <li>Setting up Xiaomi BE6500 as the main mesh router</li>
               <li>Enabling SSH access for advanced configuration</li>
@@ -66,26 +54,24 @@
               <li>Setting up the web management panel on port 9999</li>
               <li>Fine-tuning rules for optimal performance</li>
             </ul>
-            <p>This setup provides a robust solution for managing internet access across all devices in my home, with
-              the flexibility to customize routing based on specific needs and performance requirements.</p>
+            <p>Apparently, checking whether Google loaded wasn’t quite enough of a test.</p>
           </div>
         </div>
 
         <!-- 中文 -->
         <div class="lang-zh">
-          <h1 class="article-title">用 Mesh 路由器构建家庭网络方案</h1>
+          <h1 class="article-title">我在家里折腾 Mesh 的那几天</h1>
           <p class="article-date">2025年4月15日</p>
           <div class="article-content">
-            <p>我家有很多需要联网的设备，比如运行在树莓派上的 Home Assistant 系统。在这些设备上直接安装 Clash 等代理软件非常困难，所以我决定使用软路由方案来实现全局代理。</p>
-            <p>由于家里面积较大，单个路由器无法提供足够的覆盖，所以我选择了 Mesh 组网方案。Mesh 网络使用一台主路由连接多个卫星节点来扩展网络覆盖。所有代理处理都在主路由上运行，这需要较强的性能。</p>
+            <p>我家要联网的东西挺多的，光树莓派上就跑着 Home Assistant。给电脑装个 Clash 倒是方便，总不能家里每多一台设备，我就去研究一遍这东西怎么装代理吧。于是我想，干脆让路由器来做这件事好了。</p>
+            <p>还有个问题，一个路由器管不到家里所有的地方。所以我打算用 Mesh，多放几个节点，代理还是交给主路由。这样一来，主路由的性能也不能太差。</p>
             <p>我选择了小米 BE6500，因为它性能强大，而且能与我家其他小米智能家居设备完美集成。按照 <a href="https://www.youtube.com/watch?v=dlsoMDtmDHA"
                 target="_blank">这个教程</a> 开启了SSH访问并安装了 Clash 代理软件。导入代理节点后，我设置了一个通过局域网9999端口访问的Web面板，可以监控网络使用情况和配置路由规则。
             </p>
-            <p>到这步，我家整个网络都成功通过代理访问互联网了。然而过了一段时间，父母抱怨网速很慢。经过排查，我发现他们经常访问的所有网站都被走了代理，这就解释了性能问题的原因。</p>
-            <p>这些网站大多匹配了一个叫"漏网之鱼"的规则，于是我把这个规则改成了直连而非走代理。但这又带来了另一个问题——Google 也被包含在这个"漏网之鱼"规则中。如果我把这个规则设为直连，就无法访问 Google
-              服务了。</p>
-            <p>作为解决方案，我添加了自定义规则，确保 Google 流量仍然走代理，同时让其他国内网站直接连接以获得更好的性能。这个微调过程需要仔细管理规则，在可访问性和速度之间取得平衡。</p>
-            <p>实施过程涉及以下几个关键步骤：</p>
+            <p>刚弄完的时候，我自己试了一下，能用。过了段时间我爸妈开始跟我说，家里的网怎么这么慢？我去看了下后台，好家伙，他们平时看的那些网站，全被我弄去走代理了。</p>
+            <p>一看规则，基本都落在“漏网之鱼”里。那好办，把漏网之鱼改成直连就行了。改完一试，Google 又打不开了。原来 Google 也是那条漏网之鱼。</p>
+            <p>最后我单独给 Google 加了规则，家里常用的国内网站就让它们直连。</p>
+            <p>怕自己以后换路由器忘了，顺便把这次做的几件事记一下。</p>
             <ul>
               <li>将小米 BE6500 设置为 Mesh 主路由</li>
               <li>开启 SSH 访问以进行高级配置</li>
@@ -94,7 +80,7 @@
               <li>在9999端口设置 Web 管理面板</li>
               <li>微调规则以获得最佳性能</li>
             </ul>
-            <p>这套方案为管理我家所有设备的互联网访问提供了一个稳健的解决方案，并且具有根据具体需求和性能要求自定义路由的灵活性。</p>
+            <p>所以我刚开始测试的时候，光试 Google 能不能打开，确实不太够。</p>
           </div>
         </div>
 
