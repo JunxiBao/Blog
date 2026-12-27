@@ -20,7 +20,7 @@
 <body>
   <nav class="nav-container" data-current="passage"></nav>
   <div class="watercolor-hero-bg" aria-hidden="true">
-    <img data-src="../assets/images/illustrations/misty-hills.png" alt="">
+    <picture><source type="image/webp" srcset="../assets/images/optimized/illustrations/misty-hills-900.webp 900w, ../assets/images/optimized/illustrations/misty-hills-1440.webp 1440w, ../assets/images/optimized/illustrations/misty-hills-2000.webp 2000w" sizes="100vw"><img alt="" src="../assets/images/illustrations/misty-hills.png" width="2000" height="720" decoding="async" fetchpriority="high"></picture>
   </div>
   <main class="main-content">
     <header class="page-intro">
@@ -56,6 +56,13 @@
     </div>
 
     <div class="article-grid">
+      <article class="article-card" data-category="daily">
+        <span class="article-icon" aria-hidden="true"><i data-lucide="graduation-cap"></i></span>
+        <time class="article-date" datetime="2026-12-27">Dec 27, 2026</time>
+        <h2 class="article-title"><a href="./articles/College_Applications.html" data-i18n="article.college-apps.title">My college application season</a></h2>
+        <p class="article-description" data-i18n="article.college-apps.desc">Over twenty drafts of the Common App essay, a BU supplement rewritten five days before the deadline, and weeks of asking AI for my odds.</p>
+      </article>
+
       <article class="article-card" data-category="app-development,projects">
         <span class="article-icon" aria-hidden="true"><i data-lucide="bot"></i></span>
         <time class="article-date" datetime="2026-08-04">Aug 04, 2026</time>

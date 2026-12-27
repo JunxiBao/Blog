@@ -1,24 +1,26 @@
-::selection { color: var(--text-primary); background: color-mix(in srgb, var(--accent-primary) 25%, var(--bg-primary)); }
-:focus-visible { outline: 2px solid var(--ink-accent); outline-offset: 4px; }
-* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--accent-primary) 50%, transparent) transparent; }
+::selection { color: var(--text-primary); background: color-mix(in srgb, var(--accent-primary) 24%, var(--bg-primary)); }
+:focus-visible { outline: 2px solid var(--ink-accent); outline-offset: 4px; border-radius: 4px; }
+* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--accent-primary) 42%, transparent) transparent; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { z-index: 1; }
 
 @media (prefers-reduced-motion: no-preference) {
-  dialog[open] { animation: open-note .24s var(--ease-paper); }
-  dialog[open]::backdrop { animation: fade-backdrop .2s ease-out; }
+  dialog[open] { animation: open-note .32s var(--ease-out-expo); }
+  dialog[open]::backdrop { animation: fade-backdrop .24s ease-out; }
 }
 @keyframes open-note {
-  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(.97); }
 }
 @keyframes fade-backdrop { from { opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
   }
+  .reveal-up { opacity: 1 !important; transform: none !important; }
 }
 @media print {
-  .watercolor-hero-bg, .ambient-motes, .nav-container, .journal-controls, #backToTop, body::before { display: none; }
+  .watercolor-hero-bg, .ambient-motes, .nav-container, .journal-controls, #backToTop, body::before, body::after { display: none; }
 }

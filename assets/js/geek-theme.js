@@ -1,4 +1,4 @@
-// Shared journal navigation and reading controls. Loaded with defer before translations run.
+// Shared journal navigation, scroll elevation, and ambient atmosphere.
 (function () {
   const nav = document.querySelector('.nav-container');
   if (nav) {
@@ -40,6 +40,18 @@
         toggle.focus();
       }
     });
+
+    // Elevate sticky nav gently on scroll
+    let navScrolled = null;
+    function syncNavScroll() {
+      const scrolled = (window.scrollY || window.pageYOffset) > 12;
+      if (scrolled !== navScrolled) {
+        navScrolled = scrolled;
+        nav.classList.toggle('is-scrolled', scrolled);
+      }
+    }
+    window.addEventListener('scroll', syncNavScroll, { passive: true });
+    syncNavScroll();
   }
 
   const host = document.querySelector('.nav-content, .postcard-controls, .reading-toolbar');
@@ -62,7 +74,15 @@
       theme.innerHTML = dark ? '<i data-lucide="sun"></i>' : '<i data-lucide="moon"></i>';
       window.lucide?.createIcons();
     }
-    language.addEventListener('click', () => LangManager.cycle());
+    language.addEventListener('click', () => {
+      LangManager.cycle();
+      const target = document.querySelector('main');
+      if (target && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        target.classList.remove('lang-transitioning');
+        void target.offsetWidth;
+        target.classList.add('lang-transitioning');
+      }
+    });
     theme.addEventListener('click', () => {
       const box = theme.getBoundingClientRect();
       ThemeManager.cycle(box.left + box.width / 2, box.top + box.height / 2);
@@ -79,13 +99,18 @@
     const layer = document.createElement('div');
     layer.className = 'ambient-motes';
     layer.setAttribute('aria-hidden', 'true');
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 22; i++) {
       const mote = document.createElement('i');
-      mote.style.left = Math.random() * 100 + '%';
-      mote.style.top = Math.random() * 100 + '%';
-      mote.style.opacity = .08 + Math.random() * .14;
-      mote.style.animationDelay = -Math.random() * 36 + 's';
-      mote.style.animationDuration = 16 + Math.random() * 18 + 's';
+      const size = 2.5 + Math.random() * 4.5;
+      if (i % 3 === 0) mote.className = 'mote-cool';
+      mote.style.width = size.toFixed(1) + 'px';
+      mote.style.height = size.toFixed(1) + 'px';
+      if (size > 5) mote.style.filter = 'blur(1px)';
+      mote.style.left = (Math.random() * 100).toFixed(2) + '%';
+      mote.style.top = (Math.random() * 100).toFixed(2) + '%';
+      mote.style.opacity = (.06 + Math.random() * .13).toFixed(3);
+      mote.style.animationDelay = (-Math.random() * 32).toFixed(1) + 's';
+      mote.style.animationDuration = (16 + Math.random() * 18).toFixed(1) + 's';
       layer.append(mote);
     }
     document.body.append(layer);

@@ -49,42 +49,6 @@
 }
 
 .album-return { margin-top: 1.5rem; }
-body:has(.lightbox[open]) { overflow: hidden; }
-
-.lightbox {
-  margin: auto;
-  padding: .65rem;
-  cursor: zoom-out;
-  color: var(--text-primary);
-  background: var(--bg-primary);
-  border: 0;
-  border-radius: 4px;
-  box-shadow: var(--shadow-paper);
-}
-
-.lightbox::backdrop { background: rgba(12, 19, 26, .82); }
-
-.lightbox img {
-  display: block;
-  max-height: 76dvh;
-  max-width: 84vw;
-  margin: auto;
-  object-fit: contain;
-}
-
-.lightbox p { text-align: center; padding: .65rem 0 .25rem; }
-
-.lightbox button {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  position: absolute;
-  top: 1.15rem;
-  right: 1.15rem;
-  border-radius: 50%;
-  background: var(--bg-secondary);
-}
 
 @media (max-width: 860px) {
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -20,7 +20,7 @@
 <body>
   <nav class="nav-container" data-current="apps"></nav>
   <div class="watercolor-hero-bg" aria-hidden="true">
-    <img data-src="../assets/images/illustrations/twilight-lighthouse.png" alt="">
+    <picture><source type="image/webp" srcset="../assets/images/optimized/illustrations/twilight-lighthouse-900.webp 900w, ../assets/images/optimized/illustrations/twilight-lighthouse-1440.webp 1440w, ../assets/images/optimized/illustrations/twilight-lighthouse-2000.webp 2000w" sizes="100vw"><img alt="" src="../assets/images/illustrations/twilight-lighthouse.png" width="2000" height="720" decoding="async" fetchpriority="high"></picture>
   </div>
 
   <main class="main-content">
@@ -33,8 +33,8 @@
       <article class="app-card">
         <header>
           <div class="app-icon">
-            <img data-src="../assets/images/APPs/紫癜精灵_light.jpg" alt="" class="light-image">
-            <img data-src="../assets/images/APPs/紫癜精灵_dark.png" alt="" class="dark-image">
+            <picture><source type="image/webp" srcset="../assets/images/optimized/APPs/紫癜精灵_light-208.webp 208w"><img alt="" class="light-image" src="../assets/images/APPs/紫癜精灵_light.jpg" width="1024" height="1024" decoding="async" loading="lazy"></picture>
+            <picture><source type="image/webp" srcset="../assets/images/optimized/APPs/紫癜精灵_dark-208.webp 208w"><img alt="" class="dark-image" src="../assets/images/APPs/紫癜精灵_dark.png" width="1024" height="1024" decoding="async" loading="lazy"></picture>
           </div>
           <h2 data-i18n="home.apps.purpura.title">Purpura Elf</h2>
         </header>
@@ -54,7 +54,7 @@
       <article class="app-card">
         <header>
           <div class="app-icon">
-            <img data-src="../assets/images/APPs/人间四季.png" alt="">
+            <picture><source type="image/webp" srcset="../assets/images/optimized/APPs/人间四季-208.webp 208w"><img alt="" src="../assets/images/APPs/人间四季.png" width="1024" height="1024" decoding="async" loading="lazy"></picture>
           </div>
           <h2 data-i18n="home.apps.seasons.title">The Four Seasons</h2>
         </header>
@@ -71,7 +71,7 @@
       <article class="app-card">
         <header>
           <div class="app-icon">
-            <img data-src="../assets/images/APPs/Easyagent.png" alt="">
+            <picture><source type="image/webp" srcset="../assets/images/optimized/APPs/Easyagent-208.webp 208w"><img alt="" src="../assets/images/APPs/Easyagent.png" width="840" height="842" decoding="async" loading="lazy"></picture>
           </div>
           <h2 data-i18n="home.apps.easyagent.title">Easy Agent</h2>
         </header>
@@ -88,7 +88,7 @@
       <article class="app-card">
         <header>
           <div class="app-icon">
-            <img data-src="../assets/images/APPs/WeChat Auto Reply.png" alt="">
+            <picture><source type="image/webp" srcset="../assets/images/optimized/APPs/WeChat%20Auto%20Reply-208.webp 208w"><img alt="" src="../assets/images/APPs/WeChat Auto Reply.png" width="1024" height="1024" decoding="async" loading="lazy"></picture>
           </div>
           <h2 data-i18n="home.apps.wechatautoreply.title">WeChatAutoReply</h2>
         </header>
@@ -104,7 +104,12 @@
     </div>
   </main>
 
+  <button id="backToTop" class="back-to-top" data-i18n-aria-label="btn.backToTop" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
   <script defer src="../assets/js/lucide.min.js"></script>
+  <script defer src="../assets/js/effects.js"></script>
   <script defer src="../assets/js/geek-theme.js"></script>
 </body>
 

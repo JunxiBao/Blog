@@ -2,27 +2,52 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
-  padding-bottom: 80px;
+  padding-bottom: 84px;
 }
 
 .app-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 2rem;
   background: var(--bg-secondary);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
   box-shadow: var(--shadow-paper);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
-  transition: box-shadow .3s, border-color .3s;
+  border-radius: var(--radius-card);
+  transition:
+    transform .34s var(--ease-out-expo),
+    box-shadow .34s var(--ease-out-expo),
+    border-color .28s ease;
+}
+.app-card::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid color-mix(in srgb, var(--border-color) 70%, transparent);
+  border-radius: 9px;
+  pointer-events: none;
+  transition: border-color .28s ease;
 }
 .app-card:is(:hover, :focus-within) {
-  border-color: color-mix(in srgb, var(--accent-primary) 38%, transparent);
-  box-shadow: var(--shadow-paper), 0 12px 30px #30485d0c;
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-paper-hover);
 }
-.app-card:is(:hover, :focus-within) .app-icon { transform: translateY(-3px) rotate(-4deg); }
-.app-card:nth-child(even):is(:hover, :focus-within) .app-icon { transform: translateY(-3px) rotate(4deg); }
+.app-card:is(:hover, :focus-within)::before {
+  border-color: color-mix(in srgb, var(--accent-primary) 24%, transparent);
+}
+.app-card:is(:hover, :focus-within) .app-icon {
+  transform: translateY(-4px) rotate(-4deg) scale(1.03);
+  box-shadow: 0 10px 22px rgba(36, 48, 60, .18), 0 0 0 1px var(--border-strong);
+}
+.app-card:nth-child(even):is(:hover, :focus-within) .app-icon {
+  transform: translateY(-4px) rotate(4deg) scale(1.03);
+}
 
 .app-card header {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 1.25rem;
@@ -30,19 +55,19 @@
 }
 
 .app-card h2 {
-  font: 600 1.65rem/1.25 var(--font-serif);
+  font: 600 1.62rem/1.28 var(--font-serif);
   overflow-wrap: anywhere;
 }
 
 .app-icon {
-  transition: transform .36s var(--ease-paper);
+  transition: transform .38s var(--ease-spring), box-shadow .34s var(--ease-out-expo);
   flex: none;
   width: 68px;
   aspect-ratio: 1;
   border-radius: 23%;
   overflow: hidden;
   background: var(--bg-primary);
-  box-shadow: 0 4px 12px rgba(36, 48, 60, .1), 0 0 0 1px var(--border-color);
+  box-shadow: 0 4px 12px rgba(36, 48, 60, .12), 0 0 0 1px var(--border-color);
 }
 
 .app-icon img {
@@ -62,14 +87,16 @@
 }
 
 .app-card p {
+  position: relative;
   flex: 1;
   color: var(--text-secondary);
-  line-height: 1.8;
+  line-height: 1.82;
   text-wrap: pretty;
 }
 
 .app-story,
 .app-links a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: .45rem;
@@ -80,16 +107,16 @@
 .app-story {
   align-self: flex-start;
   color: var(--ink-accent);
-  margin: .9rem 0 1.3rem;
-  font-size: .91rem;
+  margin: 1rem 0 1.35rem;
+  font-size: .92rem;
 }
 
 .app-story svg {
-  transition: transform .3s var(--ease-paper);
+  transition: transform .3s var(--ease-spring);
   width: 1rem;
   height: 1rem;
 }
-.app-story:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
+.app-story:is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
 
 .app-story:hover {
   text-decoration: underline var(--accent-warm);
@@ -97,6 +124,7 @@
 }
 
 .app-links {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: .55rem;
@@ -106,19 +134,23 @@
 
 .app-links a {
   min-height: 40px;
-  padding: .45rem .95rem;
+  padding: .45rem 1rem;
   font-size: .85rem;
-  background: var(--bg-primary);
+  background: color-mix(in srgb, var(--bg-primary) 86%, transparent);
   border: 1px solid var(--border-color);
-  border-radius: 2rem;
+  border-radius: 999px;
   color: var(--text-primary);
-  transition: background-color .2s, border-color .2s, transform .2s var(--ease-paper);
+  transition:
+    background-color .22s ease,
+    border-color .22s ease,
+    box-shadow .24s var(--ease-out-expo),
+    transform .24s var(--ease-out-expo);
 }
 
 .app-links img {
   width: 1rem;
   height: 1rem;
-  opacity: .82;
+  opacity: .84;
 }
 
 [data-theme="dark"] .app-links img { filter: invert(1); }
@@ -130,11 +162,13 @@
   transform: translateY(-2px);
   background-color: var(--bg-tertiary);
   border-color: var(--accent-warm);
+  box-shadow: 0 6px 14px -6px rgba(36, 48, 60, 0.16);
 }
+.app-links a:active { transform: translateY(0) scale(.96); }
 
 @media (max-width: 1024px) {
-  .app-card { padding: 1.5rem; }
-  .app-links a { padding-inline: .75rem; }
+  .app-card { padding: 1.6rem; }
+  .app-links a { padding-inline: .8rem; }
 }
 
 @media (max-width: 850px) {
@@ -143,8 +177,8 @@
 }
 
 @media (max-width: 520px) {
-  .app-card { padding: 1.25rem; }
+  .app-card { padding: 1.35rem; }
   .app-card header { gap: .9rem; }
-  .app-icon { width: 52px; }
-  .app-card h2 { font-size: 1.3rem; }
+  .app-icon { width: 54px; }
+  .app-card h2 { font-size: 1.32rem; }
 }

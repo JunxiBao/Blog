@@ -7,6 +7,7 @@
 
   // Archive order, including only local articles. Titles come from the same dictionary as the archive.
   const articles = [
+    ['College_Applications.html', 'college-apps'],
     ['AI_Agent_Apps.html', 'ai_agent_apps'],
     ['AP_Exams.html', 'ap-exams'],
     ['VPN_Node_and_Dark_Web.html', 'vpn-darkweb'],

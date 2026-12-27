@@ -40,6 +40,10 @@
     "nav.articles": { en: "Articles", zh: "文章" },
     "nav.apps": { en: "Apps", zh: "应用中心" },
     "nav.email": { en: "Email", zh: "邮件联系" },
+    "home.picks": { en: "From the journal", zh: "几篇随笔" },
+    "home.pick.apps": { en: "Making apps", zh: "开发" },
+    "home.pick.exams": { en: "Exams", zh: "考试" },
+    "home.pick.daily": { en: "Daily life", zh: "日常" },
 
     // Shared modals / buttons
     "modal.close": { en: "Close", zh: "关闭" },
@@ -142,6 +146,15 @@
     "passage.filter.app-development": { en: "App development", zh: "应用开发" },
     "passage.search.placeholder": { en: "Search titles, topics and summaries", zh: "搜索标题、分类或摘要" },
     "passage.article.read": { en: "Read Article →", zh: "阅读文章 →" },
+
+    "article.college-apps.title": {
+      en: "My college application season",
+      zh: "大学申请的那段时间",
+    },
+    "article.college-apps.desc": {
+      en: "Over twenty drafts of the Common App essay, a BU supplement rewritten five days before the deadline, and weeks of asking AI for my odds.",
+      zh: "大文书改了二十多版，BU 的小文书在截止前五天推倒重写。交完申请每天找 AI 算概率，最后等来了 Penn State 的 offer，和 BU 的一封 defer。",
+    },
 
     "article.ai_agent_apps.title": {
       en: "Two little Mac apps I made for myself",
@@ -329,6 +342,8 @@
     "reading.sequence": { en: "Browse articles", zh: "翻阅文章" },
     "reading.prev": { en: "Previous", zh: "上一篇" },
     "reading.next": { en: "Next", zh: "下一篇" },
+    "reading.enlarge": { en: "Enlarge image", zh: "放大图片" },
+    "reading.original": { en: "Open original", zh: "查看原图" },
     "reading.close": { en: "Close", zh: "关闭" },
     "home.apps.story": { en: "Read the story", zh: "开发手记" },
     "passage.view.grid": { en: "Grid view", zh: "网格视图" },
@@ -408,9 +423,6 @@
       new CustomEvent("langchange", { detail: { lang: currentLang } }),
     );
 
-    // Signal that translations are ready — image loading can begin
-    window.__langReady = true;
-    window.dispatchEvent(new CustomEvent('langready'));
   }
 
   // ─── Public API ───────────────────────────────────────────────────────────────
