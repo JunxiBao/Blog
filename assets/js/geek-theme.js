@@ -19,6 +19,7 @@
     if (active) {
       active.classList.add('active');
       active.setAttribute('aria-current', 'page');
+      active.insertAdjacentHTML('afterend', '<span class="nav-mark" aria-hidden="true"></span>');
     }
 
     const toggle = nav.querySelector('.mobile-menu-toggle');

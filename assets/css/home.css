@@ -2,9 +2,6 @@
   height: 496px;
   --fade: linear-gradient(#000 52%, transparent);
 }
-.skills-section, .uptime-section {
-  background: color-mix(in srgb, var(--bg-primary) 90%, transparent);
-}
 .profile-section {
   display: grid;
   grid-template-columns: minmax(0, 36rem) minmax(180px, 228px);
@@ -17,6 +14,26 @@
   grid-column: 2;
   grid-row: 1;
   transform: rotate(3deg);
+  transform-origin: 50% 0;
+  transition: transform .42s var(--ease-paper);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .profile-photo { animation: settle-photo .7s ease-out; }
+  .washi-tape {
+    transform-origin: left;
+    animation: press-tape .32s .18s var(--ease-paper) backwards;
+  }
+}
+@keyframes settle-photo {
+  0% { opacity: .5; transform: translateY(-9px) rotate(-1.5deg); }
+  47% { opacity: 1; transform: rotate(4.3deg); }
+  78% { transform: rotate(2.65deg); }
+}
+@keyframes press-tape {
+  from { opacity: .2; transform: translateX(-50%) rotate(-5deg) scaleX(.04); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .profile-photo:hover { transform: rotate(1deg); }
 }
 .profile-photo img { display: block; width: 100%; }
 .profile-photo figcaption {
@@ -73,7 +90,7 @@
   text-align: left;
 }
 .skill-card + .skill-card { border-top: 1px solid var(--border-color); }
-.skill-name { font: 600 1.25rem/1.5 var(--font-serif); }
+.skill-name { font: 600 1.25rem/1.5 var(--font-serif); transition: color .18s ease; }
 .skill-description { color: var(--text-secondary); font-size: .92rem; overflow-wrap: anywhere; }
 .skill-card svg { color: var(--text-muted); }
 .skill-card:is(:hover, :focus-visible) .skill-name { color: var(--ink-accent); }

@@ -258,55 +258,48 @@ html:has(.lightbox[open]) { overflow: hidden; }
   padding: 3.25rem 1rem 1rem;
   text-align: center;
   color: var(--text-primary);
-  background: color-mix(in srgb, var(--bg-primary) 95%, transparent);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  background: var(--paper);
   border: 1px solid var(--border-color);
   border-radius: 6px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36);
   opacity: 0;
-  transform: scale(0.96) translateY(8px);
+  transform: var(--thumbnail, scale(.94));
   transition:
-    opacity 0.24s var(--ease-out-expo),
-    transform 0.28s var(--ease-out-expo),
-    overlay 0.24s allow-discrete,
-    display 0.24s allow-discrete;
+    opacity .21s ease-in,
+    transform .24s cubic-bezier(.4, 0, .45, 1),
+    overlay .24s allow-discrete,
+    display .24s allow-discrete;
 }
 
+.lightbox:not([open]) { pointer-events: none; }
 .lightbox[open] {
   opacity: 1;
-  transform: scale(1) translateY(0);
+  transform: none;
+  transition: opacity .2s ease-out, transform .38s var(--ease-paper);
 }
 
 @starting-style {
   .lightbox[open] {
     opacity: 0;
-    transform: scale(0.96) translateY(8px);
+    transform: var(--thumbnail, scale(.94));
   }
 }
 
 .lightbox::backdrop {
   background: rgba(12, 19, 26, 0);
-  -webkit-backdrop-filter: blur(0px);
-  backdrop-filter: blur(0px);
   transition:
     background-color 0.24s ease,
-    backdrop-filter 0.24s ease,
     overlay 0.24s allow-discrete,
     display 0.24s allow-discrete;
 }
 
 .lightbox[open]::backdrop {
   background: rgba(12, 19, 26, 0.78);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
 }
 
 @starting-style {
   .lightbox[open]::backdrop {
     background: rgba(12, 19, 26, 0);
-    -webkit-backdrop-filter: blur(0px);
-    backdrop-filter: blur(0px);
   }
 }
 
@@ -495,10 +488,15 @@ pre.line-numbers { padding-left: 3.7em; }
   background: var(--paper);
   box-shadow: var(--shadow-paper-hover);
   visibility: hidden;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: opacity .15s ease, transform .2s var(--ease-paper), visibility 0s .2s;
 }
 .visible .floating-toc-content {
   visibility: visible;
-  animation: open-page-menu .16s ease-out;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
 }
 .floating-toc-content h2 {
   font-size: 1.05rem;

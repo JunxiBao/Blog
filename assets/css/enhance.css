@@ -12,17 +12,37 @@
 :root.theme-transitioning::view-transition-new(root) { z-index: 1; }
 
 @media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  /* Crossfade the viewport without translating the fixed painting. */
+  :root:not(.theme-transitioning)::view-transition-group(root) {
+    animation-duration: .19s;
+  }
+  :root:not(.theme-transitioning)::view-transition-group(nav-mark) {
+    animation-duration: .32s;
+    animation-timing-function: var(--ease-paper);
+  }
+  .profile-info, .page-intro, .reading-page .article-title {
+    animation: title-in .34s var(--ease-paper);
+  }
   dialog:not(.lightbox)[open] { animation: open-note .34s var(--ease-out-expo); }
   dialog:not(.lightbox)[open]::backdrop { animation: fade-backdrop .24s ease-out; }
 }
 
+@media (min-width: 841px) and (prefers-reduced-motion: no-preference) {
+  :root:not(.theme-transitioning) .nav-mark { view-transition-name: nav-mark; }
+}
+
+@keyframes title-in {
+  from { opacity: .45; transform: translateY(7px); }
+}
 @keyframes open-note {
   from { opacity: 0; transform: translateY(5px); }
 }
 @keyframes fade-backdrop { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *, *::before, *::after, dialog::backdrop {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;

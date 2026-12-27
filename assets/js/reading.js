@@ -112,14 +112,26 @@
   }
 
   function initArticleNavigation() {
-    const index = articles.findIndex(([file]) => location.pathname.endsWith('/' + file));
+    // Keep each series at its newest entry. The unsuffixed file is part 1.
+    const groups = new Map();
+    for (const entry of articles) {
+      const [file] = entry;
+      const base = file.replace(/_\d+\.html$/, '.html');
+      if (!groups.has(base)) groups.set(base, []);
+      const part = Number(file.match(/_(\d+)\.html$/)?.[1] || 1);
+      groups.get(base).push({ entry, part });
+    }
+    const readingOrder = Array.from(groups.values()).flatMap(group =>
+      group.sort((a, b) => a.part - b.part).map(item => item.entry)
+    );
+    const index = readingOrder.findIndex(([file]) => location.pathname.endsWith('/' + file));
     if (index < 0) return;
 
     const turns = document.createElement('nav');
     turns.className = 'article-turns';
     turns.dataset.i18nAriaLabel = 'reading.sequence';
     for (const [rel, offset, icon] of [['prev', -1, 'arrow-left'], ['next', 1, 'arrow-right']]) {
-      const entry = articles[index + offset];
+      const entry = readingOrder[index + offset];
       if (!entry) continue;
       const [file, key] = entry;
       const link = document.createElement('a');
@@ -435,6 +447,21 @@
     const image = dialog.querySelector('img');
     const caption = dialog.querySelector('p');
     const original = dialog.querySelector('a');
+    let thumbnail;
+
+    // Native dialogs are centered in the viewport. Move back to the current
+    // thumbnail position even if the device rotated while the image was open.
+    function setZoomOrigin() {
+      if (reducedMotion.matches || !thumbnail) return;
+      const box = thumbnail.getBoundingClientRect();
+      const x = box.left + box.width / 2 - window.innerWidth / 2;
+      const y = box.top + box.height / 2 - window.innerHeight / 2;
+      const ratio = thumbnail.naturalWidth / thumbnail.naturalHeight || 1;
+      const width = Math.min(window.innerWidth * .9, window.innerHeight * .78 * ratio);
+      const scale = Math.min(.9, Math.max(.18, box.width / (image.offsetWidth || width)));
+      dialog.style.setProperty('--thumbnail', `translate(${x}px, ${y}px) scale(${scale})`);
+    }
+
     photos.forEach(photo => {
       const source = photo.querySelector('img');
       let trigger = photo;
@@ -451,17 +478,21 @@
       }
       trigger.setAttribute('aria-haspopup', 'dialog');
       trigger.addEventListener('click', () => {
+        thumbnail = source;
         image.src = source.currentSrc || source.src;
         original.href = source.src;
         const title = photo.querySelector('.lang-' + LangManager.get());
         caption.textContent = title?.textContent || source.alt || LangManager.translate('reading.enlarge');
+        setZoomOrigin();
         dialog.showModal();
       });
     });
     dialog.addEventListener('click', event => {
-      if (!event.target.closest('a')) dialog.close();
+      if (event.target.closest('a')) return;
+      setZoomOrigin();
+      dialog.close();
     });
-    dialog.addEventListener('close', () => image.removeAttribute('src'));
+    dialog.addEventListener('cancel', setZoomOrigin);
   }
 
   initArticleNavigation();

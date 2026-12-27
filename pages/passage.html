@@ -215,6 +215,8 @@
       const suggestions = document.getElementById('searchSuggestions');
       const empty = document.querySelector('.empty-state');
       const resultCount = document.querySelector('.search-count');
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let resultsAnimation;
       const groups = new Map();
       const searchIndex = new Map();
       const saved = history.state?.archive;
@@ -279,6 +281,7 @@
       }
 
       function filterArticles() {
+        resultsAnimation?.cancel();
         const query = search.value.trim();
         const terms = query.split(/\s+/).map(normalize);
         const matches = cards.filter(card => {
@@ -347,6 +350,18 @@
         button.classList.toggle('active', selected);
       }
 
+      // Animate only deliberate changes, never keystrokes or restored history.
+      function animateResults() {
+        resultsAnimation?.cancel();
+        const target = empty.hidden ? grid : empty;
+        if (reducedMotion.matches || !target.animate) return;
+        resultsAnimation = target.animate([
+          { opacity: .58, transform: 'translateY(5px)' },
+          { opacity: 1, transform: 'none' }
+        ], { duration: 220, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+      }
+      reducedMotion.addEventListener('change', () => resultsAnimation?.cancel());
+
       function setCategory(value) {
         category = value;
         filters.forEach(btn => selectButton(btn, btn.dataset.category === value));
@@ -354,7 +369,10 @@
       }
 
       filters.forEach(btn => btn.addEventListener('click', () => {
-        setCategory(category === btn.dataset.category ? 'all' : btn.dataset.category);
+        const next = category === btn.dataset.category ? 'all' : btn.dataset.category;
+        if (next === category) return;
+        setCategory(next);
+        animateResults();
         saveFilters();
       }));
       empty.querySelector('button').addEventListener('click', () => {
@@ -362,6 +380,7 @@
         setCategory('all');
         saveFilters();
         search.focus();
+        animateResults();
       });
 
       function setView(view) {
@@ -377,6 +396,7 @@
         const view = button.dataset.view;
         if (button.classList.contains('active')) return;
         setView(view);
+        if (empty.hidden) animateResults();
         try { localStorage.setItem('passageViewPreference', view); } catch { /* Session only. */ }
       }));
 

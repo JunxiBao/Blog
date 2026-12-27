@@ -23,6 +23,19 @@
   overflow: hidden;
   background: var(--paper);
   box-shadow: 0 0 0 1px var(--border-color), var(--shadow-paper);
+  transition: transform .32s var(--ease-paper);
+}
+@media (hover: hover) and (pointer: fine) {
+  .app-card:is(:hover, :focus-within) .app-icon { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app-icon { animation: icon-in .4s var(--ease-paper) backwards; }
+  .app-card:nth-child(2) .app-icon { animation-delay: .045s; }
+  .app-card:nth-child(3) .app-icon { animation-delay: .09s; }
+  .app-card:nth-child(4) .app-icon { animation-delay: .135s; }
+}
+@keyframes icon-in {
+  from { opacity: .4; transform: translateY(8px) scale(.92); }
 }
 .app-icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .app-icon .dark-image,

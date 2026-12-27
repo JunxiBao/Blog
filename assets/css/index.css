@@ -5,8 +5,8 @@ body {
   grid-template-rows: auto 1fr 36svh;
   min-height: 100svh;
 }
-.watercolor-hero-bg { inset: 0; height: 100%; --fade: none; }
-.watercolor-hero-bg img { object-position: 50% 64%; }
+.watercolor-hero-bg { inset: 0; height: 100%; --fade: none; --coast-x: 50%; }
+.watercolor-hero-bg img { object-position: var(--coast-x) 64%; }
 .watercolor-hero-bg::after { background: none; }
 [data-theme="dark"] .watercolor-hero-bg {
   opacity: .85;
@@ -63,11 +63,52 @@ body {
 }
 .bookmarks a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
 
+@media (prefers-reduced-motion: no-preference) {
+  /* Both transparent images are crops of the wave crests below the horizon. */
+  .watercolor-hero-bg::before, .watercolor-hero-bg::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 64% 0 0;
+    background: url("../images/optimized/illustrations/wave-light-1.webp") var(--coast-x) top / cover no-repeat;
+    animation: wave-light 4.8s ease-in-out infinite;
+  }
+  .watercolor-hero-bg::after {
+    background-image: url("../images/optimized/illustrations/wave-light-2.webp");
+    animation-duration: 6.1s;
+    animation-delay: -2.6s;
+  }
+  .signature { animation: sign-name .8s .08s ease-in-out backwards; }
+  .postcard h1 { animation: title-in .48s var(--ease-paper); }
+  .postcard-about { animation: title-in .42s .055s var(--ease-paper) backwards; }
+  .bookmarks a::after {
+    animation: draw-mark .36s .12s var(--ease-paper) backwards;
+  }
+  .bookmarks a:nth-child(2)::after { animation-delay: .17s; }
+  .bookmarks a:nth-child(3)::after { animation-delay: .22s; }
+  .bookmarks a { transition: transform .2s var(--ease-paper); }
+  .bookmarks a:active { transform: translateY(2px); }
+}
+@keyframes wave-light {
+  0%, 100% { opacity: .06; }
+  26% { opacity: .95; }
+  52% { opacity: .14; }
+  72% { opacity: .64; }
+}
+@keyframes sign-name {
+  from { clip-path: inset(-25% 100% -25% -10%); }
+  55% { clip-path: inset(-25% 44% -25% -10%); }
+  to { clip-path: inset(-25% -10% -25% -10%); }
+}
+@keyframes draw-mark {
+  from { transform: scaleX(0); }
+}
+
 @media (max-width: 880px) {
   .postcard h1 { font-size: 3.5rem; }
 }
 @media (max-width: 590px) {
-  .watercolor-hero-bg img { object-position: 78% 64%; }
+  .watercolor-hero-bg { --coast-x: 78%; }
   .postcard-header { padding: 1rem 1.25rem; }
   .signature { font-size: 1.7rem; }
   .postcard h1 { font-size: 2.65rem; }
